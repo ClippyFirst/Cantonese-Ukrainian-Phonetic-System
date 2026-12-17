@@ -217,3 +217,21 @@ Both JS and Python adapters now expose separate `rimeStatus` and `inventoryStatu
 - `a1`: official scheme rime, not attested in the character table;
 - `zi5`: official scheme rime, but this exact syllable+tone form is not attested;
 - `soei2`: attested in the character table, but rime `oei` is not listed in the current official scheme.
+
+
+## Exact ToJyutping candidate pins and distribution boundary
+
+Direct repository inspection confirms the following current source revisions and package versions:
+
+| Runtime | Package version | Repository commit | Dictionary artifact |
+|---|---:|---|---|
+| Python | ToJyutping 3.2.0 | CanCLID/ToJyutping `a692787e9af65b27310580604b1d69b96b2165be` | `src/ToJyutping/trie.txt`, blob `2f72975ced950786bf97e5edaea5f6f49379fefb` |
+| JavaScript | to-jyutping 3.1.1 | CanCLID/to-jyutping `d0e1df1eb2c4e0d9002c6d5e26e30fa4141d00b8` | `src/trie.txt`, same blob `2f72975ced950786bf97e5edaea5f6f49379fefb` |
+
+Both repositories declare BSD-2-Clause and bundle byte-identical trie files. However, the README/package metadata inspected in this pass does not provide a distinct upstream source lineage or a separate data-license statement for the trie. The code repositories' BSD-2-Clause declarations are recorded, but the bundled dictionary's original source/provenance should be confirmed before redistributing it as our own packaged runtime data.
+
+ToJyutping README documents ranked candidate readings, custom phrase overrides, IPA output and context-sensitive homographs. Its 99% accuracy claim is self-reported in the project README; no independently reproducible held-out evaluation protocol was located during this pass. The Python and JS package versions are not numerically identical, even though the trie blob is identical, so parity must be measured rather than assumed.
+
+PyCantonese 5.0.0 is pinned for independent Python comparison at commit `3d729c01e53f6056cb1c6c527953837e9a106147`. Its current package metadata requires `rustling >=0.8.0`, which introduces a Rust extension/build consideration for Python integration. Its documented character-to-Jyutping path uses HKCanCor and Rime-derived data and returns None for unknown/unmapped items; its IPA converter is separately inspectable. Its mixed bundled data licenses still require per-file scope review before redistribution.
+
+**Research decision:** ToJyutping remains the best first candidate for a same-family Python/JS engine spike; PyCantonese remains the independent Python G2P/IPA comparator; LSHK table remains the official character-level attestation reference. No engine is selected as production default, no benchmark accuracy is claimed, and no bundled dictionary is redistributed in this branch.
