@@ -686,3 +686,26 @@ Final status:
 The tested code head is `1f3978ec...`; the final audit/handoff commits after it are documentation-only. No code/data/test changes were made after the passing run. A local git clone was blocked by DNS to github.com; CI provides the actual executed verification evidence.
 
 **Release decision:** verified partial Cantonese prototype/research baseline, not release-ready and not yet a full contextual text converter.
+
+
+### Continued evidence update — 2026-12-18
+
+**Final prior documentation head verification:** Quality run [50170535587](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50170535587) completed with conclusion `success` on `8a313486ba53ab77db94678eced0e3f2e72ea0cc`. This closes the previously pending documentation-head CI check. It does not cover commits made after that SHA.
+
+**New source findings:** `docs/CANTONESE-ENGINE-SOURCE-RESEARCH.md` now records upstream behavior inspected on 2026-12-18:
+- ToJyutping's phrase behavior is a phrase-dictionary / candidate-ranking mechanism, not evidence of general semantic homograph resolution. Its README documents the `上堂終於講到分數` alternatives, explicit phrase customization, and the limitation that shorter custom entries do not override longer built-in entries.
+- The advertised 99% accuracy remains an unverified project claim; no independently reproducible held-out benchmark protocol was found.
+- PyCantonese 5.0.0 official docs identify HKCanCor + rime-cantonese as the `characters_to_jyutping()` mapping lineage, segmentation as part of the string-input path, and `None` for unseen characters/punctuation. The API docs illustrate `蛋` vs `蛋糕`.
+- PyCantonese's package-wide bundled datasets have separate licenses; the corpus docs list HKCanCor CC BY and CantoMap GPL-3.0. Do not infer the G2P lookup uses every corpus in the package, or treat the package MIT code license as the data license.
+
+**Updated task ledger:**
+| Work item | Status | Evidence / acceptance |
+|---|---|---|
+| Final documentation-head Quality run on 2026-12-17 final SHA | DONE_VERIFIED | Run 50170535587 success on 8a313486... |
+| ToJyutping phrase matching/customization semantics | DONE_VERIFIED (documentation inspected) | Upstream README behavior documented; no accuracy claim. |
+| ToJyutping trie source lineage and separate data terms | BLOCKED | Need maintainer confirmation or traceable upstream source/license before redistribution. |
+| PyCantonese G2P documented source scope | DONE_VERIFIED (documentation scope only) | HKCanCor + Rime mapping documented; exact pinned runtime file-use and notice audit remains. |
+| Contextual G2P held-out benchmark | TODO | Need independently reviewed gold, source/license register, pinned adapters, raw predictions, environment manifest and metrics. |
+| Production engine choice | TODO | Wait for benchmark and data-rights acceptance. |
+
+The documentation-only commit that records this update is not covered by the prior CI run until a new run reports success. No runtime dependency, data file, or engine code was added. The PR remains draft/open and no merge, release, or deployment is performed.
