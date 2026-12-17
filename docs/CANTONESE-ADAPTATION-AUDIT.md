@@ -83,7 +83,7 @@ Changing labels, the repository name or UI copy would leave the service producin
 
 ## Cantonese phonology and source direction
 
-The recommended starting standard is Hong Kong Cantonese represented in the Linguistic Society of Hong Kong (LSHK) Jyutping scheme. This is a proposal for the initial implementation scope, not yet an owner-confirmed dialect decision.
+The maintainer-confirmed starting standard is Hong Kong Cantonese represented in the Linguistic Society of Hong Kong (LSHK) Jyutping scheme. This is a project decision, not a provisional suggestion; it does not imply that every regional, colloquial, literary or speaker-specific variant is covered.
 
 Primary and candidate references inspected:
 
