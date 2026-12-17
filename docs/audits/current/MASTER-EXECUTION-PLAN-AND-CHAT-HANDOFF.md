@@ -644,3 +644,8 @@ This completes a 60-rime IPA reference matrix, not the Ukrainian orthographic vo
 Added a separate experimental Python package cantonese_ukrainian with a Jyutping syllable parser and broad IPA adapter mirroring src/cantonese/jyutping-ipa.js. Canonical LSHK JSON data are synchronized into its package data by scripts/generate-mappings.mjs. Python tests cover representative shared outputs and all 60 official LSHK rimes; wheel assertions and generated-file drift checks now include these data artifacts.
 
 Status: cross-runtime Jyutping syllable→IPA parity is PARTIAL pending CI and broader conformance review. This does not implement Han-text contextual G2P, source-span mapping, or Ukrainian practical transcription. Keep it separate from the inherited Mandarin zhua package.
+
+
+### Jyutping scheme-vs-attestation handling
+
+Both language runtimes now report official LSHK rime membership separately from exact character-table syllable attestation. Tests include scheme-listed but unattested a1 and zi5, and the character-table outlier soei2/oei, which remains REVIEW_REQUIRED. This avoids conflating a character-table omission with invalid phonotactics or accepting every character-table entry as part of the current official scheme.
