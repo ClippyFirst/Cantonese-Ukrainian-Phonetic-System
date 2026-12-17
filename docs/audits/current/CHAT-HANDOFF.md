@@ -315,3 +315,12 @@ The JS and Python Jyutping parsers now return both rimeStatus (current official 
 ### ToJyutping/PyCantonese source pin update
 
 ToJyutping Python 3.2.0 is pinned at a692787e9af65b27310580604b1d69b96b2165be; JS 3.1.1 at d0e1df1eb2c4e0d9002c6d5e26e30fa4141d00b8. Both bundle the same trie.txt blob 2f72975ced950786bf97e5edaea5f6f49379fefb and declare BSD-2-Clause at repo/package level. The inspected package docs do not identify a separate source lineage/data-license statement for that trie, so redistribution is BLOCKED pending clarification. PyCantonese 5.0.0 is pinned at 3d729c01e53f6056cb1c6c527953837e9a106147 as an independent Python comparator; its G2P path uses HKCanCor/Rime-derived data and package installation has a Rust extension dependency. No benchmark accuracy has been claimed.
+
+
+### Ukrainian vowel/rime proposal implementation
+
+Added data/cantonese/ukrainian-rime-proposal.json with draft Ukrainian outputs for all 60 official LSHK rimes, plus separate syllabic nasal entries; data/cantonese/ukrainian-onset-proposal.json records the IPA-onset correspondences. The vowel mapping is based on the JIPA Ukrainian description (six vowels /i ɪ ɛ a ɔ u/, no contrastive vowel length): /aː,ɐ/→а, /i/→і, /ɪ/→и, /ɛ,e/→е, /ɔ,o/→о, /u,ʊ/→у, while /y,œ,ɵ/ are approximate mappings and remain REVIEW_REQUIRED. Offglides /i̯,u̯/ are proposed as й,у. /ŋ/ is proposed as нг (not нґ); this needs native-reader review.
+
+IPA-first adapters now exist in JS and Python. They accept IPA onset/rime, retain lexical tone as metadata, omit tone from default Ukrainian spelling, and abstain on unsupported IPA. Aspiration spellings пх/тх/кх, цх and квх remain review-required because readers may interpret them as stop+/x/. Syllabic nasal output does not mark syllabicity in Ukrainian orthography.
+
+Tests cover all 60 rimes and consonant mappings; exact-head CI is still pending. This is a complete proposal table, not an independently validated Ukrainian transcription standard.
