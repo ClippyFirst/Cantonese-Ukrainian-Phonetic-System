@@ -1,0 +1,129 @@
+# Cantonese adaptation audit — inherited Chinese system
+
+**Date:** 2026-12-17  
+**Purpose:** inspect the copied implementation before adapting its language-specific components. This document records the inherited architecture and the Cantonese-specific replacement boundary; it does not claim a working Cantonese converter.
+
+## Repository baseline and copy integrity
+
+- Source: `ClippyFirst/Chinese-Ukrainian-Phonetic-System`, default branch `main`, source commit `9c7e665b48f317a03ffcebaaf25f4d7794536652`.
+- Source root tree: `4c31978dd629583c6998f960b703650b2d5e3126`.
+- Target: `ClippyFirst/Cantonese-Ukrainian-Phonetic-System`.
+- Mirror branch: `chore/mirror-chinese-base-2026-12-17`.
+- Mirror commit: `6005d29b9f776763f3a148a235233e96d02f2eba`; parent is the target's original initial commit `afb3501b9a07be1418713617a8c8b1a1512a37ee`.
+- The source tree was reproduced byte-for-byte at Git object level: 147 blobs, 27 tree entries/directories, 174 recursive tree records; root tree SHA matches the source. The source MIT license was copied unchanged.
+- The target's `main` was not changed. No source branches or PRs were modified. At inspection, source had no open PRs and only its `main` branch.
+
+## What the inherited system actually does
+
+### Browser runtime
+
+The product is a static Vite application. Conversion runs in the browser; it has no application server, conversion API, database or account system.
+
+Current JavaScript flow:
+
+```text
+Chinese source text
+  -> Unicode Han/text span scanner
+  -> Simplified/Traditional evidence detector
+  -> pinyin-pro + Traditional dictionary adapter
+  -> pronunciation resolver and normalized Pinyin tokens
+  -> broad segmental IPA + separate tone metadata
+  -> IPA-keyed, independent Ukrainian adapters
+  -> ConversionResult -> DOM, copy and speech controls
+```
+
+Main implementation boundaries:
+
+- `src/app/scanner.js`: preserves non-Han spans and source offsets.
+- `src/app/detector.js`: infers script from a Mandarin Traditional-to-Simplified character map. Shared-only Han text remains undetermined.
+- `src/app/pinyin-pro-adapter.js`: isolates the pinned `pinyin-pro@3.29.4` dependency and `@pinyin-pro/data@1.3.1`.
+- `src/app/pronunciation.js`: resolves pronunciation, retains alternatives and marks unresolved tokens.
+- `src/app/ipa.js`: finite Mandarin Pinyin-to-broad-IPA rules; it is not a general phonology engine.
+- `src/data/ipa-transcription.js`: derives IPA-keyed maps from the canonical Pinyin-keyed source table, preserves source-row provenance and rejects IPA collisions.
+- `src/app/transcribe.js`: looks up each Ukrainian system independently. Missing or unsupported entries do not borrow from another system and do not fall back to Pinyin.
+- `src/app/convert.js`: orchestrates the stages and returns a structured result.
+- `src/app/ui.js` and `src/main.js`: mount and render the browser interface.
+
+The IPA boundary is real in the JavaScript path: the Ukrainian renderers consume `token.ipaBase`, not the original Pinyin spelling. Tone is carried separately and applied by the Ukrainian output renderer.
+
+### Python runtime
+
+The repository also contains a working alpha Python package, despite a stale paragraph in `docs/ARCHITECTURE.md` that still describes Python as planned:
+
+- Import package: `zhua`; CLI: `chuktrans`.
+- Runtime: `pypinyin==0.55.0`, not the browser's `pinyin-pro`.
+- Python independently implements scanning, pronunciation resolution, Pinyin normalization, broad IPA mapping, IPA-keyed mapping lookup, structured issues and CLI output in `python/src/zhua/__init__.py`.
+- It packages generated copies of the canonical CSV and character-variant map.
+- A narrowly scoped Traditional-script phrase override exists for `銀行`; it is not a general Cantonese engine.
+- JavaScript/Python parity is asserted only on a small shared reviewed fixture, not assumed for every word.
+
+The two runtimes therefore share data and a declared contract, but do not share one pronunciation engine implementation. Their linguistic outputs can diverge outside reviewed fixtures.
+
+## Data, provenance and verification inherited from Mandarin
+
+- `zh-in-ua.csv` is the canonical table for three independent Ukrainian systems: Кірносова, Кірносова—Цісар and НАНУ. Blank cells are meaningful gaps.
+- `scripts/generate-mappings.mjs` generates the browser map and synchronizes Python package data. Generated artifacts must not be edited manually.
+- The source project records owner confirmation that the CSV compilation is original work and that its inclusion is authorized. The root MIT license covers the project code within the owner's rights; it does not automatically relicense that CSV or upstream dictionaries.
+- Source tests include JavaScript unit/integration tests, Python tests, Playwright browser tests, data validation, generated-file drift checks, release checks, a benchmark-corpus validator and an optional latency benchmark.
+- The source quality workflow pins Node 22.12.0 and Python 3.12 and checks wheel/sdist packaging, clean installation, JS/Python tests, browser tests and release gates.
+- Source `main` at `9c7e665b48f317a03ffcebaaf25f4d7794536652` had a successful Quality run `42496058168` and Pages deployment run `42496058181` (2026-11-08). These results validate the source revision, not the target mirror or Cantonese correctness.
+- No local npm/Python/browser commands were executed in this environment. The target branch had no Actions run at the time of this audit; its quality workflow is configured for pushes to `main` and pull requests targeting `main`, while Pages deployment is main-only.
+
+## Why this cannot be converted by renaming Mandarin labels
+
+The copied language-specific path is Mandarin-specific end to end:
+
+- Han text is sent to Mandarin Pinyin engines (`pinyin-pro` in JS, `pypinyin` in Python).
+- The canonical table is keyed by Mandarin Pinyin aliases.
+- IPA conversion is a Mandarin Pinyin-to-IPA ruleset.
+- The script-variant dictionary and one phrase override are Mandarin data.
+- The tests, golden fixtures, benchmark corpus, research ledger and most adjudication documents validate Mandarin readings and outputs.
+
+Changing labels, the repository name or UI copy would leave the service producing Mandarin readings for Cantonese text. That would be a correctness failure, not a partial Cantonese implementation.
+
+## Cantonese phonology and source direction
+
+The recommended starting standard is Hong Kong Cantonese represented in the Linguistic Society of Hong Kong (LSHK) Jyutping scheme. This is a proposal for the initial implementation scope, not yet an owner-confirmed dialect decision.
+
+Primary and candidate references inspected:
+
+1. LSHK's official Jyutping scheme: https://lshk.org/jyutping-scheme/  
+   Defines the onset, nucleus, coda and syllabic-nasal inventory; tones 1–6 are ASCII digits placed after the syllable. It explicitly includes stop codas `-p/-t/-k`, nasal codas `-m/-n/-ng`, vocalic codas `-i/-u`, and syllabic `m/ng`.
+2. LSHK Jyutping character table: https://github.com/lshk-org/jyutping-table  
+   The repository describes more than 29,000 character readings, uses LSHK Jyutping and publishes the table under CC BY 4.0. It is a promising character-level source, but it does not by itself solve contextual/phrase-level polyphony.
+3. Jyutping phonemic chart and references: https://jyutping.org/en/jyutping/  
+   Gives IPA correspondences, all major finals/codas and tone categories; its page states that IPA is phonemic and that the audio source is Words.hk. It cites Bauer & Benedict (2011), Mok & Wong (2010) and Zee (1991).
+4. CC-Canto download page: https://www.cc-canto.org/download.html  
+   Offers Cantonese readings in CC-CEDICT-style records, but declares CC BY-SA 3.0. Do not merge its data into a differently licensed corpus until the share-alike implications and intended distribution model are reviewed.
+5. Mok & Wong (2020), *Perception of the merging tones in Hong Kong Cantonese*: https://doi.org/10.1044/2019_JSLHR-19-00152  
+   Distinguishes six lexical tones in open/nasal-coda syllables and the three traditional entering-tone categories associated with unreleased stop codas. This supports keeping tone category, stop coda and duration/phonetic realization distinct in the model.
+
+Implementation implications:
+
+- Parse Jyutping structurally into onset + nucleus/rime + coda + tone; do not treat it as Mandarin Pinyin with a different dictionary.
+- Represent tone 1–6 as lexical tone metadata. Checked syllables ending in `-p/-t/-k` need explicit treatment: traditional entering-tone categories correspond to high/mid/low stopped realizations and must not be flattened into a tone-only rule that ignores the coda.
+- Preserve coda identity and syllable duration-related distinctions; stop-final syllables are not interchangeable with open or nasal-final syllables.
+- Support syllabic `m` and `ng` as valid syllables.
+- IPA must be a first-class adapter boundary. Ukrainian systems should consume a normalized Cantonese IPA/phonological representation with provenance, not Jyutping directly in a parallel path.
+- Phrase-level pronunciation, colloquial/vernacular readings, literary readings, names and regional variation need explicit source-backed handling or abstention. A character table alone cannot guarantee contextual readings.
+- The Mandarin character script detector cannot be reused as a Cantonese pronunciation resolver. Input-script detection may remain a UI concern, but the pronunciation engine and data contract must be Cantonese-specific.
+
+## Task ledger
+
+| Work item | Status | Evidence / acceptance criterion |
+|---|---|---|
+| Mirror source repository | DONE_VERIFIED | Target mirror commit `6005d29...`; exact root tree SHA `4c31978...`. |
+| Inspect inherited JS and Python architecture | DONE_VERIFIED | Source modules and package metadata inspected; flow documented above. |
+| Identify stale/conflicting source documentation | DONE_VERIFIED | `docs/ARCHITECTURE.md` contains an obsolete claim that Python is not implemented; reconcile during adaptation. |
+| Establish Cantonese reference baseline | PARTIAL | LSHK scheme, Jyutping table and academic tone references identified; independent evidence matrix and source-level licensing audit remain. |
+| Decide initial Cantonese variety and output contract | BLOCKED | Maintainer must confirm whether Hong Kong Cantonese/Jyutping is the intended default or whether another regional variety is required. |
+| Select phrase-level pronunciation source/engine | TODO | Must demonstrate Cantonese lexical/contextual readings, polyphony policy, provenance and license compatibility. |
+| Build Cantonese phonology → IPA adapter | TODO | Complete onset/rime/coda/tone coverage, checked-tone handling, syllabic nasals and explicit unsupported states; independent tests required. |
+| Build Cantonese Ukrainian mapping datasets | TODO | New source-backed rows, separate systems, row-level provenance and blank/missing policy; no Mandarin data reuse as Cantonese evidence. |
+| Port browser and Python runtimes | TODO | Both must use the same declared Cantonese contract and pass cross-runtime fixtures. |
+| Cantonese gold corpus and benchmarks | TODO | Locked, license-cleared and independently adjudicated train/dev/held-out/challenge partitions; report coverage/abstention as well as errors. |
+| Human phonetic review | BLOCKED | Requires independent Cantonese linguistic adjudication for disputed IPA and Ukrainian adaptations. |
+
+## Immediate next decision
+
+Unless the maintainer specifies otherwise, use **Hong Kong Cantonese + LSHK Jyutping** as the initial language variety and romanization standard. Keep this decision separate from later decisions about pronunciation source, IPA convention and Ukrainian output systems.
