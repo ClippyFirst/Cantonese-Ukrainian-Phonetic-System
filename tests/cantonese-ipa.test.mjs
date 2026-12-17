@@ -18,7 +18,7 @@ assert.equal(jyutpingSyllableToIpa("waa2").ipa, "waː25");
 assert.equal(jyutpingSyllableToIpa("zi1").segmentalIpa, "tsi");
 assert.equal(jyutpingSyllableToIpa("ci1").segmentalIpa, "tsʰi");
 assert.equal(jyutpingSyllableToIpa("sik6").segmentalIpa, "sɪk̚");
-assert.equal(jyutpingSyllableToIpa("zuk1").segmentalIpa, "tsuk̚");
+assert.equal(jyutpingSyllableToIpa("zuk1").segmentalIpa, "tsʊk̚");
 assert.equal(jyutpingSyllableToIpa("m4").segmentalIpa, "m̩");
 assert.equal(jyutpingSyllableToIpa("ng4").segmentalIpa, "ŋ̍");
 
