@@ -200,3 +200,17 @@ The inventory is explicitly an **attested character-table set**, not the complet
 | Connect Cantonese browser/Python runtime | TODO | Separate Cantonese pipeline and parity; inherited Mandarin runtime remains untouched. |
 
 Exact-head Quality run for the new adapter is `50167379892` on head `5b50b149eab6ebbc6ffe772af6a1bc055e5892f6`; it was queued when this entry was written. Its result must be checked before claiming CI success. A local clone/test run was attempted but blocked because this execution environment could not resolve `github.com`; no local tests are claimed.
+
+
+## Complete LSHK rime-to-IPA reference matrix — 2026-12-17
+
+Added data/cantonese/lshk-rime-ipa-reference.json with all 60 rimes listed in the current official LSHK Jyutping scheme, mapped to broad IPA under the pinned Matthews–Yip/PyCantonese convention. Syllabic m and ng are separate entries. The data intentionally distinguishes official scheme membership from character-table attestation:
+- rime a is included because the official scheme notes its 2018 addition, although it is not attested in the pinned character table;
+- oet is both scheme-listed and character-table-attested;
+- the character table contains soei2 for 穗 with final oei, which is absent from the current official scheme's rime list. This outlier is marked REVIEW_REQUIRED and is not silently rewritten as eoi.
+
+Added tests/cantonese-rime-reference.test.mjs, npm run test:cantonese-rimes, and a dedicated Quality workflow step. These tests compare all 60 rime IPA outputs against the reference matrix and protect the a/oet/oei distinctions.
+
+The matrix is a complete transcription of the current scheme's listed rimes into this chosen broad IPA convention; it is not yet a Ukrainian vowel spelling table, and it does not establish speaker-level phonetic realizations.
+
+Current exact-head Quality run must be checked after the final docs commit. The previously queued run 50167492485 was associated with an earlier head and was superseded by subsequent commits; do not treat a cancelled/superseded run as a pass.
