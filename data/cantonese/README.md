@@ -24,3 +24,12 @@ The initial Jyutping-to-IPA mapping convention is based on Matthews & Yip (2011:
 - Upstream code license: MIT.
 
 The Cantonese repository implements its own small adapter and does not copy the upstream module wholesale. Context-conditioned nucleus/coda realizations and the tone contour table are attributed in the adapter documentation. The IPA convention is an initial broad convention, not a claim of narrow phonetic coverage for every Hong Kong speaker.
+
+
+## Official LSHK rime-to-IPA reference matrix
+
+`lshk-rime-ipa-reference.json` records the 60 rimes listed in the current LSHK Jyutping scheme and their broad segmental IPA values under the pinned PyCantonese/Matthews–Yip convention. The two syllabic nasal forms `m` and `ng` are listed separately because LSHK describes them as syllabic nasals, not ordinary nucleus+coda rimes.
+
+The current scheme page notes that rimes `a` and `oet` were added in 2018. The LSHK character-table snapshot attests `oet` but not `a`; the matrix retains `a` because it belongs to the scheme, and marks its character-table attestation as false.
+
+The pinned character table also contains one form with rime `oei` (`穗`, `soei2`) that is not listed in the current scheme's rime table. It is explicitly recorded as REVIEW_REQUIRED and excluded from the canonical 60-rime matrix pending source clarification. This is not silently normalized to `eoi`.
