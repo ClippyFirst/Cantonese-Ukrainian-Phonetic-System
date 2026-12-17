@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSAL_NOT_VALIDATED",
+  "mappingBoundary": "IPA onset → Ukrainian practical orthography",
+  "rows": [
+    {
+      "ipa": "p",
+      "ukrainian": "п",
+      "status": "PROPOSED",
+      "rationale": "Cantonese unaspirated voiceless stop; do not map to б."
+    },
+    {
+      "ipa": "t",
+      "ukrainian": "т",
+      "status": "PROPOSED",
+      "rationale": "Cantonese unaspirated voiceless stop; do not map to д."
+    },
+    {
+      "ipa": "k",
+      "ukrainian": "к",
+      "status": "PROPOSED",
+      "rationale": "Cantonese unaspirated voiceless stop; do not map to ґ."
+    },
+    {
+      "ipa": "pʰ",
+      "ukrainian": "пх",
+      "status": "REVIEW_REQUIRED",
+      "rationale": "Candidate digraph for aspiration; may be read as /p+x/."
+    },
+    {
+      "ipa": "tʰ",
+      "ukrainian": "тх",
+      "status": "REVIEW_REQUIRED",
+      "rationale": "Candidate digraph for aspiration; may be read as /t+x/."
+    },
+    {
+      "ipa": "kʰ",
+      "ukrainian": "кх",
+      "status": "REVIEW_REQUIRED",
+      "rationale": "Candidate digraph for aspiration; may be read as /k+x/."
+    },
+    {
+      "ipa": "kʷ",
+      "ukrainian": "кв",
+      "status": "PROPOSED",
+      "rationale": "Labialized velar approximated by velar plus в."
+    },
+    {
+      "ipa": "kʷʰ",
+      "ukrainian": "квх",
+      "status": "REVIEW_REQUIRED",
+      "rationale": "Candidate labialized aspirated stop spelling."
+    },
+    {
+      "ipa": "ts",
+      "ukrainian": "ц",
+      "status": "PROPOSED",
+      "rationale": "Ukrainian /ts/ preserves Jyutping z."
+    },
+    {
+      "ipa": "tsʰ",
+      "ukrainian": "цх",
+      "status": "REVIEW_REQUIRED",
+      "rationale": "Candidate aspiration digraph; requires native-reader evaluation."
+    },
+    {
+      "ipa": "tɕ",
+      "ukrainian": "ч",
+      "status": "REVIEW_REQUIRED",
+      "rationale": "Use only when the source IPA explicitly represents a palatalized allophone."
+    },
+    {
+      "ipa": "tʃ",
+      "ukrainian": "ч",
+      "status": "PROPOSED",
+      "rationale": "Ukrainian /tʃ/."
+    },
+    {
+      "ipa": "m",
+      "ukrainian": "м",
+      "status": "PROPOSED",
+      "rationale": "Direct approximation."
+    },
+    {
+      "ipa": "n",
+      "ukrainian": "н",
+      "status": "PROPOSED",
+      "rationale": "Direct approximation."
+    },
+    {
+      "ipa": "ŋ",
+      "ukrainian": "нг",
+      "status": "REVIEW_REQUIRED",
+      "rationale": "No native Ukrainian /ŋ/ letter; conventional digraph candidate, not нґ."
+    },
+    {
+      "ipa": "f",
+      "ukrainian": "ф",
+      "status": "PROPOSED",
+      "rationale": "Direct approximation."
+    },
+    {
+      "ipa": "h",
+      "ukrainian": "г",
+      "status": "PROPOSED",
+      "rationale": "Ukrainian /ɦ/ is the closest native glottal-fricative category; voicing differs."
+    },
+    {
+      "ipa": "x",
+      "ukrainian": "х",
+      "status": "PROPOSED",
+      "rationale": "Ukrainian /x/."
+    },
+    {
+      "ipa": "s",
+      "ukrainian": "с",
+      "status": "PROPOSED",
+      "rationale": "Direct approximation."
+    },
+    {
+      "ipa": "l",
+      "ukrainian": "л",
+      "status": "PROPOSED",
+      "rationale": "Direct approximation."
+    },
+    {
+      "ipa": "w",
+      "ukrainian": "в",
+      "status": "PROPOSED",
+      "rationale": "Onset approximated by Ukrainian в; offglide /u̯/ is handled in the rime table."
+    },
+    {
+      "ipa": "j",
+      "ukrainian": "й",
+      "status": "PROPOSED",
+      "rationale": "Ukrainian glide."
+    },
+    {
+      "ipa": "ɡ",
+      "ukrainian": "ґ",
+      "status": "PROPOSED",
+      "rationale": "Only for source-backed voiced /ɡ/, never for Jyutping g=/k/ or /ŋ/."
+    },
+    {
+      "ipa": "d͡z",
+      "ukrainian": "дз",
+      "status": "PROPOSED",
+      "rationale": "Only when source IPA actually contains /d͡z/."
+    },
+    {
+      "ipa": "d͡ʒ",
+      "ukrainian": "дж",
+      "status": "PROPOSED",
+      "rationale": "Only when source IPA actually contains /d͡ʒ/."
+    }
+  ],
+  "notes": [
+    "Jyutping b/d/g map to IPA [p/t/k], not [b/d/ɡ].",
+    "Jyutping z/c map to [ts]/[tsʰ]; ц/цх preserve the base distinction provisionally.",
+    "The broad IPA adapter does not generate [tɕ] or [tʃ] as context-conditioned allophones; ч is not a global substitute for ц.",
+    "Ukrainian г is /ɦ/ and ґ is /ɡ/; neither letter should be assigned by Russian spelling convention."
+  ]
+}
