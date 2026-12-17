@@ -1,4 +1,5 @@
 import inventory from "../../data/cantonese/lshk-attested-jyutping-syllables.json" with { type: "json" };
+import rimeReference from "../../data/cantonese/lshk-rime-ipa-reference.json" with { type: "json" };
 
 const ONSETS = ["gw", "kw", "ng", "b", "c", "d", "f", "g", "h", "j", "k", "l", "m", "n", "p", "s", "t", "w", "z", ""];
 const NUCLEI = ["aa", "oe", "eo", "yu", "ng", "a", "e", "i", "o", "u", "m"];
@@ -20,6 +21,7 @@ const CODA_IPA = {
 };
 const TONE_CONTOURS = { 1: "55", 2: "25", 3: "33", 4: "21", 5: "23", 6: "22" };
 const ATTESTED = new Set(inventory.syllables);
+const SCHEME_RIMES = new Set(rimeReference.rimes.map((row) => row.jyutpingFinal));
 
 function matchPart(body, candidates) {
   return candidates.find((candidate) => body.startsWith(candidate));
@@ -58,7 +60,10 @@ export function parseJyutpingSyllable(input) {
     syllableType: ["m", "ng"].includes(parsed.nucleus) && !parsed.onset && !parsed.coda
       ? "syllabic-nasal"
       : "ordinary",
-    inventoryStatus: ATTESTED.has(normalized) ? "attested-in-lshk-character-table" : "not-attested-in-lshk-character-table"
+    inventoryStatus: ATTESTED.has(normalized) ? "attested-in-lshk-character-table" : "not-attested-in-lshk-character-table",
+    rimeStatus: ["m", "ng"].includes(parsed.nucleus) && !parsed.onset && !parsed.coda
+      ? "scheme-listed-syllabic-nasal"
+      : SCHEME_RIMES.has(parsed.nucleus + parsed.coda) ? "scheme-listed" : "not-in-current-lshk-scheme"
   };
 }
 
