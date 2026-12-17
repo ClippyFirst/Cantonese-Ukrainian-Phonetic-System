@@ -29,7 +29,7 @@ assert.equal(checked.coda, "k");
 assert.equal(checked.checked, true);
 assert.equal(checked.inventoryStatus, "attested-in-lshk-character-table");
 
-const notAttested = parseJyutpingSyllable("vong1");
+const notAttested = parseJyutpingSyllable("zi5");
 assert.equal(notAttested.inventoryStatus, "not-attested-in-lshk-character-table");
 assert.equal(notAttested.checked, false);
 
