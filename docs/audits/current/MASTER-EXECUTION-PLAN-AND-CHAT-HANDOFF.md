@@ -663,3 +663,26 @@ Next acceptance: build a held-out, source-linked engine comparison and publish c
 A full 60-rime IPA→Ukrainian proposal and onset correspondence table are now present in data/cantonese/ukrainian-rime-proposal.json and data/cantonese/ukrainian-onset-proposal.json. JS and Python adapters consume IPA onset/rime fields only and are tested against every scheme-listed rime. The proposal uses the six-vowel Ukrainian inventory /i ɪ ɛ a ɔ u/ and absence of contrastive vowel length (Pompino-Marschall et al. 2017). It explicitly neutralizes distinctions that Ukrainian orthography cannot encode and marks approximations for /y œ ɵ/, /ŋ/→нг, aspiration digraphs and syllabic nasals as REVIEW_REQUIRED. Tone remains metadata and is omitted from default spelling.
 
 Status: full rime mapping table PARTIAL (complete coverage, but proposed and unreviewed); IPA-first JS/Python adaptation PARTIAL pending exact-head CI and specialist/native-reader evaluation. This is not a validated standard.
+
+
+### Final verification and stop ledger — 2026-12-17
+
+Corrected code/test head `1f3978ec11dc45dedc5bb3f6e14b0f21dd984aca` passed [Quality run 50169971034](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50169971034), all 5/5 jobs: main verify plus Python 3.10–3.13. Main verify passed Python wheel/sdist build and installation, Python package tests, JavaScript unit/integration tests, dedicated Cantonese IPA/rime/Ukrainian adapter tests, generated-data determinism, benchmark validators, acoustic guards, production build, conversion benchmark, release constraints, and Playwright Chromium/WebKit browser regressions. The previous stale zi5 test assertion was corrected before this passing run.
+
+Final status:
+| Work item | Status | Next acceptance |
+|---|---|---|
+| Pinned LSHK character-table inventory and provenance | DONE_VERIFIED | 2,336 attested forms, exact commit/blob, CC BY 4.0 attribution. |
+| Official LSHK 60-rime broad IPA matrix | DONE_VERIFIED | All 60 tested; a/oet and oei discrepancy explicitly handled. |
+| JS/Python Jyutping syllable→IPA adapters | DONE_VERIFIED (adapter scope) | Passed all runtimes and tests; contextual Han G2P remains separate. |
+| JS/Python IPA-first Ukrainian practical proposal adapters | DONE_VERIFIED (proposal implementation) | All 60 rimes and onset proposal rows tested; linguistic choices remain unvalidated. |
+| Ukrainian vowel/consonant practical correspondence table | PARTIAL | Independent Ukrainian phonetic/orthographic and native-reader review, especially aspiration, /y œ ɵ/, /ŋ/, glides and syllabic nasals. |
+| Contextual Han-to-Jyutping engine comparison | TODO | Held-out, source-linked benchmark of pinned ToJyutping Python/JS vs PyCantonese; no accuracy score yet. |
+| ToJyutping bundled trie data lineage/redistribution terms | BLOCKED | Obtain explicit upstream provenance/terms before bundling the trie in production. |
+| Full Cantonese browser/Python text converter | TODO | Contextual G2P, word segmentation, source spans, UI integration and parity. |
+| Independent specialist review | BLOCKED | Requires Cantonese phonetics and Ukrainian orthography reviewers/native readers. |
+| Merge/release/deployment | DEFERRED | PR remains draft; no release/deployment performed. |
+
+The tested code head is `1f3978ec...`; the final audit/handoff commits after it are documentation-only. No code/data/test changes were made after the passing run. A local git clone was blocked by DNS to github.com; CI provides the actual executed verification evidence.
+
+**Release decision:** verified partial Cantonese prototype/research baseline, not release-ready and not yet a full contextual text converter.
