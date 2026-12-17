@@ -269,3 +269,20 @@ The vowel adaptation is based on the JIPA Ukrainian illustration (Pompino-Marsch
 The IPA-first adapter consumes onsetIpa and rimeIpa, not Jyutping graphemes. Tone remains metadata and is omitted from orthographic output. Aspirated consonant digraphs пх/тх/кх, цх and квх remain REVIEW_REQUIRED; they preserve an aspiration distinction provisionally but may be read as a stop followed by /x/. Syllabicity of m̩/ŋ̍ is retained internally but not represented in the proposed Ukrainian spelling.
 
 Status: complete 60-rime output table PARTIAL (all rows proposed, not validated); JS/Python proposal parity PARTIAL pending exact-head CI; independent Ukrainian phonetic/orthographic review BLOCKED.
+
+
+## Final verification — corrected implementation head
+
+<badge>Quality run passed</badge>
+
+The corrected implementation head `1f3978ec11dc45dedc5bb3f6e14b0f21dd984aca` passed Quality run [50169971034](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50169971034), all **5/5 jobs**:
+- `verify`: success;
+- Python 3.10, 3.11, 3.12 and 3.13: all success.
+
+The verify job passed: dependency installation; canonical data generation and drift checks; clean Python wheel build/install; source distribution content and tests; full Python tests; existing JS unit/integration suite; Cantonese Jyutping/IPA tests; 60-rime matrix tests; IPA-first Ukrainian proposal tests; benchmark corpus validators; acoustic input guards; production bundle build; deterministic generated mappings; conversion benchmark; release constraints; Playwright browser installation and Chromium/WebKit browser regression tests; artifact uploads.
+
+One earlier Python run failed because a stale test expected zi5's rime to be outside the scheme. The implementation correctly reported scheme-listed rime i with an unattested exact syllable+tone form. The test expectation was corrected in the tested head, and the complete final run passed.
+
+The local git clone remained blocked by DNS resolution of github.com; no local command results are claimed. CI is the executed verification evidence.
+
+**Verified scope boundary:** these results verify the standalone Jyutping syllable→IPA adapters, the IPA-first Ukrainian proposal adapter, data generation/packaging and inherited regression gates. They do not verify contextual Han-to-Jyutping G2P, sentence segmentation, speaker-specific surface phonetics, or independent expert/native-reader approval. The repository remains a partial Cantonese prototype, not release-ready.
