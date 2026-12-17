@@ -228,3 +228,8 @@ A separate experimental Python package now mirrors the JavaScript Jyutping→IPA
 This is intentionally outside the inherited Mandarin zhua package. It provides parity only for syllable parsing and broad IPA conversion, not contextual Han-text G2P or Ukrainian output.
 
 Updated status: JS and Python IPA adapters PARTIAL pending exact-head CI and broader parser review; 60-rime IPA reference DONE_VERIFIED as a documented data table, pending CI; full contextual engine and Ukrainian practical adaptation remain TODO/BLOCKED as previously recorded.
+
+
+## Separate official-rime and character-table statuses
+
+Both JS and Python adapters now expose rimeStatus and inventoryStatus separately. This prevents two common false inferences: absence from a character list does not invalidate an official scheme rime (e.g. a1), and presence in the character list does not automatically make a rime part of the current scheme (e.g. soei2 with oei). Regression tests cover these cases alongside an unattested tone form (zi5). The token contract now specifies both statuses.
