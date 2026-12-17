@@ -18,7 +18,8 @@
     "build": "npm run validate:data && npm run generate:data && vite build",
     "audit:ipa:uw": "node scripts/audit-uw-ipa-differential.mjs",
     "audit:ipa:uw:check": "node scripts/audit-uw-ipa-differential.mjs --check",
-    "validate:benchmark-corpus": "node scripts/validate-benchmark-corpus.mjs"
+    "validate:benchmark-corpus": "node scripts/validate-benchmark-corpus.mjs",
+    "test:cantonese-ipa": "node tests/cantonese-ipa.test.mjs"
   },
   "dependencies": {
     "@pinyin-pro/data": "1.3.1",
