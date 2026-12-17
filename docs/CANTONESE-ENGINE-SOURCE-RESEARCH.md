@@ -404,3 +404,42 @@ This is a valuable **algorithmic and provenance comparator**, but not a clean dr
 The xjyutping source map also refines the ToJyutping lineage finding: an independent downstream project says the ToJyutping word list is used to choose among Rime readings and adds 512 words. This is **partial lineage evidence**, not proof that every entry in the 370 KB ToJyutping trie is derived from Rime or that the trie is a complete verbatim copy. Keep the upstream BSD-2-Clause notice and do not strip any applicable Rime CC BY 4.0 attribution if that data is redistributed. Request a file-level inventory/build recipe from upstream before bundling the trie.
 
 Sources: [xjyutping 1.5.0 documentation, §§3 and 9](https://mirror.truenetwork.ru/CTAN/macros/latex/contrib/xjyutping/xjyutping-doc.pdf), [CTAN xjyutping package](https://www.ctan.org/pkg/xjyutping).
+
+
+## Independent corpus candidates and licensing screen — 2026-12-18
+
+### SpiCE: best candidate for a manually re-annotated external test subset
+
+The SpiCE corpus is released under CC BY 4.0 and contains 34 Cantonese-English bilingual participants from Metro Vancouver, with audio and Praat TextGrid tiers. Its orthographic transcripts were hand-corrected by bilingual research assistants. However, the existing Jyutping pronunciation dictionary was generated using PyCantonese plus manual entries, and its phone tiers were force-aligned and only coarsely inspected, not manually corrected. Thus:
+- **Do not use SpiCE's existing Jyutping dictionary or phone tiers as independent gold for PyCantonese.**
+- A rights-cleared, independently annotated subset may be built from its audio and hand-corrected orthographic transcripts, with two qualified annotators and adjudication from the audio.
+- Treat it as a Metro Vancouver bilingual-community / external-domain evaluation set, not as a representative sample of all Hong Kong speakers. Record speaker background and code-switching context; split by participant/session, not by utterance.
+- Preserve CC BY 4.0 attribution and citation; do not add extra restrictions to a redistributed adaptation.
+
+This is the strongest currently identified **candidate source** for a manually re-annotated, openly shareable subset, but the corpus has not been downloaded or annotated in this task.
+
+Sources: [SpiCE download and CC BY 4.0 terms](https://spice-corpus.readthedocs.io/en/latest/download/), [design and participant community](https://spice-corpus.readthedocs.io/en/latest/design/), [transcription and PyCantonese provenance](https://spice-corpus.readthedocs.io/en/latest/transcription/).
+
+### WenetSpeech-Yue: large-scale error mining only, not gold
+
+The ASLP-lab WenetSpeech-Yue dataset page declares CC BY-NC 4.0. Its project documentation describes a large Cantonese speech collection and metadata fields including ASR transcript outputs, confidence, Jyutping confidence, timestamps and speaker attributes. This is useful for discovering candidate hard cases and domain coverage, but:
+- its non-commercial license is not suitable for an unrestricted commercial product/data release;
+- confidence-bearing automatic transcripts are not independent gold;
+- any evaluation subset requires manual review against audio and a separate license/source-rights check for the underlying recordings;
+- do not redistribute its source audio or metadata in this repository.
+
+Sources: [WenetSpeech-Yue dataset and license](https://huggingface.co/datasets/ASLP-lab/WenetSpeech-Yue), [official project repository](https://github.com/ASLP-lab/WenetSpeech-Yue).
+
+### Magic Data Cantonese datasets: not a primary HK-standard gold source
+
+The inspected MagicHub Cantonese TTS Lite and ASR-CCantCSC listings identify Guangzhou Cantonese and CC BY-NC-ND 4.0. TTS Lite is about 10 minutes from one speaker; ASR-CCantCSC is a 4.25-hour spontaneous conversational corpus from ten speaker pairs. These may help a separately scoped Guangzhou-variant robustness study, but non-commercial/no-derivatives terms constrain redistribution and derivative annotations, and Guangzhou variety is not the selected Hong Kong target. Do not use them as the primary HK Cantonese gold set or copy their audio/transcripts.
+
+Sources: [MagicData Cantonese TTS Lite](https://magichub.com/datasets/magicdata-dialect-cantonese-tts-lite/), [MagicData ASR-CCantCSC](https://magichub.com/datasets/guangzhou-cantonese-conversational-speech-corpus/).
+
+### Corpus decision
+
+1. Prioritize a small SpiCE subset for a new audio-based, manually adjudicated test set, with participant-level split and an explicit Metro Vancouver bilingual-domain label.
+2. Keep the existing PyCantonese-derived SpiCE pronunciation dictionary and force-aligned phone tier out of gold annotation.
+3. Use WenetSpeech-Yue only as a non-commercial error-mining candidate after rights review; do not call automatic confidence labels gold.
+4. Keep MagicHub Guangzhou datasets as a separate, license-restricted regional robustness lead, not the Hong Kong core.
+5. No dataset was downloaded, transformed, or copied into the repository in this pass; this is a source-screening decision, not a completed corpus build.
