@@ -292,3 +292,44 @@ Do not score the examples as gold until the intended Hong Kong reading and conte
 | Production engine choice | TODO | Requires benchmark, source-data rights review and abstention policy. |
 
 No engine dependency, external dictionary, or source data was added to the runtime in this update.
+
+
+## Non-gold cross-runtime smoke harness — verified 2026-12-18
+
+A reproducible smoke harness now lives in `research/cantonese-g2p-smoke/`:
+
+- `fixtures.json`: six explicitly `NOT_GOLD` inputs, including `蛋`, `蛋糕`, `上堂終於講到分數`, `好學生`, `香港人講廣東話。` and unknown-character/punctuation probes.
+- `requirements.txt`: ToJyutping Python 3.2.0 and PyCantonese 5.0.0.
+- `package.json`: ToJyutping JavaScript 3.1.1, isolated from the production application dependencies.
+- Python and JavaScript runners capture raw Jyutping, candidate lists, IPA, segmentation, environment versions and elapsed times. They separately record first-call initialization time from warmed per-fixture calls.
+- `validate_outputs.py` asserts exact ToJyutping Python/JS parity over the six non-gold fixtures. It explicitly does not score linguistic accuracy or PyCantonese agreement.
+- `.github/workflows/cantonese-g2p-smoke.yml` installs the pinned research-only engines, captures outputs, validates the non-gold guard and cross-runtime parity, then uploads the raw JSON artifacts.
+
+### Verified execution
+
+- Smoke workflow [50173783194](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50173783194): **success**. All six fixtures were captured for ToJyutping Python, ToJyutping JavaScript and PyCantonese; artifact `cantonese-g2p-non-gold-smoke` uploaded. The parity validator passed for ToJyutping Python vs JavaScript across Jyutping, candidate readings, IPA and IPA candidates.
+- Full Quality workflow [50173783182](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50173783182): **success, 5/5 jobs**, on the same code/test head `0035e34847465c1b1870d008718d301d4dfaa079`.
+
+### Observations from raw outputs — not correctness judgments
+
+1. ToJyutping Python 3.2.0 and JavaScript 3.1.1 returned identical Jyutping, candidate lists, IPA and IPA-candidate outputs on all six fixtures. This is a six-case smoke parity result, not exhaustive package parity or linguistic validation.
+2. Both ToJyutping and PyCantonese returned `蛋 → daan2` and `蛋糕 → daan6 gou1` in these fixtures.
+3. For `上堂終於講到分數`, ToJyutping's default output gave character-level `分 fan1`; PyCantonese segmented `分數` as a phrase and returned `fan6 sou3`. This is a real engine disagreement captured for adjudication, not evidence that either engine is correct for an intended interpretation.
+4. For `好學生`, ToJyutping returned character-level items while PyCantonese segmented `學生` as a word. Segmentation is therefore a separate comparison target, not a formatting detail.
+5. All three engine paths abstained on the test unknown character `𠮷` and punctuation, returning `None`/empty candidates rather than inventing a reading.
+6. The IPA strings are not directly comparable as identical output conventions: ToJyutping emits contour diacritics while PyCantonese's documented default uses Chao-style tone digits. Normalize only after an explicit IPA contract is adopted.
+7. The first PyCantonese call on the CI runner included about 1.16 seconds of initialization; later fixture calls were warm. These six fixture timings are diagnostics only, not a performance benchmark or a basis for engine selection.
+
+### Updated gate status
+
+| Gate | Status | Evidence / next acceptance |
+|---|---|---|
+| Pinned Python/JS/PyCantonese smoke runners | DONE_VERIFIED | Smoke workflow 50173783194, raw JSON artifact uploaded. |
+| ToJyutping Python/JS parity | DONE_VERIFIED (six non-gold fixtures only) | Exact output parity validated for Jyutping, candidates and IPA fields. |
+| Unknown/punctuation abstention smoke | DONE_VERIFIED (fixture scope only) | All candidate paths returned null/None for `𠮷` and punctuation. |
+| Contextual reading and segmentation correctness | TODO | Independently adjudicate `分數` and other polyphonic compounds with documented context and source-backed gold. |
+| Held-out benchmark and accuracy metrics | TODO | Expand to independent reviewed gold with lexical/source split, confidence intervals, tone/coda and segmentation metrics. |
+| ToJyutping trie redistribution rights | BLOCKED | Smoke use via pinned package install does not grant redistribution rights; obtain upstream provenance and terms. |
+| Production engine selection | TODO | Do not choose based on non-gold smoke parity or anecdotal disagreement. |
+
+The smoke workflow is a research-only optional CI job. No ToJyutping trie, PyCantonese corpus or other third-party dictionary was copied into the runtime package or repository data. No benchmark accuracy score was calculated.
