@@ -289,3 +289,14 @@ The inventory is only the LSHK character table's attested form set, not the full
 Exact-head CI run 50167379892 was queued on commit 5b50b149eab6ebbc6ffe772af6a1bc055e5892f6; subsequent documentation commits may trigger a new run. Check the actual latest PR head and its run before reporting a result. A local git clone was attempted but DNS/network access to github.com failed; no local tests are claimed.
 
 Current next tasks: inspect exact-head CI; fix adapter failures if any; implement Python parity; build the pinned contextual Jyutping engine spike; complete Ukrainian vowel/rime adaptation only after the phonological/orthographic decisions are evidence-backed.
+
+
+### Full LSHK rime matrix follow-up
+
+Added data/cantonese/lshk-rime-ipa-reference.json with the 60 rimes listed by the current LSHK scheme, mapped to the broad PyCantonese/Matthews–Yip IPA convention. Syllabic m and ng are separately represented. The current LSHK scheme notes that a and oet were added in 2018; a is included in the official rime matrix despite not appearing in the pinned character-table attestation set.
+
+Found one table/scheme discrepancy: the LSHK character table has soei2 for 穗 (final oei), but oei is not listed among the current official scheme rimes. It is flagged REVIEW_REQUIRED and not silently normalized to eoi.
+
+Regression test tests/cantonese-rime-reference.test.mjs checks all 60 rimes, the a/oet distinction, syllabic nasals and the oei outlier. CI step and npm run test:cantonese-rimes added.
+
+The complete rime matrix is IPA evidence only. The Ukrainian vowel spelling/neutralization table remains TODO and must be designed separately.
