@@ -33,3 +33,13 @@ The Cantonese repository implements its own small adapter and does not copy the 
 The current scheme page notes that rimes `a` and `oet` were added in 2018. The LSHK character-table snapshot attests `oet` but not `a`; the matrix retains `a` because it belongs to the scheme, and marks its character-table attestation as false.
 
 The pinned character table also contains one form with rime `oei` (`穗`, `soei2`) that is not listed in the current scheme's rime table. It is explicitly recorded as REVIEW_REQUIRED and excluded from the canonical 60-rime matrix pending source clarification. This is not silently normalized to `eoi`.
+
+
+## Ukrainian practical transcription proposal data
+
+- `ukrainian-rime-proposal.json`: proposed IPA-rime → Ukrainian orthographic mapping for all 60 official scheme rimes and the two syllabic nasal forms. The mappings are project-authored proposals, not upstream source data or a validated standard.
+- `ukrainian-onset-proposal.json`: proposed IPA-onset → Ukrainian practical spelling table, including explicit REVIEW_REQUIRED aspiration and velar-nasal cases.
+
+The proposal uses the six-vowel Ukrainian inventory and the absence of contrastive vowel length described in Pompino-Marschall, Steriopolo & Żygis (2017), “Ukrainian”, Journal of the IPA, DOI 10.1017/S0025100316000372. Source: https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/ukrainian/D20ECF62B57E4162670BD938A4B8EA33.
+
+These files are project decisions and carry no claim of external expert approval. REVIEW_REQUIRED rows must not be promoted to verified mappings without native-reader/specialist evaluation.
