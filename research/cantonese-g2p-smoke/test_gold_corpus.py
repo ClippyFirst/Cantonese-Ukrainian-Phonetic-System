@@ -7,9 +7,9 @@ from validate_gold_corpus import validate
 def base_record():
     return {
         "id": "test-fraction-reading",
-        "text": "分數",
-        "context": "The speaker is explaining a mathematical fraction in a classroom.",
-        "interpretation": "fraction",
+        "text": "SYNTHETIC-TEST-TOKEN",
+        "context": "Synthetic unit-test context; no linguistic annotation is asserted.",
+        "interpretation": "validator fixture only",
         "language_variant": "yue-HK",
         "split": "test",
         "status": "ADJUDICATED",
@@ -22,15 +22,15 @@ def base_record():
             "redistribution": "not_redistributable",
         },
         "annotations": [
-            {"annotator_id": "annotator-a", "jyutping": "fan6 sou3", "segmentation": ["分數"]},
+            {"annotator_id": "annotator-a", "jyutping": "SYNTHETIC-PLACEHOLDER", "segmentation": ["SYNTHETIC-TEST-TOKEN"]},
             {"annotator_id": "annotator-b", "jyutping": "fan6 sou3", "segmentation": ["分數"]},
         ],
         "adjudication": {
             "adjudicator_id": "adjudicator-a",
-            "rationale": "Illustrative test fixture only; not an actual Cantonese gold annotation.",
+            "rationale": "Synthetic validator test; not a linguistic annotation.",
             "jyutping": "fan6 sou3",
-            "ipa": "fɐn˨ sou̯˧",
-            "ipa_convention": "Illustrative broad IPA with Chao tone values; not validated.",
+            "ipa": "SYNTHETIC-PLACEHOLDER",
+            "ipa_convention": "Synthetic placeholder; no IPA convention asserted.",
         },
     }
 
