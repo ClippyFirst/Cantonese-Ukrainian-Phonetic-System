@@ -1,4 +1,7 @@
-from cantonese_ukrainian import transcribe_ipa_syllable
+import json
+from pathlib import Path
+
+from cantonese_ukrainian import jyutping_syllable_to_ipa, transcribe_ipa_syllable
 
 
 def test_ipa_first_consonant_mappings():
@@ -29,3 +32,18 @@ def test_syllabic_nasal_and_unsupported_ipa():
     assert transcribe_ipa_syllable(rime_ipa="ŋ̍")["output"] == "нг"
     assert transcribe_ipa_syllable(onset_ipa="q", rime_ipa="aː")["status"] == "UNSUPPORTED"
     assert transcribe_ipa_syllable(rime_ipa="unknown")["status"] == "UNSUPPORTED"
+
+
+def test_all_sixty_rimes_match_ipa_first_ukrainian_table():
+    data_path = Path(__file__).parents[1] / "src/cantonese_ukrainian/data/ukrainian-rime-proposal.json"
+    data = json.loads(data_path.read_text(encoding="utf-8"))
+    for row in data["rows"]:
+        ipa = jyutping_syllable_to_ipa(row["jyutpingFinal"] + "1")
+        result = transcribe_ipa_syllable(onset_ipa=ipa["onsetIpa"], rime_ipa=ipa["rimeIpa"])
+        assert result["output"] == row["ukrainian"], row["jyutpingFinal"]
+
+
+def test_syllabic_nasal_and_aspiration_review_status():
+    assert transcribe_ipa_syllable(rime_ipa="m̩")["output"] == "м"
+    assert transcribe_ipa_syllable(rime_ipa="ŋ̍")["output"] == "нг"
+    assert transcribe_ipa_syllable(onset_ipa="tsʰ", rime_ipa="aː")["status"] == "REVIEW_REQUIRED"
