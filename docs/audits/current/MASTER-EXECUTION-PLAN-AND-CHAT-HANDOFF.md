@@ -637,3 +637,10 @@ Added a separate matrix for all 60 rimes in the current official LSHK scheme, pl
 New artifact: data/cantonese/lshk-rime-ipa-reference.json. New test: tests/cantonese-rime-reference.test.mjs. New CI command: npm run test:cantonese-rimes.
 
 This completes a 60-rime IPA reference matrix, not the Ukrainian orthographic vowel mapping. Ukrainian vowel spellings, length neutralization, and independent native-reader review remain open.
+
+
+### Python adapter parity milestone
+
+Added a separate experimental Python package cantonese_ukrainian with a Jyutping syllable parser and broad IPA adapter mirroring src/cantonese/jyutping-ipa.js. Canonical LSHK JSON data are synchronized into its package data by scripts/generate-mappings.mjs. Python tests cover representative shared outputs and all 60 official LSHK rimes; wheel assertions and generated-file drift checks now include these data artifacts.
+
+Status: cross-runtime Jyutping syllable→IPA parity is PARTIAL pending CI and broader conformance review. This does not implement Han-text contextual G2P, source-span mapping, or Ukrainian practical transcription. Keep it separate from the inherited Mandarin zhua package.
