@@ -70,3 +70,84 @@ The spike should use a small source-linked set that deliberately includes:
 Compare per-token Jyutping, parsed onset/nucleus/coda/tone, IPA, abstention and runtime latency. Do not compare only final Ukrainian strings, because that would conflate pronunciation resolution with Ukrainian adaptation.
 
 No dataset, model, or code from these candidate projects has been copied into this repository in this audit.
+
+
+## Confirmed language contract and source-code inspection (2026-12-17)
+
+The maintainer confirmed **Hong Kong Cantonese + official LSHK Jyutping** as the initial target. This is now a project decision, not a provisional suggestion. It does not claim coverage of every Hong Kong speaker, colloquial variant, literary reading, or tone sandhi environment.
+
+Primary standard:
+- LSHK's official page lists the onset inventory, nuclei, codas, syllabic nasals and six Jyutping tone digits. Tone digits are written after each syllable. The scheme also documents additions made in 2018, so the implementation must follow the current page rather than a frozen older inventory.
+- The character table maintained by the LSHK Jyutping Workgroup contains over 29,000 character readings and explicitly declares CC BY 4.0. It is a character pronunciation reference, not a context resolver.
+
+### Important refinement: ToJyutping is not automatically a context-aware sentence disambiguator
+
+Inspection of its current Python README shows:
+- It exposes character-level top readings and ordered candidate readings.
+- It supports user-supplied phrase/character overrides and exclusion of built-in entries.
+- It explicitly demonstrates homographs in 上堂終於講到分數 and explains how the default phrase override can be removed/replaced.
+- Its README says the first candidate is ranked as most likely in a sentence and claims 99% accuracy, but the repository's README does not provide a sufficiently inspectable, independently reproducible held-out benchmark protocol for that number.
+- Python package source declares version 3.2.0 in `src/ToJyutping/version.py`; the separately maintained npm package manifest declares version 3.1.1. Do not assume the two versions have identical dictionaries or behavior; pin and test them separately.
+- Both repositories declare BSD-2-Clause. The Python package bundles `trie.txt`; its exact data provenance should be reviewed before redistribution or treating it as a clean-room dataset.
+
+Therefore ToJyutping is a candidate generator / baseline with phrase overrides, not yet an accepted contextual G2P authority. Its candidate output is useful for ambiguity reporting and for a comparison harness.
+
+### Important refinement: PyCantonese's G2P provenance is inspectable
+
+The current PyCantonese 5.0.0 documentation and source describe:
+- `characters_to_jyutping()` uses word segmentation and maps segmented words to Jyutping.
+- Its mapping is built from HKCanCor token frequencies plus Rime-Cantonese word/character entries; the Rime entries override conflicting HKCanCor entries.
+- Unknown characters and punctuation return `None`, which is a useful explicit abstention behavior.
+- `parse_jyutping()` exposes onset, nucleus, coda and tone as structured fields.
+- `jyutping_to_ipa()` is an inspectable, configurable component; the documented default maps stop codas to unreleased `p̚/t̚/k̚` and tone digits to contour values.
+- Its G2P helper composes character-to-Jyutping and Jyutping-to-IPA, making the IPA boundary explicit.
+
+The exact source README for the bundled Rime-derived mapping says it is based on pinned upstream commits and is CC BY 4.0. HKCanCor data are CC BY. PyCantonese's package-level license is MIT, but package data are separately licensed. Its package documentation also lists CantoMap (GPL-3.0), Common Voice (MPL 2.0) and a CC0 parallel corpus; those unrelated corpora must not be assumed to be part of the Jyutping G2P data path. The current G2P mapping path inspected here specifically uses HKCanCor and Rime-Cantonese. Record each included artifact's actual lineage, not the entire package's license as a single label.
+
+### IPA convention is a separate acceptance decision
+
+PyCantonese's default IPA adapter and ToJyutping's IPA output are not identical representations. For example, their handling of stop release, vowel length, diphthongs, affricate notation and tone notation differs. Do not silently select one as the project's target. The Cantonese IPA contract must state:
+- phonemic vs narrow phonetic level;
+- onset and coda symbols, including unreleased checked stops;
+- vowel length and diphthong conventions;
+- tone representation (lexical tone digits retained as metadata; surface contour rendered separately);
+- syllable boundaries and syllabic nasals;
+- provenance and uncertainty for every mapped token.
+
+For the Ukrainian adaptation layer, prefer a stable normalized phonological/IPA token schema with tone as a separate typed feature, rather than making tone diacritics part of a lossy string key. Preserve the full IPA string for audit and display.
+
+## Reproducible spike acceptance plan
+
+Do not install both engines into production yet. First create a small, pinned comparison harness with these adapters:
+
+1. Python ToJyutping 3.2.0.
+2. JavaScript ToJyutping 3.1.1.
+3. PyCantonese 5.0.0.
+4. LSHK Jyutping character table (exact upstream commit pinned; CC BY 4.0).
+
+For each fixture, capture raw input, expected segmentation (if adjudicated), engine output, candidate list, parsed onset/nucleus/coda/tone, IPA, unknown/abstention status, engine version, source artifact/version, and license/provenance. Never convert an engine's top-ranked guess into gold truth.
+
+Fixture classes:
+- common Hong Kong Cantonese sentences and multi-character lexical items;
+- phrase-sensitive/polyphonic characters and changed-tone cases, including the published 蛋 / 蛋糕 contrast;
+- stop codas `-p/-t/-k`, nasal codas `-m/-n/-ng`, vocalic codas `-i/-u`;
+- syllabic `m` and `ng`;
+- all six tone categories, with checked syllables explicitly stratified;
+- characters absent from a given lexicon, mixed Traditional/Simplified input and colloquial characters;
+- punctuation, Latin text, digits and mixed-script spans.
+
+Report exact-match Jyutping accuracy only against reviewed gold; separately report character coverage, word segmentation, candidate recall, tone errors, coda errors, IPA agreement, abstention rate, and latency. Split by lexical item/source so the same word or source-derived entries cannot leak from development into held-out evaluation. The corpus must remain small until licensing and independent adjudication are complete.
+
+### Current gate status
+
+| Gate | Status |
+|---|---|
+| Hong Kong Cantonese + LSHK Jyutping target | DONE_VERIFIED — maintainer confirmation |
+| Official Jyutping inventory and LSHK character-table license inspected | DONE_VERIFIED |
+| ToJyutping Python/JS package versions and declared code licenses inspected | PARTIAL — data lineage and package parity remain |
+| ToJyutping phrase ambiguity behavior inspected | DONE_VERIFIED — not enough to certify accuracy |
+| PyCantonese G2P source path, parser and IPA implementation inspected | DONE_VERIFIED |
+| Per-file dataset provenance / licensing register | PARTIAL |
+| Independent IPA convention and phonetic adjudication | TODO / BLOCKED on expert review |
+| Cross-engine fixture harness and held-out benchmark | TODO |
+| Production engine selection | TODO — evidence-gated |
