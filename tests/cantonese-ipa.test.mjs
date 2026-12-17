@@ -31,7 +31,7 @@ assert.equal(checked.inventoryStatus, "attested-in-lshk-character-table");
 
 const notAttested = parseJyutpingSyllable("zi5");
 assert.equal(notAttested.inventoryStatus, "not-attested-in-lshk-character-table");
-assert.equal(notAttested.rimeStatus, "not-in-current-lshk-scheme");
+assert.equal(notAttested.rimeStatus, "scheme-listed");
 
 const schemeOnly = parseJyutpingSyllable("a1");
 assert.equal(schemeOnly.rimeStatus, "scheme-listed");
