@@ -628,3 +628,12 @@ Updated task ledger:
 | Browser/Python Cantonese runtime integration | TODO | Separate Cantonese pipeline, source spans, abstention and parity. |
 
 Exact-head Quality run 50167379892 was queued on earlier adapter head 5b50b149eab6ebbc6ffe772af6a1bc055e5892f6. Subsequent documentation commits may have triggered a later run. Check the latest PR head and actual run conclusion; do not infer success. A local clone/test attempt failed because github.com could not be resolved in the execution environment.
+
+
+### Complete official LSHK rime-to-IPA matrix
+
+Added a separate matrix for all 60 rimes in the current official LSHK scheme, plus separate entries for syllabic m/ng. The table is mapped to the broad PyCantonese/Matthews–Yip IPA convention and tested across all 60 entries. The current LSHK scheme page says a and oet were added in 2018; a is retained as scheme-listed despite not being attested in the pinned character table. The character table's soei2 (穗) has final oei, which is absent from the current official scheme's rime list; it is explicitly REVIEW_REQUIRED and not normalized.
+
+New artifact: data/cantonese/lshk-rime-ipa-reference.json. New test: tests/cantonese-rime-reference.test.mjs. New CI command: npm run test:cantonese-rimes.
+
+This completes a 60-rime IPA reference matrix, not the Ukrainian orthographic vowel mapping. Ukrainian vowel spellings, length neutralization, and independent native-reader review remain open.
