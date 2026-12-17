@@ -13,3 +13,10 @@ await fs.copyFile(new URL('../zh-in-ua.csv', import.meta.url), packageData);
 const scriptMap = new URL('../python/src/zhua/data/traditional-to-simplified.json', import.meta.url);
 await fs.writeFile(scriptMap, JSON.stringify(traditionalToSimplified) + '\n', 'utf8');
 console.log(`Generated ${output.length} bytes of JS maps, synchronized Python CSV data and ${Object.keys(traditionalToSimplified).length} script variants.`);
+
+const cantoneseData = new URL('../data/cantonese/', import.meta.url);
+const pythonCantoneseData = new URL('../python/src/cantonese_ukrainian/data/', import.meta.url);
+await fs.mkdir(pythonCantoneseData, { recursive: true });
+for (const name of ['lshk-attested-jyutping-syllables.json', 'lshk-rime-ipa-reference.json']) {
+  await fs.copyFile(new URL(name, cantoneseData), new URL(name, pythonCantoneseData));
+}
