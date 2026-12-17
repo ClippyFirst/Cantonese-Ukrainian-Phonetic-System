@@ -1,0 +1,26 @@
+# Cantonese source data
+
+## LSHK Jyutping attested syllable inventory
+
+`lshk-attested-jyutping-syllables.json` is derived from the `list.tsv` character table in the LSHK Jyutping Table repository.
+
+- Upstream: https://github.com/lshk-org/jyutping-table
+- Pinned upstream commit: `dad2dd6d6f02fc51138ecc6818f7b38eba5c2ad3`
+- Source blob (`list.tsv`): `522f41701dd10c4da08d82923ef7ae40d14b9ffb`
+- License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+- Derived output: 2,336 unique Jyutping syllable forms, including tone digits, extracted from the character table's `JP` column.
+
+Attribution: Linguistic Society of Hong Kong, *Jyutping Table*. The project extracts and deduplicates Jyutping forms from the pinned `list.tsv`; it does not redistribute the complete character-to-pronunciation table.
+
+**Scope warning:** this is an attested character-table inventory, not a complete theoretical syllable grammar, word list, or colloquial vocabulary. A structurally valid Jyutping form absent from this file is reported as not attested in this particular source; it is not automatically rejected as invalid.
+
+## IPA adapter reference
+
+The initial Jyutping-to-IPA mapping convention is based on Matthews & Yip (2011: 461–463), following the inspectable implementation in PyCantonese 5.0.0:
+
+- Upstream: https://github.com/jacksonllee/pycantonese
+- Pinned source commit: `3d729c01e53f6056cb1c6c527953837e9a106147`
+- Relevant upstream source: `src/pycantonese/jyutping/ipa.py`
+- Upstream code license: MIT.
+
+The Cantonese repository implements its own small adapter and does not copy the upstream module wholesale. Context-conditioned nucleus/coda realizations and the tone contour table are attributed in the adapter documentation. The IPA convention is an initial broad convention, not a claim of narrow phonetic coverage for every Hong Kong speaker.
