@@ -77,7 +77,7 @@ def validate(data: dict) -> list[str]:
         if digest is not None and (not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest)):
             errors.append(f"{prefix}.source.artifact_sha256 must be 64 lowercase hex characters")
         source_id = source.get("source_id")
-        if isinstance(source_id, str) and source_id.strip() and split in SPLITS:
+        if isinstance(source_id, str) and source_id.strip() and isinstance(split, str) and split in SPLITS:
             prior = source_splits.setdefault(source_id, split)
             if prior != split:
                 errors.append(
