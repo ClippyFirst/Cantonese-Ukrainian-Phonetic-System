@@ -59,6 +59,18 @@ class GoldCorpusValidationTests(unittest.TestCase):
         errors = validate({"schema_version": 1, "corpus_id": "x", "records": [row]})
         self.assertTrue(any("must not publish adjudication" in e for e in errors))
 
+    def test_malformed_types_return_errors_not_exceptions(self):
+        row = base_record()
+        row["split"] = ["test"]
+        row["status"] = ["ADJUDICATED"]
+        row["source"]["kind"] = ["native_speaker_elicitation"]
+        row["source"]["redistribution"] = ["not_redistributable"]
+        errors = validate({"schema_version": 1, "corpus_id": "x", "records": [row]})
+        self.assertTrue(any(".split must be one of" in e for e in errors))
+        self.assertTrue(any(".status is invalid" in e for e in errors))
+        self.assertTrue(any(".source.kind is invalid" in e for e in errors))
+        self.assertTrue(any(".source.redistribution is invalid" in e for e in errors))
+
     def test_missing_context_and_license_are_rejected(self):
         row = base_record()
         row["context"] = ""
