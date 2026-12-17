@@ -90,12 +90,16 @@ def jyutping_syllable_to_ipa(value: str) -> dict[str, Any]:
         nucleus = "o"
     if token["coda"] == "i" and token["nucleus"] in ("eo", "u", "o"):
         coda = "y"
-    segmental = onset + nucleus + coda
+    rime_ipa = nucleus + coda
     if token["syllableType"] == "syllabic-nasal":
-        segmental += "̩" if token["nucleus"] == "m" else "̍"
+        rime_ipa += "̩" if token["nucleus"] == "m" else "̍"
+    onset_ipa = onset
+    segmental = onset_ipa + rime_ipa
     contour = _TONE_CONTOURS[token["lexicalTone"]]
     return {
         **token,
+        "onsetIpa": onset_ipa,
+        "rimeIpa": rime_ipa,
         "segmentalIpa": segmental,
         "toneContour": contour,
         "ipa": segmental + contour,
