@@ -27,6 +27,8 @@ KINDS = {
 
 
 def validate(data: dict) -> list[str]:
+    if not isinstance(data, dict):
+        return ["corpus document must be an object"]
     errors: list[str] = []
     if data.get("schema_version") != 1:
         errors.append("schema_version must equal 1")
@@ -57,7 +59,7 @@ def validate(data: dict) -> list[str]:
         if row.get("language_variant") != "yue-HK":
             errors.append(f"{prefix}.language_variant must be yue-HK")
         split = row.get("split")
-        if split not in SPLITS:
+        if not isinstance(split, str) or split not in SPLITS:
             errors.append(f"{prefix}.split must be one of {sorted(SPLITS)}")
 
         source = row.get("source")
@@ -67,9 +69,9 @@ def validate(data: dict) -> list[str]:
         for field in ("source_id", "citation", "locator", "license"):
             if not isinstance(source.get(field), str) or not source[field].strip():
                 errors.append(f"{prefix}.source.{field} must be non-empty")
-        if source.get("kind") not in KINDS:
+        if not isinstance(source.get("kind"), str) or source.get("kind") not in KINDS:
             errors.append(f"{prefix}.source.kind is invalid")
-        if source.get("redistribution") not in REDISTRIBUTION:
+        if not isinstance(source.get("redistribution"), str) or source.get("redistribution") not in REDISTRIBUTION:
             errors.append(f"{prefix}.source.redistribution is invalid")
         digest = source.get("artifact_sha256")
         if digest is not None and (not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest)):
@@ -83,7 +85,7 @@ def validate(data: dict) -> list[str]:
                 )
 
         status = row.get("status")
-        if status not in STATUSES:
+        if not isinstance(status, str) or status not in STATUSES:
             errors.append(f"{prefix}.status is invalid")
         annotations = row.get("annotations")
         if not isinstance(annotations, list):
