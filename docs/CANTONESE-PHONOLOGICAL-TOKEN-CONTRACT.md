@@ -35,6 +35,7 @@ A resolved syllable should carry at least:
 | `toneContour` | Separate surface/phonetic contour if available; not conflated with lexical tone |
 | `syllableType` | `ordinary`, `syllabic-nasal`, or explicitly typed special case |
 | `status` | `resolved`, `ambiguous`, `unsupported`, or `invalid-input` |
+| `inventoryStatus` | Whether the normalized syllable is attested in the pinned LSHK character table; this is not a complete phonotactic validity judgment |
 | `candidates` | Ranked candidate records with source and score semantics, if available |
 | `provenance` | Engine, version, dictionary/source identifiers, source row or model artifact |
 | `uncertainty` | Explicit reasons, confidence semantics, or abstention explanation |
@@ -88,3 +89,20 @@ A separate parser validates and decomposes Jyutping. A separate IPA adapter maps
 ## Non-goals of this contract
 
 This is not a claim that broad IPA captures every Hong Kong speaker's phonetic realization. It is not a commitment to a specific tone contour notation, narrow IPA, a single lexical engine, or a Ukrainian transliteration standard. Those choices require separate documented decisions and evidence.
+
+
+## Implemented reference adapter (experimental)
+
+An experimental JavaScript Jyutping parser/IPA adapter now exists at `src/cantonese/jyutping-ipa.js`, with tests in `tests/cantonese-ipa.test.mjs`.
+
+The adapter:
+- decomposes one Jyutping syllable into onset, nucleus, coda and lexical tone;
+- reports checkedness from stop codas and identifies syllabic nasal syllables;
+- separately reports whether the syllable occurs in the pinned LSHK character-table snapshot;
+- returns segmental IPA, tone contour and lexical tone as separate fields.
+
+The character-table set contains 2,336 distinct Jyutping forms from the pinned LSHK `list.tsv` snapshot. It is an attestation list, not a complete legal-syllable grammar. Therefore `not-attested-in-lshk-character-table` is informational and must not be treated as `invalid-input`.
+
+The IPA adapter uses the broad Matthews & Yip (2011: 461–463) convention documented by PyCantonese 5.0.0. It preserves aspirated/unaspirated stop contrasts, the /ts/–/tsʰ/ contrast, unreleased checked stops, contextual vowel realizations, syllabic nasals and separate tone metadata. Exact source revisions and attribution are recorded in `data/cantonese/README.md`.
+
+This is not yet a complete Cantonese G2P runtime: no contextual Han-to-Jyutping engine is integrated, and the adapter is not connected to the inherited Mandarin UI or Python package.
