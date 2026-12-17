@@ -601,3 +601,10 @@ Canonical new specification: `docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.m
 The Russian Wikipedia practical transcription article and the Lingvarium Cantonese transcription page were inspected as comparative/phonological sources. The former documents Russian spellings such as ч for /ts/ and чх for /tsʰ/; these are not adopted as Ukrainian mappings. The latter describes the /ts/–/tsʰ/ contrast, conditioned palatalized realizations, vowel/coda inventory and syllabic nasals. The Ukrainian mappings remain PROPOSED or REVIEW_REQUIRED; no row is VERIFIED gold.
 
 README now explicitly states that the repository is a research baseline and the inherited runtime is Mandarin-specific. Earlier inherited CI success is not evidence of Cantonese correctness. Do not merge or deploy until a functioning Cantonese implementation passes exact-head validation and linguistic review.
+
+
+### Verification update for the documentation continuation
+
+- Quality run [50155969361](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50155969361) passed all five jobs on the earlier PR head `492fbe4e394be493e9e6a7eb0e9448f8f5cd703c`. It verifies the inherited Mandarin baseline only.
+- The subsequent documentation-only commits have no exact-head workflow run. The available GitHub integration can inspect runs but does not expose workflow dispatch; no local Node/Python/browser runtime was executed. Exact-head CI is therefore BLOCKED/unverified, not passed.
+- Latest handoff verification note is in `docs/audits/current/CHAT-HANDOFF.md`. No Cantonese converter, production mapping dataset, or held-out Cantonese benchmark has been implemented in this continuation.
