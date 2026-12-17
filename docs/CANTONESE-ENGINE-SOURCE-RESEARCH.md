@@ -200,3 +200,12 @@ The matrix deliberately retains the 2018-added rime `a` even though it is not at
 A source discrepancy was found: the pinned character table contains `soei2` for 穗, with final `oei`, but `oei` does not occur in the current official scheme's rime list. It is recorded separately as REVIEW_REQUIRED and excluded from the canonical 60-rime table. Do not silently rewrite it to `eoi` or assume it is an accepted variant without LSHK clarification.
 
 A regression test now checks all 60 scheme-listed rimes against the adapter's computed IPA, verifies the unattested-but-scheme-listed `a`, and protects the `oei` discrepancy from accidental normalization. CI runs this test via `npm run test:cantonese-rimes`.
+
+
+## Python parity implementation
+
+A parallel experimental adapter now exists at `python/src/cantonese_ukrainian/ipa.py`, exposed from the separate `cantonese_ukrainian` package rather than mixed into the inherited Mandarin `zhua` package. It implements the same structural parsing, LSHK character-table attestation status, broad segmental IPA, checkedness, syllabic nasal handling and separate lexical tone/contour fields as the JavaScript adapter.
+
+The existing `scripts/generate-mappings.mjs` now synchronizes the two canonical Cantonese JSON reference files into the Python package data directory. The Python wheel packaging assertions and generated-file drift checks were extended accordingly. Python regression tests compare the same representative Jyutping→IPA examples and all 60 official LSHK rimes.
+
+This establishes a first cross-runtime parity boundary for the **Jyutping syllable → IPA** adapter only. It does not establish parity for Han-text segmentation, contextual pronunciation resolution, or the final Ukrainian practical transcription.
