@@ -752,3 +752,10 @@ Added a gold-corpus protocol:
 The validator does not judge phonetic truth or legally certify a license. Actual admission requires rights-cleared context, two independent annotations, an adjudicator and explicit IPA convention. No real gold rows or accuracy scores exist yet.
 
 **Next verification:** smoke workflow must pass its new corpus-template validation and unit tests; then run the full Quality workflow on the resulting exact branch head. Update this ledger only from completed run evidence.
+
+
+### Additional external baseline — xjyutping 1.5.0
+
+Reviewed the September 2026 xjyutping documentation. It describes context-sensitive segmentation using about 104,000 words, word readings ahead of character defaults, and explicit "guess" status for unresolved polyphones. Its source map says LSHK + Rime-Cantonese (CC BY 4.0) supply character defaults/most words; the ToJyutping word list chooses among Rime readings and adds 512 words; CC-Canto/CC-CEDICT add CC BY-SA 3.0 entries; other book data have no stated license; OpenCC variants are Apache-2.0. Its derived dictionary is CC BY-SA 4.0. Reported evaluation: 95.6% on a held-out half of HKCanCor and 91.7% on selected disagreement cases from fresh SpiCE/MagicHub/WenetSpeech-Yue sentences. These are upstream-reported figures, not reproduced here. HKCanCor is not independent held-out evidence for PyCantonese because it is a documented PyCantonese G2P source. Do not import xjyutping's derived dictionary under this repository's MIT license.
+
+The xjyutping source map provides **partial** external evidence for ToJyutping data lineage (ToJyutping word list selects among Rime readings and adds 512 words), but does not prove every item in ToJyutping's trie has that origin. Keep ToJyutping BSD-2-Clause notices and applicable Rime CC BY 4.0 attribution; obtain upstream file-level data inventory before any trie bundling. See [xjyutping documentation](https://mirror.truenetwork.ru/CTAN/macros/latex/contrib/xjyutping/xjyutping-doc.pdf).
