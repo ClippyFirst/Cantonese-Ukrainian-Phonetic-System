@@ -310,3 +310,8 @@ Added a separate experimental Python package, cantonese_ukrainian, with python/s
 ### Scheme and character-table status separation
 
 The JS and Python Jyutping parsers now return both rimeStatus (current official LSHK scheme membership) and inventoryStatus (attestation in the pinned character table). Tests protect a1 (scheme-listed, not table-attested), zi5 (scheme-listed rime but exact syllable+tone not table-attested), and soei2 (table-attested but oei is outside current scheme; REVIEW_REQUIRED).
+
+
+### ToJyutping/PyCantonese source pin update
+
+ToJyutping Python 3.2.0 is pinned at a692787e9af65b27310580604b1d69b96b2165be; JS 3.1.1 at d0e1df1eb2c4e0d9002c6d5e26e30fa4141d00b8. Both bundle the same trie.txt blob 2f72975ced950786bf97e5edaea5f6f49379fefb and declare BSD-2-Clause at repo/package level. The inspected package docs do not identify a separate source lineage/data-license statement for that trie, so redistribution is BLOCKED pending clarification. PyCantonese 5.0.0 is pinned at 3d729c01e53f6056cb1c6c527953837e9a106147 as an independent Python comparator; its G2P path uses HKCanCor/Rime-derived data and package installation has a Rust extension dependency. No benchmark accuracy has been claimed.
