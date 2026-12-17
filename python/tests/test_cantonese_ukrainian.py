@@ -19,6 +19,11 @@ def test_ipa_first_consonant_mappings():
     for onset_ipa, rime_ipa, expected in cases:
         assert transcribe_ipa_syllable(onset_ipa=onset_ipa, rime_ipa=rime_ipa)["output"] == expected
 
+    onset_data_path = Path(__file__).parents[1] / "src/cantonese_ukrainian/data/ukrainian-onset-proposal.json"
+    onset_data = json.loads(onset_data_path.read_text(encoding="utf-8"))
+    for row in onset_data["rows"]:
+        assert transcribe_ipa_syllable(onset_ipa=row["ipa"], rime_ipa="aː")["output"] == row["ukrainian"] + "а"
+
 
 def test_tone_is_metadata_not_orthographic_stress():
     result = transcribe_ipa_syllable(onset_ipa="ts", rime_ipa="aː", lexical_tone=2)
