@@ -45,6 +45,12 @@ class GoldCorpusValidationTests(unittest.TestCase):
         errors = validate({"schema_version": 1, "corpus_id": "x", "records": [row]})
         self.assertTrue(any("at least two independent annotations" in e for e in errors))
 
+    def test_adjudicator_must_be_distinct_from_annotators(self):
+        row = base_record()
+        row["adjudication"]["adjudicator_id"] = "annotator-a"
+        errors = validate({"schema_version": 1, "corpus_id": "x", "records": [row]})
+        self.assertTrue(any("adjudicator_id must be distinct from annotators" in e for e in errors))
+
     def test_same_source_cannot_leak_across_splits(self):
         first = base_record()
         second = base_record()
