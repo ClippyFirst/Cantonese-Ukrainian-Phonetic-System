@@ -71,6 +71,7 @@ def main() -> None:
                 row[engine] = {"status": "error", "error_type": type(exc).__name__, "error": str(exc)}
         output["fixtures"].append(row)
     destination = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "python-results.json"
+    destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(output['fixtures'])} non-gold fixture rows to {destination}")
 
