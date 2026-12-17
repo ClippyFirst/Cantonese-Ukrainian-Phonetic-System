@@ -31,6 +31,15 @@ assert.equal(checked.inventoryStatus, "attested-in-lshk-character-table");
 
 const notAttested = parseJyutpingSyllable("zi5");
 assert.equal(notAttested.inventoryStatus, "not-attested-in-lshk-character-table");
+assert.equal(notAttested.rimeStatus, "not-in-current-lshk-scheme");
+
+const schemeOnly = parseJyutpingSyllable("a1");
+assert.equal(schemeOnly.rimeStatus, "scheme-listed");
+assert.equal(schemeOnly.inventoryStatus, "not-attested-in-lshk-character-table");
+
+const tableOutlier = parseJyutpingSyllable("soei2");
+assert.equal(tableOutlier.inventoryStatus, "attested-in-lshk-character-table");
+assert.equal(tableOutlier.rimeStatus, "not-in-current-lshk-scheme");
 assert.equal(notAttested.checked, false);
 
 assert.throws(() => parseJyutpingSyllable("zai7"), /tone digit/);
