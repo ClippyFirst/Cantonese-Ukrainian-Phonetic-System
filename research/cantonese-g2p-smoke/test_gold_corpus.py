@@ -6,7 +6,7 @@ from validate_gold_corpus import validate
 
 def base_record():
     return {
-        "id": "test-fraction-reading",
+        "id": "test-synthetic-record",
         "text": "SYNTHETIC-TEST-TOKEN",
         "context": "Synthetic unit-test context; no linguistic annotation is asserted.",
         "interpretation": "validator fixture only",
@@ -23,12 +23,12 @@ def base_record():
         },
         "annotations": [
             {"annotator_id": "annotator-a", "jyutping": "SYNTHETIC-PLACEHOLDER", "segmentation": ["SYNTHETIC-TEST-TOKEN"]},
-            {"annotator_id": "annotator-b", "jyutping": "fan6 sou3", "segmentation": ["分數"]},
+            {"annotator_id": "annotator-b", "jyutping": "SYNTHETIC-PLACEHOLDER", "segmentation": ["SYNTHETIC-TEST-TOKEN"]},
         ],
         "adjudication": {
             "adjudicator_id": "adjudicator-a",
             "rationale": "Synthetic validator test; not a linguistic annotation.",
-            "jyutping": "fan6 sou3",
+            "jyutping": "SYNTHETIC-PLACEHOLDER",
             "ipa": "SYNTHETIC-PLACEHOLDER",
             "ipa_convention": "Synthetic placeholder; no IPA convention asserted.",
         },
