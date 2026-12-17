@@ -405,3 +405,16 @@ The non-gold G2P smoke harness is implemented under `research/cantonese-g2p-smok
 **Next actual blockers:** independent gold and expert adjudication; ToJyutping trie provenance/redistribution terms; specialist/native-reader validation of Ukrainian mappings; later browser/Python text-converter integration. No external dictionary files are redistributed, no accuracy score is claimed, and PR #1 remains draft/open.
 
 The commits after `0035e348...` update only research documentation/handoff. They still require a new exact-head Quality run before the final documentation state is marked verified.
+
+
+## Gold-corpus protocol and license review — 2026-12-18
+
+Implemented an empty gold-corpus template, JSON Schema, standard-library validator and synthetic unit tests in `research/cantonese-g2p-smoke/`. The validator requires contextual interpretation, source citation/locator/license and redistribution status, language variant, fixed split, independent annotator IDs, two annotations plus adjudicator rationale for any ADJUDICATED row, IPA convention, and no source-ID leakage across splits. The template has zero records: no unreviewed output has been promoted to gold.
+
+**Important source clarifications:**
+- ToJyutping's upstream repository declares BSD-2-Clause, so repository-level source/binary redistribution permission is explicit with notice conditions. The embedded 370 KB trie still lacks a complete source inventory/build lineage; do not bundle it until that is clarified.
+- PyCantonese documents HKCanCor + Rime-Cantonese as the G2P mapping sources. HKCanCor CC BY and Rime main data CC BY 4.0; PyCantonese package distribution also includes separately licensed datasets (CantoMap GPL-3.0, Common Voice MPL-2.0, CC0 parallel corpus). Do not assume MIT code license covers the data.
+- HKCanCor/Rime are not independent held-out test data for PyCantonese because they are documented mapping sources.
+- Correction to smoke interpretation: ToJyutping README itself explains default `分數` falls back to character readings `fan1 sou3`, while a custom phrase entry can set `fan6 sou3`; it documents multiple semantic/context readings. PyCantonese performs segmentation on string input. This is an underspecified-context/phrase-coverage difference, not an engine correctness verdict.
+
+The smoke workflow now runs the gold-template validator and synthetic tests before installing/capturing engine outputs. These new steps await exact-head CI. No real gold records, accuracy scores, or redistributed third-party dictionaries have been added.
