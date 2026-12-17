@@ -114,7 +114,7 @@ PyCantonese's default IPA adapter and ToJyutping's IPA output are not identical 
 - syllable boundaries and syllabic nasals;
 - provenance and uncertainty for every mapped token.
 
-For the Ukrainian adaptation layer, prefer a stable normalized phonological/IPA token schema with tone as a separate typed feature, rather than making tone diacritics part of a lossy string key. Preserve the full IPA string for audit and display.
+For the single Ukrainian practical adaptation system, use a stable normalized phonological/IPA token schema with tone as a separate typed feature, rather than making tone diacritics part of a lossy string key. Preserve the full IPA string for audit and display. The Russian practical-transcription table is comparative evidence only; Ukrainian mappings are separately specified in docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md.
 
 ## Reproducible spike acceptance plan
 
@@ -151,3 +151,10 @@ Report exact-match Jyutping accuracy only against reviewed gold; separately repo
 | Independent IPA convention and phonetic adjudication | TODO / BLOCKED on expert review |
 | Cross-engine fixture harness and held-out benchmark | TODO |
 | Production engine selection | TODO — evidence-gated |
+
+
+## Maintainer correction — target orthography (2026-12-17)
+
+The Cantonese repository is to deliver **one** Ukrainian practical transcription system, not three. The three methods in the inherited Mandarin code/data are Mandarin-specific and must not be treated as Cantonese target alternatives.
+
+The owner supplied the Cantonese–Russian practical transcription table as a comparative starting point. The new Ukrainian adaptation is documented in docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md. Key distinctions include /ts/ → ц (not Russian ч), contextual [tɕ]/[tʃ] → ч, /h/ vs /x/ (proposed г vs х), /ŋ/ vs /n/, and reserving дз, дж and ґ for source-backed /d͡z/, /d͡ʒ/ and /g/. These are proposals with review status, not validated mappings. Aspiration spelling, /ŋ/ orthography and the complete vowel/rime table remain open.
