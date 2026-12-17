@@ -31,6 +31,9 @@ def _attested_syllables() -> set[str]:
 
 
 _ATTESTED = _attested_syllables()
+_RIME_REFERENCE_PATH = files("cantonese_ukrainian").joinpath("data/lshk-rime-ipa-reference.json")
+with _RIME_REFERENCE_PATH.open("r", encoding="utf-8") as _stream:
+    _SCHEME_RIMES = {row["jyutpingFinal"] for row in json.load(_stream)["rimes"]}
 
 
 def parse_jyutping_syllable(value: str) -> dict[str, Any]:
@@ -67,6 +70,7 @@ def parse_jyutping_syllable(value: str) -> dict[str, Any]:
         "checked": checked,
         "syllableType": syllable_type,
         "inventoryStatus": "attested-in-lshk-character-table" if normalized in _ATTESTED else "not-attested-in-lshk-character-table",
+        "rimeStatus": "scheme-listed-syllabic-nasal" if syllable_type == "syllabic-nasal" else ("scheme-listed" if parsed["nucleus"] + parsed["coda"] in _SCHEME_RIMES else "not-in-current-lshk-scheme"),
     }
 
 
