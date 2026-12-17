@@ -690,8 +690,8 @@ The tested code head is `1f3978ec...`; the final audit/handoff commits after it 
 
 ### Final evidence update — 2026-12-18
 
-**Exact-head verification:** the latest branch head at this update, `eeeaae0e12668902103914ffdfe59b73a7dd7678`, passed:
-- [Cantonese G2P smoke workflow 50176813745](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50176813745): success; six NOT_GOLD fixtures captured across ToJyutping Python, ToJyutping JS and PyCantonese; Python/JS parity passed; gold-template validator and all six synthetic corpus-validator tests passed; raw artifacts uploaded.
+**Exact-head verification:** the latest branch head at this update, `b6249e29e52a8b2ff15a3434d998a02b302366fc`, passed:
+- [Cantonese G2P smoke workflow 50178054552](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50178054552): success; six NOT_GOLD fixtures captured across ToJyutping Python, ToJyutping JS and PyCantonese; Python/JS parity passed; gold-template validator and all seven synthetic corpus-validator tests passed; raw artifacts uploaded.
 - [Quality workflow 50176813716](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50176813716): success, 5/5 jobs; Python 3.10–3.13 matrix, package build/install, corpus gate, Python/JS tests, Cantonese adapter tests, data generation, production build, release constraints and browser regression tests passed.
 
 **Source and rights decisions refined:**
@@ -706,7 +706,7 @@ The tested code head is `1f3978ec...`; the final audit/handoff commits after it 
 | Work item | Status | Next acceptance |
 |---|---|---|
 | Non-gold engine smoke harness and ToJyutping Python/JS parity | DONE_VERIFIED (six fixture scope) | Run 50176813745; raw artifacts retained by Actions. |
-| Gold-corpus template, schema, validator and unit tests | DONE_VERIFIED (process gate only) | Six synthetic unit tests and empty-template validation passed in 50176813745 and Quality 50176813716; no real gold rows. |
+| Gold-corpus template, schema, validator and unit tests | DONE_VERIFIED (process gate only) | Seven synthetic unit tests and empty-template validation passed in 50178054552 and Quality 50178054524; no real gold rows. |
 | ToJyutping trie provenance | PARTIAL / BLOCKED | Obtain complete source inventory/build recipe and confirm all third-party attribution before bundling. |
 | Independent contextual G2P gold | TODO | Rights-check a SpiCE subset, fresh audio-based double annotation, adjudication, participant-level splits and a fixed IPA convention. |
 | WenetSpeech-Yue hard-case mining | DEFERRED / LICENSE-RESTRICTED | Only non-commercial use after rights review; no automatic labels as gold. |
@@ -715,7 +715,7 @@ The tested code head is `1f3978ec...`; the final audit/handoff commits after it 
 | Full browser/Python Cantonese converter | TODO | Integrate only after G2P, token contract, segmentation and abstention policy are accepted. |
 | Merge/release/deployment | DEFERRED | PR remains draft/open; no merge or release performed. |
 
-The latest tested code/test state is the same as the above head; documentation-only commits after any earlier smoke/Quality runs are now covered by these exact-head results. The PR remains draft/open; no merge, release, or deployment is performed.
+A test-first regression check first failed as expected on head `2de1b354...` because an adjudicator could reuse an annotator ID; the validator now rejects that case, and the seven-test smoke suite plus full Quality workflow pass on `b6249e29...`. The current commit is the tested code/test head. The PR remains draft/open; no merge, release, or deployment is performed.
 
 ### G2P smoke harness implementation and exact-head verification — 2026-12-18
 
