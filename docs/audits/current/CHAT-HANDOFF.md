@@ -300,3 +300,8 @@ Found one table/scheme discrepancy: the LSHK character table has soei2 for 穗 (
 Regression test tests/cantonese-rime-reference.test.mjs checks all 60 rimes, the a/oet distinction, syllabic nasals and the oei outlier. CI step and npm run test:cantonese-rimes added.
 
 The complete rime matrix is IPA evidence only. The Ukrainian vowel spelling/neutralization table remains TODO and must be designed separately.
+
+
+### Python IPA parity
+
+Added a separate experimental Python package, cantonese_ukrainian, with python/src/cantonese_ukrainian/ipa.py and python/tests/test_cantonese_ipa.py. It mirrors the JS syllable parser and IPA adapter, consumes the same canonical LSHK JSON data synchronized by scripts/generate-mappings.mjs, and is packaged with its data. Python wheel assertions and generated-data drift checks were updated. This is only Jyutping syllable → broad IPA parity, not contextual Han G2P or Ukrainian output parity.
