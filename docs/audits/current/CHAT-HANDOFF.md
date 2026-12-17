@@ -425,3 +425,12 @@ The smoke workflow now runs the gold-template validator and synthetic tests befo
 Added an external contextual baseline to `docs/CANTONESE-ENGINE-SOURCE-RESEARCH.md`. xjyutping 1.5.0 describes ~104k-word contextual segmentation, word-level readings ahead of character defaults and visible guess status for unresolved polyphones. Its source map attributes character/default readings primarily to LSHK + Rime (CC BY 4.0), uses the ToJyutping word list to choose among Rime readings and add 512 words, adds CC BY-SA 3.0 sources, and includes book data with no stated license. Its derived dictionary is CC BY-SA 4.0. Upstream reports 95.6% on a held-out half of HKCanCor and 91.7% on selected fresh disagreement cases; neither score is reproduced here, and HKCanCor is not independent test data for PyCantonese.
 
 This is partial evidence about ToJyutping's word-list lineage, not a full provenance inventory for its trie. Do not bundle either ToJyutping's trie or xjyutping's derived dictionary until all source and license obligations are established.
+
+
+## Independent corpus source screen — 2026-12-18
+
+SpiCE (CC BY 4.0; 34 Metro Vancouver Cantonese-English bilingual participants) is the best candidate for a small manually re-annotated subset from audio and hand-corrected orthographic transcripts. Do not use its existing Jyutping dictionary or force-aligned phone tiers as independent PyCantonese gold: the Jyutping dictionary was generated with PyCantonese plus manual entries, and phone tiers were only coarsely inspected. Treat it as an external bilingual-community domain and split by participant/session.
+
+WenetSpeech-Yue is CC BY-NC 4.0 and has automatic ASR/Jyutping confidence metadata; use only for non-commercial hard-case mining, never as gold without human audio review. MagicHub Guangzhou Cantonese corpora are CC BY-NC-ND 4.0 and remain a separate regional/restricted lead, not the Hong Kong core.
+
+No corpus/audio was downloaded or copied. Source details and URLs are in `docs/CANTONESE-ENGINE-SOURCE-RESEARCH.md`. Next step is an actual rights-checked SpiCE subset with two independent annotations and adjudication.
