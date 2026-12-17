@@ -418,3 +418,10 @@ Implemented an empty gold-corpus template, JSON Schema, standard-library validat
 - Correction to smoke interpretation: ToJyutping README itself explains default `分數` falls back to character readings `fan1 sou3`, while a custom phrase entry can set `fan6 sou3`; it documents multiple semantic/context readings. PyCantonese performs segmentation on string input. This is an underspecified-context/phrase-coverage difference, not an engine correctness verdict.
 
 The smoke workflow now runs the gold-template validator and synthetic tests before installing/capturing engine outputs. These new steps await exact-head CI. No real gold records, accuracy scores, or redistributed third-party dictionaries have been added.
+
+
+## xjyutping source-map research — 2026-12-18
+
+Added an external contextual baseline to `docs/CANTONESE-ENGINE-SOURCE-RESEARCH.md`. xjyutping 1.5.0 describes ~104k-word contextual segmentation, word-level readings ahead of character defaults and visible guess status for unresolved polyphones. Its source map attributes character/default readings primarily to LSHK + Rime (CC BY 4.0), uses the ToJyutping word list to choose among Rime readings and add 512 words, adds CC BY-SA 3.0 sources, and includes book data with no stated license. Its derived dictionary is CC BY-SA 4.0. Upstream reports 95.6% on a held-out half of HKCanCor and 91.7% on selected fresh disagreement cases; neither score is reproduced here, and HKCanCor is not independent test data for PyCantonese.
+
+This is partial evidence about ToJyutping's word-list lineage, not a full provenance inventory for its trie. Do not bundle either ToJyutping's trie or xjyutping's derived dictionary until all source and license obligations are established.
