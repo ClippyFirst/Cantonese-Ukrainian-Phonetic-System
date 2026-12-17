@@ -235,3 +235,60 @@ ToJyutping README documents ranked candidate readings, custom phrase overrides, 
 PyCantonese 5.0.0 is pinned for independent Python comparison at commit `3d729c01e53f6056cb1c6c527953837e9a106147`. Its current package metadata requires `rustling >=0.8.0`, which introduces a Rust extension/build consideration for Python integration. Its documented character-to-Jyutping path uses HKCanCor and Rime-derived data and returns None for unknown/unmapped items; its IPA converter is separately inspectable. Its mixed bundled data licenses still require per-file scope review before redistribution.
 
 **Research decision:** ToJyutping remains the best first candidate for a same-family Python/JS engine spike; PyCantonese remains the independent Python G2P/IPA comparator; LSHK table remains the official character-level attestation reference. No engine is selected as production default, no benchmark accuracy is claimed, and no bundled dictionary is redistributed in this branch.
+
+
+## Evidence update — upstream G2P behavior and data licensing (2026-12-18)
+
+### ToJyutping: phrase dictionary behavior is not unrestricted contextual inference
+
+The upstream README documents two distinct mechanisms:
+
+- Per-character pronunciation candidates are returned in an order described by the project as likely in a sentence.
+- Phrase-level pronunciations are supplied through built-in entries and can be overridden or excluded by the caller.
+
+The documented example `上堂終於講到分數` shows that the default output selects a built-in `上堂` phrase reading, while `分數` is not special-cased by default and must be explicitly added to obtain the alternate `fan6 sou3` reading. The README also documents a limitation: customization of a shorter entry does not override a longer built-in phrase entry. This is evidence of a phrase-aware dictionary / candidate-ranking system, not evidence of a general semantic model that resolves every homograph from sentence meaning.
+
+The same README's “99%” figure remains an unverified project claim. The README does not provide a reproducible, independently held-out test protocol, gold corpus, split policy, or confidence interval. Do not quote it as benchmark performance.
+
+Primary evidence: [ToJyutping README, phrase customization and limitations](https://github.com/CanCLID/ToJyutping#custom-entries--existing-entries-overriding-or-exclusion), especially its examples for `上堂終於講到分數` and `好學生`.
+
+### PyCantonese: scope of the G2P data path
+
+The current PyCantonese 5.0.0 API documentation states that `characters_to_jyutping()` uses word segmentation and a mapping based on HKCanCor and rime-cantonese data; unseen characters and punctuation return `None`. It demonstrates the contextual contrast `蛋 → daan2` vs `蛋糕 → daan6 gou1`.
+
+The separate corpus documentation lists the built-in HKCanCor corpus as CC BY and CantoMap as GPL-3.0. The package-level project page also lists additional bundled datasets with their own licenses. These facts must not be collapsed into a single “MIT data” statement. For the specific character-to-Jyutping path, the documented source lineage is HKCanCor + rime-cantonese; CantoMap's presence in the overall package is not evidence that it supplies the G2P lookup. Before using PyCantonese in production, inspect the exact pinned implementation and runtime-loaded files, then retain the upstream attribution and license notices applicable to those files.
+
+Primary evidence:
+- [PyCantonese characters_to_jyutping API](https://docs.pycantonese.org/stable/generated/pycantonese.characters_to_jyutping.html)
+- [PyCantonese corpus data and license descriptions](https://docs.pycantonese.org/stable/data.html)
+- [PyCantonese Jyutping overview and contextual example](https://docs.pycantonese.org/stable/jyutping.html)
+
+### Updated engine acceptance criteria
+
+The first comparison must explicitly separate:
+1. **Lexicon lookup:** character-level candidate coverage and readings.
+2. **Segmentation / phrase matching:** segmentation boundaries and phrase dictionary matches.
+3. **Context resolution:** exact readings selected in context, only scored against independently adjudicated examples.
+4. **IPA adapter:** segmental IPA and tone metadata after the Jyutping result has been fixed.
+5. **Abstention:** unknown characters, punctuation, unsupported dialect forms and ambiguous outputs that should be flagged rather than guessed.
+
+Add these contrastive fixtures to the non-gold smoke set (they are examples, not gold labels):
+- `蛋` and `蛋糕` (PyCantonese documentation's changed-tone contrast);
+- `上堂終於講到分數` with multiple plausible readings documented by ToJyutping;
+- `好學生` and the documented customization behavior;
+- an unknown character and punctuation to verify explicit abstention.
+
+Do not score the examples as gold until the intended Hong Kong reading and context are independently reviewed. Do not let a ToJyutping phrase override or a PyCantonese output become its own reference answer.
+
+### Gate update
+
+| Gate | Status | Evidence / remaining acceptance |
+|---|---|---|
+| Final documentation-head Quality workflow | DONE_VERIFIED | Run [50170535587](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50170535587), conclusion `success` on final documentation head `8a313486ba53ab77db94678eced0e3f2e72ea0cc`. |
+| ToJyutping phrase matching and customization behavior | DONE_VERIFIED (behavior inspected) | Upstream README examples; does not validate accuracy or general semantic disambiguation. |
+| ToJyutping trie data origin and separate data license | BLOCKED | Same trie blob is present in Python and JS packages, but no independently attributable source lineage / data license has been established from the inspected project documentation. Obtain maintainer confirmation or a traceable source and rights statement before redistributing it. |
+| PyCantonese G2P data-source description | DONE_VERIFIED (documented scope) | Official API docs identify HKCanCor + rime-cantonese; exact pinned runtime file-use audit and redistribution notice still required. |
+| Independent contextual G2P benchmark | TODO | Needs reviewed gold, controlled split, pinned engines, raw outputs, environment manifest, metrics and CI artifact. |
+| Production engine choice | TODO | Requires benchmark, source-data rights review and abstention policy. |
+
+No engine dependency, external dictionary, or source data was added to the runtime in this update.
