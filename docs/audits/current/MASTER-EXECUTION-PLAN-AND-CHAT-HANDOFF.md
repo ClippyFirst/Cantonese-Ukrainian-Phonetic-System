@@ -709,3 +709,27 @@ The tested code head is `1f3978ec...`; the final audit/handoff commits after it 
 | Production engine choice | TODO | Wait for benchmark and data-rights acceptance. |
 
 The documentation-only commit that records this update is not covered by the prior CI run until a new run reports success. No runtime dependency, data file, or engine code was added. The PR remains draft/open and no merge, release, or deployment is performed.
+
+
+### G2P smoke harness implementation and exact-head verification — 2026-12-18
+
+Added `research/cantonese-g2p-smoke/` with pinned, isolated research runners for ToJyutping Python 3.2.0, ToJyutping JavaScript 3.1.1 and PyCantonese 5.0.0. Six source-linked documentation/example inputs are explicitly marked `NOT_GOLD`; runners retain raw output, candidate lists, segmentation, IPA, environment versions and first-call/warm timings. A validator compares ToJyutping Python/JS output fields and refuses accuracy scoring.
+
+- Smoke workflow [50173783194](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50173783194): **success**; all six fixtures captured for all three engines; cross-runtime ToJyutping parity passed; raw JSON artifact uploaded.
+- Full Quality workflow [50173783182](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50173783182): **success, 5/5 jobs** on exact code/test head `0035e34847465c1b1870d008718d301d4dfaa079`.
+
+**Observed but not adjudicated:** ToJyutping Python and JS matched on all six smoke cases. PyCantonese and ToJyutping both returned `蛋2` in isolation and `蛋6糕1` in `蛋糕`; however, for `上堂終於講到分數`, PyCantonese's segmentation/phrase map selected `分數 fan6 sou3`, while ToJyutping's default character output selected `分 fan1` + `數 sou3`. For `好學生`, their segmentation boundaries also differed. All engines abstained on the unknown test character `𠮷` and punctuation. These are smoke observations, not gold correctness or accuracy scores. ToJyutping and PyCantonese IPA tone formatting also differs and must not be compared as literal strings without a declared normalization contract.
+
+**Updated task ledger:**
+| Work item | Status | Next acceptance |
+|---|---|---|
+| Non-gold G2P runners and raw-output artifact | DONE_VERIFIED | Smoke run 50173783194; six fixtures captured; artifact retained by Actions. |
+| ToJyutping Python/JS parity | DONE_VERIFIED (six fixture scope) | Exact Jyutping/candidate/IPA parity validator passed. |
+| Full Quality checks after harness addition | DONE_VERIFIED | Run 50173783182, 5/5 jobs, exact head 0035e348... |
+| Contextual reading and segmentation correctness | TODO | Independently adjudicate disagreements and expand held-out gold corpus. |
+| ToJyutping trie source lineage/data terms | BLOCKED | Obtain upstream provenance and redistribution terms; package install for smoke does not authorize bundling. |
+| Benchmark accuracy / production engine selection | TODO | Reviewed gold, leakage-resistant split, exact-match and segmentation/candidate/tone/coda/abstention metrics. |
+| Ukrainian mapping specialist/native-reader review | BLOCKED | Independent specialist/native-reader access. |
+| Full browser/Python Cantonese converter | TODO | Integrate only after engine, token contract, segmentation and abstention policy are accepted. |
+
+No third-party dictionary data were copied into the production package. No accuracy score was calculated. The tested code/test head is `0035e34847465c1b1870d008718d301d4dfaa079`; subsequent commits for this update are documentation-only and require the next exact-head Quality run.
