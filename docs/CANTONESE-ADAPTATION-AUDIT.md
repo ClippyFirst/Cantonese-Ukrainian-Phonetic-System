@@ -28,7 +28,7 @@ Chinese source text
   -> pinyin-pro + Traditional dictionary adapter
   -> pronunciation resolver and normalized Pinyin tokens
   -> broad segmental IPA + separate tone metadata
-  -> IPA-keyed, independent Ukrainian adapters
+  -> IPA-keyed, inherited Mandarin output methods (not Cantonese systems)
   -> ConversionResult -> DOM, copy and speech controls
 ```
 
@@ -40,7 +40,7 @@ Main implementation boundaries:
 - `src/app/pronunciation.js`: resolves pronunciation, retains alternatives and marks unresolved tokens.
 - `src/app/ipa.js`: finite Mandarin Pinyin-to-broad-IPA rules; it is not a general phonology engine.
 - `src/data/ipa-transcription.js`: derives IPA-keyed maps from the canonical Pinyin-keyed source table, preserves source-row provenance and rejects IPA collisions.
-- `src/app/transcribe.js`: looks up each Ukrainian system independently. Missing or unsupported entries do not borrow from another system and do not fall back to Pinyin.
+- `src/app/transcribe.js`: looks up each inherited Mandarin output method independently; these are not Cantonese Ukrainian systems. Missing or unsupported entries do not borrow from another system and do not fall back to Pinyin.
 - `src/app/convert.js`: orchestrates the stages and returns a structured result.
 - `src/app/ui.js` and `src/main.js`: mount and render the browser interface.
 
@@ -61,7 +61,7 @@ The two runtimes therefore share data and a declared contract, but do not share 
 
 ## Data, provenance and verification inherited from Mandarin
 
-- `zh-in-ua.csv` is the canonical table for three independent Ukrainian systems: Кірносова, Кірносова—Цісар and НАНУ. Blank cells are meaningful gaps.
+- `zh-in-ua.csv` is the canonical table for three inherited Mandarin output methods: Кірносова, Кірносова—Цісар and НАНУ. Blank cells are meaningful gaps.
 - `scripts/generate-mappings.mjs` generates the browser map and synchronizes Python package data. Generated artifacts must not be edited manually.
 - The source project records owner confirmation that the CSV compilation is original work and that its inclusion is authorized. The root MIT license covers the project code within the owner's rights; it does not automatically relicense that CSV or upstream dictionaries.
 - Source tests include JavaScript unit/integration tests, Python tests, Playwright browser tests, data validation, generated-file drift checks, release checks, a benchmark-corpus validator and an optional latency benchmark.
@@ -104,7 +104,7 @@ Implementation implications:
 - Represent tone 1–6 as lexical tone metadata. Checked syllables ending in `-p/-t/-k` need explicit treatment: traditional entering-tone categories correspond to high/mid/low stopped realizations and must not be flattened into a tone-only rule that ignores the coda.
 - Preserve coda identity and syllable duration-related distinctions; stop-final syllables are not interchangeable with open or nasal-final syllables.
 - Support syllabic `m` and `ng` as valid syllables.
-- IPA must be a first-class adapter boundary. Ukrainian systems should consume a normalized Cantonese IPA/phonological representation with provenance, not Jyutping directly in a parallel path.
+- IPA must be a first-class adapter boundary. the Ukrainian practical system should consume a normalized Cantonese IPA/phonological representation with provenance, not Jyutping directly in a parallel path.
 - Phrase-level pronunciation, colloquial/vernacular readings, literary readings, names and regional variation need explicit source-backed handling or abstention. A character table alone cannot guarantee contextual readings.
 - The Mandarin character script detector cannot be reused as a Cantonese pronunciation resolver. Input-script detection may remain a UI concern, but the pronunciation engine and data contract must be Cantonese-specific.
 
@@ -150,3 +150,29 @@ Next research/engineering gate: run a pinned, reproducible JS/Python spike compa
 - Repository metadata still contains Mandarin identity: npm package `chinese-for-ukrainians`, Python distribution `chinese-ukrainian-transcription`, project descriptions, UI labels and CLI name `chuktrans`. Rename only as part of the Cantonese product migration, with package/CLI compatibility decisions documented. Do not assume a repository rename updates installed package metadata.
 - The inherited browser and Python implementations use separate Mandarin pronunciation libraries. For Cantonese, use the same pinned lexical source/engine behavior across runtimes where possible, or explicitly document and benchmark differences. A matching IPA boundary alone does not guarantee identical pronunciation resolution.
 - The current Mandarin adapter carries tone in a dedicated field while IPA mapping uses a base representation. The Cantonese token contract expands this with explicit Jyutping onset/nucleus/coda, lexical tone, checkedness, candidates and provenance.
+
+
+## Maintainer correction — Ukrainian output system (2026-12-17)
+
+The inherited repository's three output methods (Кірносова, Кірносова—Цісар, НАНУ) are Mandarin-specific and must not be represented as three Ukrainian Cantonese systems. The requested deliverable is **one new Ukrainian practical transcription system**.
+
+The owner supplied the Russian-language comparative reference: https://ru.wikipedia.org/wiki/Кантонско-русская_практическая_транскрипция. Its correspondences are a starting point only. The new system must be designed against Ukrainian phonetics and orthography, with IPA as the mapping boundary. In particular:
+- /ts/ (Jyutping z) must not inherit Russian ч; the initial Ukrainian proposal is ц.
+- /tsʰ/ (Jyutping c) remains distinct; aspiration spelling is unresolved and under review.
+- [tɕ]/[tʃ] may use ч only where supported by the phonetic/context analysis.
+- /h/ and /x/ must remain distinct (proposed г vs х).
+- /ŋ/ must remain distinct from /n/; нґ is only a candidate pending native-reader review.
+- Ukrainian дз, дж and ґ are reserved for source-backed /d͡z/, /d͡ʒ/ and /g/ respectively. ґ must not be used to represent Cantonese unaspirated /k/ or /ŋ/.
+- Cantonese /p t k/ are voiceless unaspirated stops, not voiced /b d g/; do not map them to б д ґ.
+- Vowel quality/length, codas, syllabic nasals and lexical tones remain typed in the intermediate representation. Tone digits are not automatically converted to Ukrainian stress marks.
+
+The proposed correspondence table, open decisions and acceptance tests are documented in `docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md`. Its rows are PROPOSED or REVIEW_REQUIRED, not verified gold. The inherited Mandarin CSV, generated maps and three method labels remain quarantined from Cantonese production data.
+
+Updated task ledger:
+| Work item | Status | Acceptance criterion |
+|---|---|---|
+| Correct number/identity of Cantonese Ukrainian output systems | DONE_VERIFIED (documentation correction) | One new system specified; inherited Mandarin methods explicitly excluded. |
+| Draft Ukrainian consonant correspondences | PARTIAL | Proposal documented for /ts tsʰ tɕ tʃ h x ŋ p t k/ and дз/дж/ґ; aspiration and /ŋ/ notation need native-reader review. |
+| Complete Ukrainian vowel/rime mapping | TODO | Full LSHK rime coverage with documented neutralizations and IPA-backed tests. |
+| Independent Ukrainian phonetic/orthographic review | BLOCKED | Requires qualified Ukrainian phonetics/orthography review and native-reader usability evaluation. |
+| Implement the new Ukrainian mapping dataset and adapter | TODO | Separate Cantonese canonical data, schema, generator and tests; no reuse of Mandarin CSV as Cantonese evidence. |
