@@ -33,6 +33,8 @@ jobs:
         run: python research/cantonese-g2p-smoke/run_python.py artifacts/cantonese-g2p-python.json
       - name: Capture JavaScript outputs (no gold scoring)
         run: node research/cantonese-g2p-smoke/run_javascript.mjs artifacts/cantonese-g2p-javascript.json
+      - name: Validate Python and JavaScript ToJyutping parity (non-gold only)
+        run: python research/cantonese-g2p-smoke/validate_outputs.py artifacts/cantonese-g2p-python.json artifacts/cantonese-g2p-javascript.json
       - name: Validate smoke artifacts and non-gold guard
         run: |
           python - <<'PY'
