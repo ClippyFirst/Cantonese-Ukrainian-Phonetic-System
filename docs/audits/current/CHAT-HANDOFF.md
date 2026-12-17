@@ -372,7 +372,7 @@ See [Cantonese engine/source research](../../CANTONESE-ENGINE-SOURCE-RESEARCH.md
 |---|---|---|
 | Jyutping syllable → IPA reference adapters (JS/Python) | DONE_VERIFIED | Prior full Quality run passed; all 60 scheme rimes covered. |
 | IPA-first Ukrainian proposal adapters | DONE_VERIFIED (implementation only) | Proposal code/tests exist; phonetic and reader validation remains PARTIAL. |
-| Latest Quality CI | DONE_VERIFIED | Run 50176813716 passed 5/5 on exact head `eeeaae0e12668902103914ffdfe59b73a7dd7678`. |
+| Latest Quality CI | DONE_VERIFIED | Run 50178054524 passed 5/5 on exact head `b6249e29e52a8b2ff15a3434d998a02b302366fc`. |
 | ToJyutping trie data lineage | PARTIAL / BLOCKED | BSD-2-Clause repo notice confirmed; xjyutping documents partial Rime-derived word-list lineage; full trie inventory/build recipe and third-party obligations remain unresolved. |
 | Contextual G2P head-to-head benchmark | TODO | Independently adjudicated gold, pinned engine outputs, segmentation/candidate/IPA/abstention metrics and reproducible artifacts. |
 | Production engine selection | TODO | Evidence-gated on benchmark and licensing. |
@@ -417,7 +417,7 @@ Implemented an empty gold-corpus template, JSON Schema, standard-library validat
 - HKCanCor/Rime are not independent held-out test data for PyCantonese because they are documented mapping sources.
 - Correction to smoke interpretation: ToJyutping README itself explains default `分數` falls back to character readings `fan1 sou3`, while a custom phrase entry can set `fan6 sou3`; it documents multiple semantic/context readings. PyCantonese performs segmentation on string input. This is an underspecified-context/phrase-coverage difference, not an engine correctness verdict.
 
-The smoke workflow [50176813745](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50176813745) passed on exact head `eeeaae0e12668902103914ffdfe59b73a7dd7678`, including the template gate, six synthetic unit tests, all engine captures, non-gold guard and ToJyutping Python/JS parity. Full Quality workflow [50176813716](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50176813716) also passed 5/5 on that exact head. No real gold records, accuracy scores, corpus audio, or redistributed third-party dictionaries have been added.
+A test-first regression check first failed as expected on head `2de1b354...`: the adjudicator ID could equal an annotator ID. The validator was fixed to require a distinct adjudicator identity. The smoke workflow [50178054552](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50178054552) passed on exact code/test head `b6249e29e52a8b2ff15a3434d998a02b302366fc`, including the template gate, seven synthetic unit tests, all engine captures, non-gold guard and ToJyutping Python/JS parity. Full Quality workflow [50178054524](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50178054524) also passed 5/5 on that exact head. No real gold records, accuracy scores, corpus audio, or redistributed third-party dictionaries have been added. The validator is a process/provenance gate, not a phonetic correctness judge or legal opinion.
 
 
 ## xjyutping source-map research — 2026-12-18
