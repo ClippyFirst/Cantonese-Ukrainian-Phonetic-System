@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { jyutpingSyllableToIpa } from "../src/cantonese/jyutping-ipa.js";
 import { transcribeIpaSyllable, ukrainianRimeProposalCount } from "../src/cantonese/ukrainian-practical.js";
 import rimeProposal from "../data/cantonese/ukrainian-rime-proposal.json" with { type: "json" };
+import onsetProposal from "../data/cantonese/ukrainian-onset-proposal.json" with { type: "json" };
 
 assert.equal(ukrainianRimeProposalCount, 60);
 assert.equal(rimeProposal.rows.length, 60);
@@ -34,6 +35,10 @@ const consonants = [
 ];
 for (const [onsetIpa, rimeIpa, expected] of consonants) {
   assert.equal(transcribeIpaSyllable({ onsetIpa, rimeIpa }).output, expected);
+}
+
+for (const row of onsetProposal.rows) {
+  assert.equal(transcribeIpaSyllable({ onsetIpa: row.ipa, rimeIpa: "aː" }).output, row.ukrainian + "а", `Onset mapping mismatch for ${row.ipa}`);
 }
 
 const tone = transcribeIpaSyllable({ onsetIpa: "ts", rimeIpa: "aː", lexicalTone: 2 });
