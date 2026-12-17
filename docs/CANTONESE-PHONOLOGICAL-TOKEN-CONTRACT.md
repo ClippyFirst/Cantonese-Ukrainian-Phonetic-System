@@ -106,3 +106,15 @@ The character-table set contains 2,336 distinct Jyutping forms from the pinned L
 The IPA adapter uses the broad Matthews & Yip (2011: 461–463) convention documented by PyCantonese 5.0.0. It preserves aspirated/unaspirated stop contrasts, the /ts/–/tsʰ/ contrast, unreleased checked stops, contextual vowel realizations, syllabic nasals and separate tone metadata. Exact source revisions and attribution are recorded in `data/cantonese/README.md`.
 
 This is not yet a complete Cantonese G2P runtime: no contextual Han-to-Jyutping engine is integrated, and the adapter is not connected to the inherited Mandarin UI or Python package.
+
+
+## Complete scheme-listed rime reference
+
+The official LSHK scheme's 60 listed rimes now have a corresponding broad IPA reference table in data/cantonese/lshk-rime-ipa-reference.json. The two syllabic nasals m and ng are represented separately. This table is a phonological reference layer, not a Ukrainian orthographic mapping.
+
+Keep three facts separate:
+- scheme membership (is this a rime in the current LSHK scheme?);
+- character-table attestation (does the pinned LSHK character list contain an example?);
+- runtime structural validity (does the input parse as a Jyutping syllable?).
+
+For example, rime a is in the current scheme (added in 2018) but is not attested in the pinned character table. Conversely, the table has a form soei2 (穗) with rime oei, which is not listed in the current scheme; it is held for review, not silently normalized.
