@@ -347,3 +347,39 @@ The tested code head is `1f3978ec...`. The subsequent commits that append final 
 - DEFERRED: merge, release, publishing and deployment; PR remains draft/open.
 
 Repository is a verified partial Cantonese prototype/research baseline, not release-ready and not yet a full text converter.
+
+
+## Handoff continuation — 2026-12-18
+
+**Working branch:** `chore/mirror-chinese-base-2026-12-17`  
+**PR:** [#1 — draft, open, not merged](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/pull/1)
+
+### Verification update
+
+The previously pending final documentation-head Quality workflow [50170535587](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50170535587) completed successfully on `8a313486ba53ab77db94678eced0e3f2e72ea0cc`. A subsequent research-documentation commit `a8673624d5789ebd5897d46dfba3698ddfdacd11` and this handoff update are documentation-only; the prior CI run does not cover these later commits.
+
+### New evidence added
+
+See [Cantonese engine/source research](../../CANTONESE-ENGINE-SOURCE-RESEARCH.md):
+- ToJyutping phrase handling is documented as dictionary matching plus ranked character candidates and user customization, with explicit limitations. It is not established as general semantic homograph resolution.
+- The advertised 99% figure is not independently reproducible from the published README.
+- PyCantonese's official G2P docs identify HKCanCor + Rime-Cantonese as the mapping sources, use segmentation for string input, and abstain with `None` on unknown characters/punctuation. Its documentation demonstrates `蛋` / `蛋糕` context-sensitive readings.
+- PyCantonese package datasets have multiple licenses; HKCanCor is CC BY and CantoMap is GPL-3.0. Do not assume the package's MIT code license applies to all data.
+
+### Current task ledger
+
+| Task | Status | Acceptance |
+|---|---|---|
+| Jyutping syllable → IPA reference adapters (JS/Python) | DONE_VERIFIED | Prior full Quality run passed; all 60 scheme rimes covered. |
+| IPA-first Ukrainian proposal adapters | DONE_VERIFIED (implementation only) | Proposal code/tests exist; phonetic and reader validation remains PARTIAL. |
+| Final previous-head CI | DONE_VERIFIED | Run 50170535587 success on 8a313486... |
+| ToJyutping trie data lineage / redistribution terms | BLOCKED | Obtain traceable source and explicit data rights before redistribution. |
+| Contextual G2P head-to-head benchmark | TODO | Independently adjudicated gold, pinned engine outputs, segmentation/candidate/IPA/abstention metrics and reproducible artifacts. |
+| Production engine selection | TODO | Evidence-gated on benchmark and licensing. |
+| Full Cantonese text converter integration | TODO | Contextual G2P, segmentation, source-span mapping, JS/Python parity and browser UI. |
+| Ukrainian practical spelling validation | PARTIAL / BLOCKED | Independent Cantonese/Ukrainian specialist and native-reader review, especially aspiration, /y œ ɵ/, /ŋ/, glides and syllabic nasals. |
+| Merge/release/deployment | DEFERRED | Keep PR draft; no release or deployment without owner decision and closed gates. |
+
+### Immediate next engineering action
+
+Build a non-gold, pinned smoke harness for the three candidate G2P implementations (ToJyutping Python 3.2.0, ToJyutping JS 3.1.1, PyCantonese 5.0.0) and LSHK character-table baseline. Capture raw outputs and environment metadata only; do not publish accuracy until an independent gold set and rights review exist. Do not add ToJyutping's trie to this repository or production package while its data lineage remains unresolved.
