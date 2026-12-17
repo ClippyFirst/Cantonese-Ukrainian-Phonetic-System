@@ -649,3 +649,10 @@ Status: cross-runtime Jyutping syllable→IPA parity is PARTIAL pending CI and b
 ### Jyutping scheme-vs-attestation handling
 
 Both language runtimes now report official LSHK rime membership separately from exact character-table syllable attestation. Tests include scheme-listed but unattested a1 and zi5, and the character-table outlier soei2/oei, which remains REVIEW_REQUIRED. This avoids conflating a character-table omission with invalid phonotactics or accepting every character-table entry as part of the current official scheme.
+
+
+### Contextual G2P source pin and licensing boundary
+
+Pinned ToJyutping Python 3.2.0 and JS 3.1.1 to exact repository commits; both package repositories bundle the same trie.txt blob and declare BSD-2-Clause. However, the inspected package documentation does not identify the trie dictionary's separate source lineage or data-specific terms. Redistribution as a production dependency is BLOCKED pending clarification. PyCantonese 5.0.0 remains an independent Python comparator with documented HKCanCor/Rime G2P lineage and a Rust extension dependency. The 99% figure in ToJyutping's README is not an independently reproduced benchmark.
+
+Next acceptance: build a held-out, source-linked engine comparison and publish coverage, exact-Jyutping agreement, candidate recall, context/polyphone, tone/coda errors and abstention. Do not select a production engine or report accuracy before this.
