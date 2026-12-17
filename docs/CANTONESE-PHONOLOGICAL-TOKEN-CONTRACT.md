@@ -118,3 +118,14 @@ Keep three facts separate:
 - runtime structural validity (does the input parse as a Jyutping syllable?).
 
 For example, rime a is in the current scheme (added in 2018) but is not attested in the pinned character table. Conversely, the table has a form soei2 (穗) with rime oei, which is not listed in the current scheme; it is held for review, not silently normalized.
+
+
+## Cross-runtime adapter boundary
+
+The same experimental syllable parser and IPA contract now has two isolated implementations:
+- JavaScript: src/cantonese/jyutping-ipa.js
+- Python: python/src/cantonese_ukrainian/ipa.py
+
+Both use the same pinned canonical JSON data, synchronized by scripts/generate-mappings.mjs. The Python implementation is packaged separately as cantonese_ukrainian and is not inserted into the inherited Mandarin zhua namespace. Tests cover shared examples and all 60 scheme-listed rimes.
+
+Parity acceptance is limited to the Jyutping syllable → broad IPA stage. Contextual Han-to-Jyutping resolution, word segmentation, source spans and final Ukrainian transcription are not yet cross-runtime implemented.
