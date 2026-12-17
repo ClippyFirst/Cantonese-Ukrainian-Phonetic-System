@@ -690,9 +690,9 @@ The tested code head is `1f3978ec...`; the final audit/handoff commits after it 
 
 ### Final evidence update — 2026-12-18
 
-**Exact-head verification:** the latest branch head at this update, `b6249e29e52a8b2ff15a3434d998a02b302366fc`, passed:
+**Exact code/test-head verification:** `b6249e29e52a8b2ff15a3434d998a02b302366fc` passed; subsequent handoff-only commits do not change runtime, data or tests:
 - [Cantonese G2P smoke workflow 50178054552](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50178054552): success; six NOT_GOLD fixtures captured across ToJyutping Python, ToJyutping JS and PyCantonese; Python/JS parity passed; gold-template validator and all seven synthetic corpus-validator tests passed; raw artifacts uploaded.
-- [Quality workflow 50176813716](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50176813716): success, 5/5 jobs; Python 3.10–3.13 matrix, package build/install, corpus gate, Python/JS tests, Cantonese adapter tests, data generation, production build, release constraints and browser regression tests passed.
+- [Quality workflow 50178054524](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50178054524): success, 5/5 jobs; Python 3.10–3.13 matrix, package build/install, corpus gate, Python/JS tests, Cantonese adapter tests, data generation, production build, release constraints and browser regression tests passed.
 
 **Source and rights decisions refined:**
 - ToJyutping repository-level BSD-2-Clause license is confirmed. xjyutping 1.5.0 gives partial evidence that the ToJyutping word list selects among Rime readings and adds 512 words; the full 370 KB trie inventory/build lineage remains unresolved. Do not bundle it before file-level source/attribution clarification.
@@ -705,7 +705,7 @@ The tested code head is `1f3978ec...`; the final audit/handoff commits after it 
 **Current task ledger:**
 | Work item | Status | Next acceptance |
 |---|---|---|
-| Non-gold engine smoke harness and ToJyutping Python/JS parity | DONE_VERIFIED (six fixture scope) | Run 50176813745; raw artifacts retained by Actions. |
+| Non-gold engine smoke harness and ToJyutping Python/JS parity | DONE_VERIFIED (six fixture scope) | Run 50178054552; raw artifacts retained by Actions. |
 | Gold-corpus template, schema, validator and unit tests | DONE_VERIFIED (process gate only) | Seven synthetic unit tests and empty-template validation passed in 50178054552 and Quality 50178054524; no real gold rows. |
 | ToJyutping trie provenance | PARTIAL / BLOCKED | Obtain complete source inventory/build recipe and confirm all third-party attribution before bundling. |
 | Independent contextual G2P gold | TODO | Rights-check a SpiCE subset, fresh audio-based double annotation, adjudication, participant-level splits and a fixed IPA convention. |
@@ -715,7 +715,7 @@ The tested code head is `1f3978ec...`; the final audit/handoff commits after it 
 | Full browser/Python Cantonese converter | TODO | Integrate only after G2P, token contract, segmentation and abstention policy are accepted. |
 | Merge/release/deployment | DEFERRED | PR remains draft/open; no merge or release performed. |
 
-A test-first regression check first failed as expected on head `2de1b354...` because an adjudicator could reuse an annotator ID; the validator now rejects that case, and the seven-test smoke suite plus full Quality workflow pass on `b6249e29...`. The current commit is the tested code/test head. The PR remains draft/open; no merge, release, or deployment is performed.
+A test-first regression check first failed as expected on head `2de1b354...` because an adjudicator could reuse an annotator ID; the validator now rejects that case, and the seven-test smoke suite plus full Quality workflow pass on `b6249e29...`. This is the tested code/test head; later handoff-only commits do not change runtime, data or tests. The PR remains draft/open; no merge, release, or deployment is performed.
 
 ### G2P smoke harness implementation and exact-head verification — 2026-12-18
 
@@ -757,7 +757,7 @@ Added a gold-corpus protocol:
 
 The validator does not judge phonetic truth or legally certify a license. Actual admission requires rights-cleared context, two independent annotations, an adjudicator and explicit IPA convention. No real gold rows or accuracy scores exist yet.
 
-**Verification completed on head `eeeaae0e12668902103914ffdfe59b73a7dd7678`:** smoke workflow [50176813745](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50176813745) passed, including all six non-gold engine fixtures, parity and six gold-corpus validator unit tests; full Quality workflow [50176813716](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50176813716) passed 5/5 jobs, including the corpus gate, Python 3.10–3.13, JS tests, build, release checks and browser tests. The next SpiCE corpus work is TODO; no corpus has been downloaded or annotated.
+**Verification completed on code/test head `b6249e29e52a8b2ff15a3434d998a02b302366fc`:** smoke workflow [50178054552](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50178054552) passed, including all six NOT_GOLD engine fixtures, parity and seven gold-corpus validator unit tests; full Quality workflow [50178054524](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50178054524) passed 5/5 jobs, including the corpus gate, Python 3.10–3.13, JS tests, build, release checks and browser tests. The next SpiCE corpus work is TODO; no corpus has been downloaded or annotated.
 
 
 ### Additional external baseline — xjyutping 1.5.0
