@@ -33,7 +33,7 @@ These are implementation hypotheses, not final gold mappings. The IPA environmen
 | /p t k/ (voiceless unaspirated) | п, т, к | Ukrainian voiceless stops are closer than б, д, ґ. PROPOSED |
 | /pʰ tʰ kʰ/ | пх, тх, кх | Practical digraph approximation to aspiration; not literal IPA and may be read as stop + /x/. REVIEW_REQUIRED |
 | /m n l f s/ | м, н, л, ф, с | Broad direct approximations. PROPOSED |
-| /ŋ/ (onset or coda) | нг | Candidate spelling to distinguish velar nasal from /n/ and from /n+g/. Nonstandard and needs usability review. Alternative нг is more familiar but risks a two-segment reading. REVIEW_REQUIRED |
+| /ŋ/ (onset or coda) | нг | Candidate conventional digraph, distinct from н and from the separately written sequence нґ; not a native Ukrainian phoneme and requires reader evaluation. REVIEW_REQUIRED |
 | /ts/ | ц | Preserve the alveolar affricate; do not inherit Russian ч. PROPOSED |
 | [tɕ] / [tʃ] | ч | Ukrainian ч is the practical postalveolar affricate approximation; document conditioning. PROPOSED |
 | /tsʰ/ | цх | Candidate aspiration-marked counterpart to ц; reader testing required. REVIEW_REQUIRED |
@@ -58,7 +58,7 @@ These are implementation hypotheses, not final gold mappings. The IPA environmen
 
 Do not copy Russian vowel spellings as if Ukrainian phonetics were identical. The Lingvarium table reports quality/length distinctions including [aː] vs [ɐ], [ɛː] vs [e], [iː] vs [ɪ], [ɔː] vs [o], [uː] vs [ʊ], [œː] vs [ɵ], and [yː]. The practical layer needs a deliberate Ukrainian orthographic neutralization policy.
 
-Keep a complete IPA-level rime table. Do not publish a Ukrainian output for a rime until its vowel nucleus is identified under the selected Hong Kong Cantonese IPA convention, its offglide and coda are separately parsed, length/quality contrasts are recorded, and the proposed spelling is checked against native Ukrainian reading. Do not create Russian-style а(а) notation in Ukrainian output. Select one Ukrainian spelling for each accepted practical category and record any neutralized contrast in metadata.
+The repository now contains a proposal-level IPA-to-Ukrainian output row for all 60 official LSHK rimes in data/cantonese/ukrainian-rime-proposal.json. Do not promote any row to VERIFIED until its IPA input, offglide and coda are checked, length/quality neutralizations are documented, and the spelling is evaluated by Ukrainian readers. Do not create Russian-style а(а) notation in Ukrainian output.
 
 ## Codas and syllabic nasals
 
@@ -105,7 +105,7 @@ No row becomes VERIFIED solely because it appears in the Russian article, a roma
 - Native-reader evaluation of пх/тх/кх and цх/чх as aspiration notation.
 - Whether нг is acceptable, or a dedicated digraph/diacritic should represent /ŋ/.
 - Context rule for /w/ → в vs у.
-- Complete Ukrainian vowel/rime mapping and length-neutralization policy.
+- Independent validation of the completed 60-rime Ukrainian proposal, especially /y œ ɵ/, offglides, /ŋ/ and syllabic nasal spellings.
 - Whether the published system is for names only or a general word/sentence converter.
 - Independent Cantonese phonetic review and Ukrainian phonological/orthographic review.
 
