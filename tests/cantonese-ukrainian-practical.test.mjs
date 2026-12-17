@@ -43,5 +43,8 @@ assert.equal(tone.tonePolicy, "lexical-tone-retained-as-metadata; omitted-from-o
 
 assert.equal(transcribeIpaSyllable({ onsetIpa: "q", rimeIpa: "aː" }).status, "UNSUPPORTED");
 assert.equal(transcribeIpaSyllable({ onsetIpa: "", rimeIpa: "unknown" }).status, "UNSUPPORTED");
+assert.equal(transcribeIpaSyllable({ rimeIpa: "m̩" }).output, "м");
+assert.equal(transcribeIpaSyllable({ rimeIpa: "ŋ̍" }).output, "нг");
+assert.equal(transcribeIpaSyllable({ onsetIpa: "tsʰ", rimeIpa: "aː" }).status, "REVIEW_REQUIRED");
 
 console.log("Ukrainian Cantonese IPA-to-practical proposal tests passed.");
