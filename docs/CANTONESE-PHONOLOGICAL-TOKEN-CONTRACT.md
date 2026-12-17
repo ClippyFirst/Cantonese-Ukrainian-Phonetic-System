@@ -11,11 +11,11 @@ Unicode input
   -> LSHK Jyutping syllable parsing
   -> normalized phonological token
   -> IPA realization adapter
-  -> three independent Ukrainian adaptation systems
+  -> one Ukrainian practical adaptation system
   -> structured conversion result
 ```
 
-Jyutping is the normalized lexical romanization. IPA is the inspectable phonetic adapter boundary. Ukrainian systems must consume the normalized IPA/phonological token, not source Han characters or raw Jyutping. Retain Jyutping and source evidence for auditability.
+Jyutping is the normalized lexical romanization. IPA is the inspectable phonetic adapter boundary. The single Ukrainian practical system must consume the normalized IPA/phonological token, not source Han characters or raw Jyutping. Its design is specified in docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md; it is a proposal, not yet validated. Retain Jyutping and source evidence for auditability.
 
 ## Per-syllable record
 
@@ -50,7 +50,7 @@ The final TypeScript/Python schema may refine names and represent source spans i
 5. Candidate ranking is not gold evidence. Preserve multiple readings and ambiguity when the source cannot resolve them.
 6. Unknown characters, missing dictionary entries, unsupported colloquial spellings and unresolved context must be represented as abstentions/issues; no Mandarin Pinyin fallback and no guessed IPA.
 7. Non-Cantonese spans and punctuation survive conversion unchanged.
-8. Each Ukrainian system has its own IPA-to-Ukrainian mapping. Missing values remain missing; never silently borrow a result from another system.
+8. The Ukrainian adaptation is one project-specific practical system. Its IPA-to-Ukrainian mapping is independent of the Cantonese G2P engine. Missing values remain missing; unsupported values abstain.
 9. Provenance follows each resolved reading and each Ukrainian mapping row through generated files and final results.
 10. IPA convention changes are versioned data/adapter changes and require fixture updates, not silent string substitutions.
 
