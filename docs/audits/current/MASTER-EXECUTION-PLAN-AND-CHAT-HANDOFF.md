@@ -733,3 +733,22 @@ Added `research/cantonese-g2p-smoke/` with pinned, isolated research runners for
 | Full browser/Python Cantonese converter | TODO | Integrate only after engine, token contract, segmentation and abstention policy are accepted. |
 
 No third-party dictionary data were copied into the production package. No accuracy score was calculated. The tested code/test head is `0035e34847465c1b1870d008718d301d4dfaa079`; subsequent commits for this update are documentation-only and require the next exact-head Quality run.
+
+
+### Source-rights and gold-corpus gate — 2026-12-18
+
+Follow-up inspection refined two earlier conclusions.
+
+1. **ToJyutping license:** upstream repository declares BSD-2-Clause and its LICENSE expressly permits source/binary redistribution subject to notices. The unresolved issue is not absence of a repository license; it is the missing complete source inventory/build provenance for the embedded 370 KB `src/ToJyutping/trie.txt`. Do not bundle the trie until the data lineage/third-party obligations are clarified. Smoke CI installs pinned packages ephemerally and copies no trie data into this repository.
+2. **PyCantonese:** its documented G2P model is based on HKCanCor + Rime-Cantonese. HKCanCor is CC BY; Rime main data CC BY 4.0 with a separate ODbL mapping file. The PyCantonese distribution also contains CantoMap GPL-3.0, Common Voice MPL-2.0 and CC0 parallel data, but those are not identified as the two documented G2P mapping sources. Do not use HKCanCor/Rime-derived examples as held-out independent accuracy evidence for PyCantonese.
+3. **Smoke interpretation correction:** ToJyutping README explicitly documents that its default `分數` is not a phrase exception and therefore falls back to `fan1 sou3`; it shows a custom phrase override to `fan6 sou3` and explains several contextual meanings/readings. PyCantonese string conversion performs segmentation for ambiguity resolution. The observed output difference is therefore a phrase coverage/context underspecification issue, not a correctness verdict. Fixture stays `NOT_GOLD`.
+
+Added a gold-corpus protocol:
+- `research/cantonese-g2p-smoke/gold-corpus.schema.json`
+- `gold-corpus-template.json` (empty; no invented gold rows)
+- `validate_gold_corpus.py` (source/license/context/split/annotation/adjudication checks and source-level split-leakage guard)
+- `test_gold_corpus.py` (synthetic placeholder tests only; no asserted Cantonese readings).
+
+The validator does not judge phonetic truth or legally certify a license. Actual admission requires rights-cleared context, two independent annotations, an adjudicator and explicit IPA convention. No real gold rows or accuracy scores exist yet.
+
+**Next verification:** smoke workflow must pass its new corpus-template validation and unit tests; then run the full Quality workflow on the resulting exact branch head. Update this ledger only from completed run evidence.
