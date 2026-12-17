@@ -85,14 +85,18 @@ export function jyutpingSyllableToIpa(input) {
 
   if (token.coda === "i" && ["eo", "u", "o"].includes(token.nucleus)) coda = "y";
 
-  let segmentalIpa = onset + nucleus + coda;
+  let rimeIpa = nucleus + coda;
   if (token.syllableType === "syllabic-nasal") {
-    segmentalIpa += token.nucleus === "m" ? "̩" : "̍";
+    rimeIpa += token.nucleus === "m" ? "̩" : "̍";
   }
+  const onsetIpa = onset;
+  const segmentalIpa = onsetIpa + rimeIpa;
   const toneContour = TONE_CONTOURS[token.lexicalTone];
 
   return {
     ...token,
+    onsetIpa,
+    rimeIpa,
     segmentalIpa,
     toneContour,
     ipa: segmentalIpa + toneContour,
