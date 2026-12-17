@@ -17,6 +17,6 @@ console.log(`Generated ${output.length} bytes of JS maps, synchronized Python CS
 const cantoneseData = new URL('../data/cantonese/', import.meta.url);
 const pythonCantoneseData = new URL('../python/src/cantonese_ukrainian/data/', import.meta.url);
 await fs.mkdir(pythonCantoneseData, { recursive: true });
-for (const name of ['lshk-attested-jyutping-syllables.json', 'lshk-rime-ipa-reference.json']) {
+for (const name of ['lshk-attested-jyutping-syllables.json', 'lshk-rime-ipa-reference.json', 'ukrainian-rime-proposal.json', 'ukrainian-onset-proposal.json']) {
   await fs.copyFile(new URL(name, cantoneseData), new URL(name, pythonCantoneseData));
 }
