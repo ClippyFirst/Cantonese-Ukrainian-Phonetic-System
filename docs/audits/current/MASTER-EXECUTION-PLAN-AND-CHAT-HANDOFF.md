@@ -608,3 +608,23 @@ README now explicitly states that the repository is a research baseline and the 
 - Quality run [50155969361](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50155969361) passed all five jobs on the earlier PR head `492fbe4e394be493e9e6a7eb0e9448f8f5cd703c`. It verifies the inherited Mandarin baseline only.
 - The subsequent documentation-only commits have no exact-head workflow run. The available GitHub integration can inspect runs but does not expose workflow dispatch; no local Node/Python/browser runtime was executed. Exact-head CI is therefore BLOCKED/unverified, not passed.
 - Latest handoff verification note is in `docs/audits/current/CHAT-HANDOFF.md`. No Cantonese converter, production mapping dataset, or held-out Cantonese benchmark has been implemented in this continuation.
+
+
+### Executable Cantonese adapter update — 2026-12-17
+
+An experimental Jyutping structural parser and broad IPA adapter have now been implemented in src/cantonese/jyutping-ipa.js, with focused tests in tests/cantonese-ipa.test.mjs and a dedicated npm script/Quality workflow step. A derived 2,336-form LSHK character-table attestation inventory is pinned to upstream commit dad2dd6d6f02fc51138ecc6818f7b38eba5c2ad3 (list.tsv blob 522f41701dd10c4da08d82923ef7ae40d14b9ffb; CC BY 4.0). The broad IPA reference follows PyCantonese 5.0.0 source commit 3d729c01e53f6056cb1c6c527953837e9a106147, which documents Matthews & Yip (2011: 461–463) as its mapping basis.
+
+This is an experimental adapter only. The LSHK inventory is the set attested in a character table, not a complete phonotactic grammar; structural parsing and table attestation are separate. The adapter is not integrated into Han-text G2P, the Mandarin UI, or Python package.
+
+Updated task ledger:
+| Work item | Status | Evidence / acceptance criterion |
+|---|---|---|
+| Pin and attribute LSHK character-table syllable forms | DONE_VERIFIED | 2,336 unique forms; exact source commit/blob and CC BY 4.0 attribution. |
+| Experimental Jyutping structural parser | PARTIAL | JS module and tests; independent parser comparison and full legal inventory still needed. |
+| Broad Jyutping → IPA adapter | PARTIAL | Contextual nuclei, checked stops, syllabic nasals and tone metadata implemented; exact-head CI pending. |
+| Python adapter parity | TODO | Same typed fixtures and exact output parity. |
+| Contextual Han → Jyutping engine benchmark | TODO | Pinned ToJyutping Python/JS and PyCantonese comparison against adjudicated held-out cases. |
+| Ukrainian vowel/rime mapping | TODO | Complete LSHK rime coverage and justified neutralization rules. |
+| Browser/Python Cantonese runtime integration | TODO | Separate Cantonese pipeline, source spans, abstention and parity. |
+
+Exact-head Quality run 50167379892 was queued on earlier adapter head 5b50b149eab6ebbc6ffe772af6a1bc055e5892f6. Subsequent documentation commits may have triggered a later run. Check the latest PR head and actual run conclusion; do not infer success. A local clone/test attempt failed because github.com could not be resolved in the execution environment.
