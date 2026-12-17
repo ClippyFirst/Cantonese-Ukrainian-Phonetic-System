@@ -72,6 +72,8 @@ jobs:
         run: python -m pytest -q python/tests
       - name: Run JavaScript unit and integration tests
         run: npm test
+      - name: Run Cantonese Jyutping and IPA adapter tests
+        run: npm run test:cantonese-ipa
       - name: Run research benchmark corpus validator regression tests
         run: node tests/research-benchmark-validator.test.mjs
       - name: Validate benchmark corpus structure and scoring guardrails
