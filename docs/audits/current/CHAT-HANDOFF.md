@@ -271,3 +271,21 @@ These are sequential commits on `chore/mirror-chinese-base-2026-12-17`; exact fi
 - Quality run [50155969361](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50155969361) completed successfully, all 5 jobs (verify plus Python 3.10–3.13). It is associated with the earlier PR head `492fbe4e394be493e9e6a7eb0e9448f8f5cd703c`, not the current documentation-only head.
 - The current branch includes later documentation commits, most recently `7df1a50dd294bfc2d00b0bf5d8e368b08669f350` at the time of this entry. No exact-head run is available. The GitHub integration exposed workflow-run inspection but no workflow-dispatch action; the workflow supports manual dispatch, so exact-head CI remains unverified rather than assumed.
 - No local npm, Python, or browser commands were run in this session. Do not claim them as passed.
+
+
+---
+
+## Executable Cantonese adapter continuation — 2026-12-17
+
+Added a pinned LSHK character-table-derived syllable inventory and an experimental JavaScript Jyutping → IPA adapter.
+
+- LSHK source commit:  dad2dd6d6f02fc51138ecc6818f7b38eba5c2ad3; list.tsv blob: 522f41701dd10c4da08d82923ef7ae40d14b9ffb; derived 2,336 unique Jyutping forms. Attribution/CC BY 4.0: data/cantonese/README.md.
+- PyCantonese 5.0.0 IPA reference commit: 3d729c01e53f6056cb1c6c527953837e9a106147; mapping source src/pycantonese/jyutping/ipa.py, documented as based on Matthews & Yip (2011: 461–463).
+- New code: src/cantonese/jyutping-ipa.js.
+- New tests: tests/cantonese-ipa.test.mjs; command npm run test:cantonese-ipa; added to .github/workflows/quality.yml.
+
+The inventory is only the LSHK character table's attested form set, not the full possible syllable grammar. Structural validity and source attestation are reported separately. The IPA adapter is experimental, broad, and not yet integrated into Han-text G2P or the existing browser/Python application.
+
+Exact-head CI run 50167379892 was queued on commit 5b50b149eab6ebbc6ffe772af6a1bc055e5892f6; subsequent documentation commits may trigger a new run. Check the actual latest PR head and its run before reporting a result. A local git clone was attempted but DNS/network access to github.com failed; no local tests are claimed.
+
+Current next tasks: inspect exact-head CI; fix adapter failures if any; implement Python parity; build the pinned contextual Jyutping engine spike; complete Ukrainian vowel/rime adaptation only after the phonological/orthographic decisions are evidence-backed.
