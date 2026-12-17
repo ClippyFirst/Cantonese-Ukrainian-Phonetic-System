@@ -389,3 +389,18 @@ The validator checks provenance and process, not phonetic truth. It cannot detec
 | Gold-corpus metadata/provenance validator | DONE_VERIFIED only after CI | Empty template and synthetic unit tests are implemented; no gold rows have been admitted. |
 | Independent gold corpus | TODO | Collect rights-cleared, contextual material not sourced from either evaluated engine's documented training lexicons; obtain two independent annotations and adjudication. |
 | Smoke examples | NOT_GOLD | Preserve raw engine output only; no accuracy metrics. |
+
+
+### Additional contextual baseline: xjyutping 1.5.0
+
+The September 2026 xjyutping documentation provides a useful independent description of a context-sensitive Jyutping pipeline and a more detailed source map:
+- it segments character runs into words using a list of about 104,000 Cantonese words;
+- word readings take priority over character defaults, and polyphones not settled by a known word are explicitly described as guesses;
+- its source inventory identifies LSHK character readings and Rime-Cantonese (both CC BY 4.0), the ToJyutping word list (BSD-2-Clause) which selects among Rime readings and adds 512 words, CC-Canto/CC-CEDICT-derived additions (CC BY-SA 3.0), book data with no stated license, and OpenCC variant tables (Apache-2.0);
+- its derived data are released CC BY-SA 4.0. The paper/documentation reports 95.6% character accuracy on the half of HKCanCor files held out from tuning, and 91.7% adjudicated correctness on cases where systems disagreed in fresh SpiCE, MagicHub and WenetSpeech-Yue sentences. These are the authors' reported results, not reproduced by this repository.
+
+This is a valuable **algorithmic and provenance comparator**, but not a clean drop-in package for this project's dual-runtime pipeline. The data license is CC BY-SA 4.0, and its source inventory includes material with no stated license. Do not copy its generated dictionaries. Its HKCanCor evaluation is not independent evidence for PyCantonese because HKCanCor is also a documented PyCantonese G2P source; the other reported evaluation material requires exact split/source audit before reuse.
+
+The xjyutping source map also refines the ToJyutping lineage finding: an independent downstream project says the ToJyutping word list is used to choose among Rime readings and adds 512 words. This is **partial lineage evidence**, not proof that every entry in the 370 KB ToJyutping trie is derived from Rime or that the trie is a complete verbatim copy. Keep the upstream BSD-2-Clause notice and do not strip any applicable Rime CC BY 4.0 attribution if that data is redistributed. Request a file-level inventory/build recipe from upstream before bundling the trie.
+
+Sources: [xjyutping 1.5.0 documentation, §§3 and 9](https://mirror.truenetwork.ru/CTAN/macros/latex/contrib/xjyutping/xjyutping-doc.pdf), [CTAN xjyutping package](https://www.ctan.org/pkg/xjyutping).
