@@ -70,6 +70,10 @@ jobs:
         run: python -m pip install -e "python[test]"
       - name: Run Python package tests
         run: python -m pytest -q python/tests
+      - name: Validate Cantonese adjudicated-corpus protocol
+        run: |
+          python research/cantonese-g2p-smoke/validate_gold_corpus.py research/cantonese-g2p-smoke/gold-corpus-template.json
+          python -m unittest discover -s research/cantonese-g2p-smoke -p "test_*.py" -v
       - name: Run JavaScript unit and integration tests
         run: npm test
       - name: Run Cantonese Jyutping and IPA adapter tests
