@@ -33,7 +33,7 @@ These are implementation hypotheses, not final gold mappings. The IPA environmen
 | /p t k/ (voiceless unaspirated) | п, т, к | Ukrainian voiceless stops are closer than б, д, ґ. PROPOSED |
 | /pʰ tʰ kʰ/ | пх, тх, кх | Practical digraph approximation to aspiration; not literal IPA and may be read as stop + /x/. REVIEW_REQUIRED |
 | /m n l f s/ | м, н, л, ф, с | Broad direct approximations. PROPOSED |
-| /ŋ/ (onset or coda) | нґ | Candidate spelling to distinguish velar nasal from /n/ and from /n+g/. Nonstandard and needs usability review. Alternative нг is more familiar but risks a two-segment reading. REVIEW_REQUIRED |
+| /ŋ/ (onset or coda) | нг | Candidate spelling to distinguish velar nasal from /n/ and from /n+g/. Nonstandard and needs usability review. Alternative нг is more familiar but risks a two-segment reading. REVIEW_REQUIRED |
 | /ts/ | ц | Preserve the alveolar affricate; do not inherit Russian ч. PROPOSED |
 | [tɕ] / [tʃ] | ч | Ukrainian ч is the practical postalveolar affricate approximation; document conditioning. PROPOSED |
 | /tsʰ/ | цх | Candidate aspiration-marked counterpart to ц; reader testing required. REVIEW_REQUIRED |
@@ -69,9 +69,9 @@ Keep a complete IPA-level rime table. Do not publish a Ukrainian output for a ri
 | /-k/ | -к | PROPOSED |
 | /-m/ | -м | PROPOSED |
 | /-n/ | -нь only if palatalization is genuinely present; otherwise -н | REVIEW_REQUIRED |
-| /-ŋ/ | -нґ (or separately approved digraph) | REVIEW_REQUIRED |
+| /-ŋ/ | -нг (or separately approved digraph) | REVIEW_REQUIRED |
 | syllabic /m̩/ | м | PROPOSED; syllabic status retained internally |
-| syllabic /ŋ̩/ | нґ | REVIEW_REQUIRED |
+| syllabic /ŋ̩/ | нг | REVIEW_REQUIRED |
 
 Coda spellings must not add a vowel. The final stop remains a stop, and checkedness remains available to tone/phonetic processing.
 
@@ -103,7 +103,7 @@ No row becomes VERIFIED solely because it appears in the Russian article, a roma
 ## Open decisions
 
 - Native-reader evaluation of пх/тх/кх and цх/чх as aspiration notation.
-- Whether нґ is acceptable, or a dedicated digraph/diacritic should represent /ŋ/.
+- Whether нг is acceptable, or a dedicated digraph/diacritic should represent /ŋ/.
 - Context rule for /w/ → в vs у.
 - Complete Ukrainian vowel/rime mapping and length-neutralization policy.
 - Whether the published system is for names only or a general word/sentence converter.
@@ -115,3 +115,45 @@ No row becomes VERIFIED solely because it appears in the Russian article, a roma
 - LSHK Jyutping character table (CC BY 4.0): https://github.com/lshk-org/jyutping-table
 - Cantonese–Russian practical transcription: https://ru.wikipedia.org/wiki/Кантонско-русская_практическая_транскрипция
 - Lingvarium, Практическая транскрипция с кантонского диалекта языка юэ: https://www.lingvarium.org/scripts/canton.shtml
+
+
+## Ukrainian vowel and rime proposal (new evidence-based draft)
+
+The Ukrainian IPA illustration by Pompino-Marschall, Steriopolo & Żygis describes six vowel phonemes /i ɪ ɛ a ɔ u/ and explicitly states that vowel length is not contrastive. It also describes Ukrainian /p t k/ as voiceless unaspirated, /b d ɡ/ as voiced, and distinguishes the glottal fricative /ɦ/ from velar /x/. This is the phonetic basis for the following first-pass adaptation rather than Russian vowel spellings.
+
+| Cantonese broad IPA | Proposed Ukrainian letter | Decision |
+|---|---|---|
+| /aː/, /ɐ/ | а | Length and centralization neutralized |
+| /i/ | і | Direct high-front approximation |
+| /ɪ/ | и | Direct near-close/central approximation |
+| /ɛ/, /e/ | е | Height difference neutralized |
+| /ɔ/, /o/ | о | Height difference neutralized |
+| /u/, /ʊ/ | у | Quality difference neutralized |
+| /y/ | і | Front roundedness neutralized; REVIEW_REQUIRED |
+| /œ/ | е | Front roundedness neutralized; REVIEW_REQUIRED |
+| /ɵ/ | и | Central rounding/height approximated; REVIEW_REQUIRED |
+
+Coda adaptation in the rime table:
+- /p̚ t̚ k̚/ → п, т, к (place/manner retained; unreleased detail is not written).
+- /m n ŋ/ → м, н, нг. The digraph нг is a conventional candidate for the velar nasal, not a literal sequence /n+ɡ/; reader testing is required.
+- coda /i̯/ → й; coda /u̯/ → у.
+- syllabic /m̩/ → м and /ŋ̍/ → нг. Syllabicity is retained in the internal token but not represented in the default Ukrainian spelling.
+
+The full 60-rime draft table is generated in `data/cantonese/ukrainian-rime-proposal.json`. It is keyed by broad IPA rime strings, not Jyutping spellings, and every row records neutralized distinctions and review status. The consonant proposal is in `data/cantonese/ukrainian-onset-proposal.json`. An IPA-first implementation exists in `src/cantonese/ukrainian-practical.js`; the matching Python implementation is `python/src/cantonese_ukrainian/ukrainian.py`.
+
+## Consonant and vowel implementation decisions
+
+- Jyutping b/d/g are [p/t/k] and map to п/т/к. Jyutping p/t/k are [pʰ/tʰ/kʰ]; provisional outputs пх/тх/кх are used to retain aspiration but are REVIEW_REQUIRED because they may be read as stop + /x/.
+- Jyutping z/c are [ts]/[tsʰ]; provisional outputs ц/цх. Do not use ч for /ts/.
+- gw/kw are [kʷ]/[kʷʰ]; provisional outputs кв/квх.
+- /h/ → г and /x/ → х; /ɡ/ → ґ only when the source IPA is genuinely voiced [ɡ].
+- /ŋ/ → нг (not нґ); ґ is reserved for /ɡ/.
+- [tɕ]/[tʃ] → ч only if that exact allophonic/phonetic value is present in the IPA input.
+- /d͡z/ → дз and /d͡ʒ/ → дж only for source-backed IPA values.
+
+## Evidence and review limits
+
+The IPA-first mapping data are proposals, not a validated standard. The direct vowel categories are grounded in the six-vowel Ukrainian phoneme inventory; mappings for Cantonese front-rounded vowels, aspiration digraphs, /ŋ/ as нг, glide spellings, and syllabic nasal orthography still require native-reader and specialist review. The default spelling omits Cantonese tone; lexical tone remains metadata and is never converted into Ukrainian word stress.
+
+References:
+- Pompino-Marschall, Bernd, Elena Steriopolo & Marzena Żygis (2017), “Ukrainian”, Journal of the International Phonetic Association, DOI: https://doi.org/10.1017/S0025100316000372. https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/ukrainian/D20ECF62B57E4162670BD938A4B8EA33
