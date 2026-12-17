@@ -36,6 +36,7 @@ A resolved syllable should carry at least:
 | `syllableType` | `ordinary`, `syllabic-nasal`, or explicitly typed special case |
 | `status` | `resolved`, `ambiguous`, `unsupported`, or `invalid-input` |
 | `inventoryStatus` | Whether the normalized syllable is attested in the pinned LSHK character table; this is not a complete phonotactic validity judgment |
+| `rimeStatus` | Whether the parsed nucleus+coda is listed in the current official LSHK scheme, or is a separately listed syllabic nasal |
 | `candidates` | Ranked candidate records with source and score semantics, if available |
 | `provenance` | Engine, version, dictionary/source identifiers, source row or model artifact |
 | `uncertainty` | Explicit reasons, confidence semantics, or abstention explanation |
@@ -129,3 +130,11 @@ The same experimental syllable parser and IPA contract now has two isolated impl
 Both use the same pinned canonical JSON data, synchronized by scripts/generate-mappings.mjs. The Python implementation is packaged separately as cantonese_ukrainian and is not inserted into the inherited Mandarin zhua namespace. Tests cover shared examples and all 60 scheme-listed rimes.
 
 Parity acceptance is limited to the Jyutping syllable → broad IPA stage. Contextual Han-to-Jyutping resolution, word segmentation, source spans and final Ukrainian transcription are not yet cross-runtime implemented.
+
+
+The adapters now report both statuses independently. For example:
+- `a1`: scheme-listed rime, not attested in the pinned character table;
+- `zi5`: scheme-listed rime, but this particular syllable+tone form is not attested in the character table;
+- `soei2`: attested in the character table, but its `oei` rime is not listed in the current official scheme and is held for review.
+
+These are not interchangeable states and none should be silently converted into another.
