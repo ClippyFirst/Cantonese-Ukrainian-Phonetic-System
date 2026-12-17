@@ -383,3 +383,25 @@ See [Cantonese engine/source research](../../CANTONESE-ENGINE-SOURCE-RESEARCH.md
 ### Immediate next engineering action
 
 Build a non-gold, pinned smoke harness for the three candidate G2P implementations (ToJyutping Python 3.2.0, ToJyutping JS 3.1.1, PyCantonese 5.0.0) and LSHK character-table baseline. Capture raw outputs and environment metadata only; do not publish accuracy until an independent gold set and rights review exist. Do not add ToJyutping's trie to this repository or production package while its data lineage remains unresolved.
+
+
+## G2P smoke implementation closeout — 2026-12-18
+
+The non-gold G2P smoke harness is implemented under `research/cantonese-g2p-smoke/`. It pins ToJyutping Python 3.2.0, ToJyutping JavaScript 3.1.1 and PyCantonese 5.0.0, captures six `NOT_GOLD` fixtures, and uploads raw JSON outputs. A separate validator checks exact ToJyutping Python/JS parity on Jyutping, candidates and IPA; it does not score correctness.
+
+**Verified runs on code/test head `0035e34847465c1b1870d008718d301d4dfaa079`:**
+- [Cantonese G2P smoke comparison 50173783194](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50173783194): success; all output-capture, parity and non-gold guard steps passed; raw artifacts uploaded.
+- [Quality checks 50173783182](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50173783182): success, 5/5 jobs, including Python 3.10–3.13, package builds/tests, JS tests, Cantonese adapters, data generation, build, release constraints and browser regression tests.
+
+**Smoke observations (not gold):**
+- ToJyutping Python/JS outputs matched on all six inputs.
+- Both ToJyutping and PyCantonese returned `蛋 → daan2` and `蛋糕 → daan6 gou1`.
+- For `上堂終於講到分數`, PyCantonese segmented `分數` and returned `fan6 sou3`, while ToJyutping's default returned `fan1 sou3` as character readings. This must be independently adjudicated; neither output is designated correct.
+- Word segmentation differs on `好學生`.
+- All three paths abstained on `𠮷` and punctuation.
+- IPA tone notation differs between engines; do not compare raw IPA strings without a normalized contract.
+- PyCantonese first-call initialization was about 1.16 seconds on this CI runner; later calls were warm. These timings are diagnostics, not a benchmark.
+
+**Next actual blockers:** independent gold and expert adjudication; ToJyutping trie provenance/redistribution terms; specialist/native-reader validation of Ukrainian mappings; later browser/Python text-converter integration. No external dictionary files are redistributed, no accuracy score is claimed, and PR #1 remains draft/open.
+
+The commits after `0035e348...` update only research documentation/handoff. They still require a new exact-head Quality run before the final documentation state is marked verified.
