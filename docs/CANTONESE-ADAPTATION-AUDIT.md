@@ -126,4 +126,8 @@ Implementation implications:
 
 ## Immediate next decision
 
-Unless the maintainer specifies otherwise, use **Hong Kong Cantonese + LSHK Jyutping** as the initial language variety and romanization standard. Keep this decision separate from later decisions about pronunciation source, IPA convention and Ukrainian output systems.
+**MAINTAINER CONFIRMED (2026-12-17): Hong Kong Cantonese + official LSHK Jyutping is the project's initial language variety and romanization standard.** This fixes the variety and romanization contract, but does not imply that every regional, colloquial, literary or speaker-specific variant is covered. Keep this decision separate from the IPA convention and Ukrainian output systems.
+
+The official LSHK scheme defines the onset, nucleus, coda, syllabic-nasal and tone inventories. The implementation must preserve the checked-coda distinction (`-p/-t/-k`) alongside tone metadata and must parse Jyutping structurally. The LSHK character table is a licensed character-level baseline, not a contextual G2P solution.
+
+Next research/engineering gate: run a pinned, reproducible JS/Python spike comparing ToJyutping 3.1.1 (Python package and npm package) with PyCantonese 5.0.0 plus the LSHK table. ToJyutping's README documents candidate rankings and custom phrase overrides, but also acknowledges context-dependent homographs; its self-reported 99% accuracy is not independently evidenced in this repository. PyCantonese's documented G2P path uses HKCanCor and Rime-derived data, and its Jyutping parser/IPA mapper are inspectable. Neither engine is accepted as the production default until source-linked gold fixtures and coverage/abstention comparisons are reviewed.
