@@ -233,3 +233,23 @@ Updated status: JS and Python IPA adapters PARTIAL pending exact-head CI and bro
 ## Separate official-rime and character-table statuses
 
 Both JS and Python adapters now expose rimeStatus and inventoryStatus separately. This prevents two common false inferences: absence from a character list does not invalidate an official scheme rime (e.g. a1), and presence in the character list does not automatically make a rime part of the current scheme (e.g. soei2 with oei). Regression tests cover these cases alongside an unattested tone form (zi5). The token contract now specifies both statuses.
+
+
+## Engine candidate pin reconciliation — 2026-12-17
+
+Pinned exact current ToJyutping repositories:
+- Python 3.2.0, commit a692787e9af65b27310580604b1d69b96b2165be.
+- JavaScript 3.1.1, commit d0e1df1eb2c4e0d9002c6d5e26e30fa4141d00b8.
+- Both bundle byte-identical trie.txt blob 2f72975ced950786bf97e5edaea5f6f49379fefb and declare BSD-2-Clause at repository/package level.
+
+The inspected README/package metadata does not identify a separate source lineage or data-license statement for the trie. Therefore the engine remains a benchmark candidate, not an accepted redistributed production dependency. PyCantonese 5.0.0 is pinned as an independent Python comparator; its G2P uses HKCanCor/Rime-derived data and current package metadata requires rustling >=0.8.0.
+
+Updated status:
+| Work item | Status | Acceptance |
+|---|---|---|
+| Pin ToJyutping Python/JS candidate versions | DONE_VERIFIED (source inspection) | Exact commits and identical trie blob recorded. |
+| Verify bundled trie source/data redistribution provenance | BLOCKED | Obtain explicit data lineage/terms or independently clear the bundled data before shipping. |
+| Benchmark ToJyutping against PyCantonese | TODO | Run on adjudicated, held-out, source-linked Cantonese fixtures; publish per-error-class results and abstention/coverage. |
+| Select production G2P engine | TODO | Decide only after benchmark, licensing and browser/Python parity evidence. |
+
+The self-reported 99% ToJyutping README figure is not adopted as a project benchmark.
