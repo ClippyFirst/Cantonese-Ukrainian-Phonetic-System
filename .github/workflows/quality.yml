@@ -76,6 +76,8 @@ jobs:
         run: npm run test:cantonese-ipa
       - name: Validate complete LSHK rime and IPA reference matrix
         run: npm run test:cantonese-rimes
+      - name: Test IPA-first Ukrainian Cantonese practical adapter proposal
+        run: npm run test:cantonese-ukrainian
       - name: Run research benchmark corpus validator regression tests
         run: node tests/research-benchmark-validator.test.mjs
       - name: Validate benchmark corpus structure and scoring guardrails
