@@ -231,3 +231,36 @@ PR #55 is merged as `49a5083076edafd71877824b3694bf0fba34f9e2`. The independent 
 A separate benchmark source audit is in `MANDARIN-BENCHMARK-SOURCE-AUDIT-2026-11-08.md`. It identifies CPP, CVTE-Poly and AISHELL-3 as candidates with different evidence and licensing status. No third-party data was copied because exact dataset license/archive conditions were not fully verified. Do not claim G2P accuracy or engine superiority from the 10-case smoke fixture.
 
 Next genuine work: verify AISHELL-3 archive metadata/schema; obtain a license-cleared locked corpus; pin and run competing G2P engines on the same corpus; independently adjudicate IPA and each Ukrainian method; complete manual NVDA/VoiceOver/TalkBack and physical-device QA. Audio is not a mandatory blocker where documentary phonetic evidence suffices.
+
+
+---
+
+## Cantonese repository handoff correction — 2026-12-17
+
+**Current target:** Hong Kong Cantonese + official LSHK Jyutping. The target output is **one new Ukrainian practical transcription system**, based comparatively (not mechanically) on the owner's supplied Cantonese–Russian practical transcription table.
+
+The inherited three Mandarin output methods (Кірносова, Кірносова—Цісар, НАНУ) are not Cantonese Ukrainian systems. The copied runtime still resolves Mandarin Pinyin and must not be presented as a Cantonese converter. The inherited CSV and generated maps are not Cantonese evidence.
+
+New canonical specification: `docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md`. The Jyutping/IPA token contract was corrected to specify one Ukrainian adapter. README and docs index now state that the repository is a research baseline, not a working Cantonese converter.
+
+Current Ukrainian proposal:
+- /ts/ (Jyutping z) → ц, not Russian ч.
+- [tɕ]/[tʃ] → ч only when the IPA/context supports it.
+- /tsʰ/ (Jyutping c) remains distinct; цх/чх are provisional and require native-reader testing.
+- /h/ vs /x/ → proposed г vs х.
+- /ŋ/ remains distinct from /n/; нґ is a candidate, not approved.
+- дз, дж and ґ are reserved for source-backed /d͡z/, /d͡ʒ/ and /g/. ґ does not represent /ŋ/ or unaspirated /k/.
+- /p t k/ are voiceless unaspirated, not voiced /b d g/.
+- Vowel length/quality, coda, syllabic nasals and lexical tone remain typed. Tone digits are not Ukrainian stress marks.
+
+Status: mapping proposal PARTIAL; full vowel/rime table TODO; aspiration and /ŋ/ notation REVIEW_REQUIRED; independent Cantonese and Ukrainian expert review BLOCKED; engine benchmark and production adapter TODO. No Cantonese output accuracy or engine benchmark score is claimed.
+
+Latest documentation commits on the working branch include:
+- Ukrainian system specification: `9253f369a8d145d8b6d62375ff04fa4fcb797b94`
+- corrected token contract: `d8fcdd70b549338a60ce9b02a0d1c00385e3fab1`
+- adaptation audit correction: `c99cd393919346075ceab5a5b9e5ffb905a66818`
+- README scope correction: `e0636efa70df81911626f00418500b82542d2648`
+- documentation index: `e9ec0ea18746707221691ed2415c7cd0bda3d092`
+- engine research correction: `fb12e3fe061bb2e7bbeeab91d9869ffefcb9a39a`
+
+These are sequential commits on `chore/mirror-chinese-base-2026-12-17`; exact final branch head and exact-head CI must be checked before closeout. Do not merge PR #1 or deploy. Next work is a reproducible pinned Jyutping engine spike, followed by an independent Ukrainian vowel/rime and aspiration review.
