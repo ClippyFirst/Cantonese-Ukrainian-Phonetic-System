@@ -158,3 +158,34 @@ Report exact-match Jyutping accuracy only against reviewed gold; separately repo
 The Cantonese repository is to deliver **one** Ukrainian practical transcription system, not three. The three methods in the inherited Mandarin code/data are Mandarin-specific and must not be treated as Cantonese target alternatives.
 
 The owner supplied the Cantonese–Russian practical transcription table as a comparative starting point. The new Ukrainian adaptation is documented in docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md. Key distinctions include /ts/ → ц (not Russian ч), contextual [tɕ]/[tʃ] → ч, /h/ vs /x/ (proposed г vs х), /ŋ/ vs /n/, and reserving дз, дж and ґ for source-backed /d͡z/, /d͡ʒ/ and /g/. These are proposals with review status, not validated mappings. Aspiration spelling, /ŋ/ orthography and the complete vowel/rime table remain open.
+
+
+## Pinned LSHK inventory and IPA reference (implementation evidence, 2026-12-17)
+
+### LSHK character-table snapshot
+
+Pinned `lshk-org/jyutping-table` commit `dad2dd6d6f02fc51138ecc6818f7b38eba5c2ad3`, source file `list.tsv` blob `522f41701dd10c4da08d82923ef7ae40d14b9ffb`. The `JP` column contains 38,306 rows and 2,336 distinct Jyutping syllable strings after splitting multi-reading cells and deduplicating. The repository now includes the derived list at `data/cantonese/lshk-attested-jyutping-syllables.json`, with attribution and CC BY 4.0 recorded in `data/cantonese/README.md`.
+
+**Interpretation boundary:** this is the set attested in that character table, not the complete theoretical syllable grammar, a phrase dictionary, or colloquial vocabulary. Runtime structural parsing and character-table attestation are separate statuses. An absent form is not automatically invalid.
+
+### PyCantonese IPA convention snapshot
+
+Pinned PyCantonese source commit `3d729c01e53f6056cb1c6c527953837e9a106147` (project version 5.0.0), specifically `src/pycantonese/jyutping/ipa.py`. The implementation explicitly attributes its Jyutping-to-IPA mapping to Matthews & Yip (2011: 461–463). The project has implemented a small independent adapter at `src/cantonese/jyutping-ipa.js`, not imported/copied the upstream module.
+
+The adapter currently covers:
+- LSHK onsets, nuclei, codas and tone digits 1–6;
+- contextual [ɪ]/[ʊ] before velar codas, [e] before /i/, [o] before /u/, and [y] as the offglide after /eo, u, o/;
+- unreleased checked stops [p̚ t̚ k̚];
+- syllabic /m/ and /ŋ/ as typed tokens with syllabicity marks in the returned segmental IPA;
+- separate lexical tone and Chao-style contour metadata (1=55, 2=25, 3=33, 4=21, 5=23, 6=22).
+
+This is a broad reference convention, not a claim of narrow IPA or speaker-complete acoustic realization. The tone contours are the PyCantonese/Matthews–Yip reference values; do not present them as a measured speaker's surface F0 track.
+
+### New implementation status
+
+- `src/cantonese/jyutping-ipa.js`: experimental structural parser and IPA adapter.
+- `tests/cantonese-ipa.test.mjs`: regression tests for representative onsets, contextual nuclei, checked codas, syllabic nasals, tone and attestation handling.
+- `npm run test:cantonese-ipa`: dedicated test command.
+- `.github/workflows/quality.yml`: new CI step runs the dedicated adapter tests.
+
+The adapter is a conformance/reference component only. It is not wired into the copied Mandarin runtime, and no Han-text G2P, word segmentation, contextual reading engine, or Ukrainian output conversion is claimed.
