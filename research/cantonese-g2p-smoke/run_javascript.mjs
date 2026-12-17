@@ -49,5 +49,6 @@ const output = {
   }),
 };
 const destination = process.argv[2] ?? path.join(here, "javascript-results.json");
+fs.mkdirSync(path.dirname(destination), { recursive: true });
 fs.writeFileSync(destination, JSON.stringify(output, null, 2) + "\n", "utf8");
 console.log(`Wrote ${output.fixtures.length} non-gold fixture rows to ${destination}`);
