@@ -333,3 +333,59 @@ A reproducible smoke harness now lives in `research/cantonese-g2p-smoke/`:
 | Production engine selection | TODO | Do not choose based on non-gold smoke parity or anecdotal disagreement. |
 
 The smoke workflow is a research-only optional CI job. No ToJyutping trie, PyCantonese corpus or other third-party dictionary was copied into the runtime package or repository data. No benchmark accuracy score was calculated.
+
+
+## Follow-up source and license inspection — 2026-12-18
+
+### ToJyutping: code license versus dictionary provenance
+
+The upstream [CanCLID/ToJyutping repository](https://github.com/CanCLID/ToJyutping) contains `src/ToJyutping/trie.txt` (about 370 KB in the inspected GitHub tree) and declares BSD-2-Clause at repository level. The license expressly permits source and binary redistribution subject to its notice/disclaimer conditions. Thus the earlier wording that redistribution terms themselves were wholly unknown was too broad: **the repository-level code license is visible and permissive**.
+
+What remains unresolved is the trie’s underlying data lineage: the inspected README and file listing do not identify a complete source inventory, per-source licenses, transformation history or a reproducible build recipe for the trie. A repository-level BSD notice does not let this project independently establish whether every embedded lexical datum was authored by CanCLID or derived from third-party resources. Therefore:
+- BSD-2-Clause permission for upstream repository material is recorded;
+- exact trie provenance and any upstream third-party data obligations remain **BLOCKED / clarification required**;
+- this project does not copy or redistribute the trie; smoke workflows install pinned packages only in ephemeral CI environments.
+
+Sources: [ToJyutping README and examples](https://github.com/CanCLID/ToJyutping), [ToJyutping LICENSE](https://github.com/CanCLID/ToJyutping/blob/main/LICENSE), [trie.txt path](https://github.com/CanCLID/ToJyutping/blob/main/src/ToJyutping/trie.txt).
+
+### Correct interpretation of the smoke disagreement
+
+The initial smoke report described the `分數` output as a ToJyutping/PyCantonese disagreement. Upstream ToJyutping documentation clarifies the mechanism:
+- its default does not special-case `分數`, so the default output falls back to character readings `fan1 sou3`;
+- its README explicitly demonstrates adding a custom phrase entry `分數: fan6 sou3`;
+- it documents multiple contextual interpretations involving `上`, `到` and `分`, with different readings depending on whether the intended meaning is scores or fractions;
+- it also documents a built-in `上堂` phrase exception and character-level fallbacks for `好學生`.
+
+PyCantonese's documentation explains that its string API performs segmentation to help resolve ambiguity and provides the `蛋` / `蛋糕` example. Therefore the observed `fan1` versus `fan6` result is best classified as **different phrase-lexicon/segmentation coverage and an underspecified test context**, not as evidence that either engine is wrong. Neither default output is an adjudicated answer for a context-free string. The smoke fixture remains `NOT_GOLD`.
+
+Sources: [ToJyutping context and customization examples](https://github.com/CanCLID/ToJyutping), [PyCantonese characters-to-Jyutping API](https://docs.pycantonese.org/stable/generated/pycantonese.characters_to_jyutping.html).
+
+### PyCantonese data boundary and benchmark leakage
+
+PyCantonese's current G2P documentation says the character-to-Jyutping model is based on **HKCanCor and Rime-Cantonese**. The package also includes other separately licensed datasets, including CantoMap (GPL-3.0), Common Voice (MPL-2.0) and a CC0 parallel corpus. The presence of those other corpora in the distribution does not mean each one is used by the G2P mapping; the documented G2P sources are HKCanCor and Rime-Cantonese.
+
+HKCanCor is CC BY and is word-segmented with Jyutping; Rime-Cantonese's main lexicon is CC BY 4.0, with a separately licensed ODbL mapping file. **Do not use HKCanCor or the Rime-derived entries as held-out gold to claim independent generalization of PyCantonese**: they are documented training/source material for that engine. They can support descriptive coverage audits with explicit leakage disclosure, but not an independent test score for PyCantonese. CantoMap and other packaged corpora require their own per-source analysis before use.
+
+Sources: [PyCantonese corpus documentation](https://docs.pycantonese.org/stable/data.html), [HKCanCor provenance and CC BY notice](https://github.com/jacksonllee/pycantonese/blob/main/src/pycantonese/data/hkcancor/README.md), [PyCantonese G2P source statement](https://docs.pycantonese.org/stable/jyutping.html).
+
+## Gold-corpus admission protocol
+
+A new validator and template now live in `research/cantonese-g2p-smoke/`:
+- `gold-corpus.schema.json` describes the record structure.
+- `gold-corpus-template.json` is intentionally empty; no unreviewed examples are presented as gold.
+- `validate_gold_corpus.py` enforces source citation/locator/license, Hong Kong language variant, context and intended interpretation, split membership, unique annotation identities, two independent annotations for adjudicated records, explicit adjudicator rationale and IPA convention, and prevents a single source ID from crossing train/validation/test/challenge splits.
+- `test_gold_corpus.py` tests those gates using synthetic placeholders only; it asserts no Cantonese pronunciation.
+
+The validator checks provenance and process, not phonetic truth. It cannot detect semantic leakage across distinct source IDs, validate a license legally, or adjudicate a pronunciation. Those remain human review tasks. The acceptance criterion for a real gold row is two independent qualified annotations plus documented adjudication, source rights, full context and a fixed IPA convention. A corpus assembled from HKCanCor/Rime must not be used as independent PyCantonese test evidence.
+
+### Updated licensing and evidence ledger
+
+| Item | Status | Evidence / remaining action |
+|---|---|---|
+| ToJyutping repository BSD-2-Clause code license | DONE_VERIFIED (repository notice) | Upstream LICENSE inspected; retain notice and disclaimer if redistributed. |
+| ToJyutping trie source lineage | BLOCKED | Obtain upstream data-source inventory/build provenance or maintainer clarification before bundling. |
+| PyCantonese G2P source boundary | DONE_VERIFIED (documented source statement) | G2P mapping uses HKCanCor + Rime-Cantonese; package contains additional separately licensed datasets. |
+| Independent PyCantonese benchmark use of HKCanCor/Rime | DEFERRED / NOT VALID | These are documented G2P source/training materials; do not treat them as held-out evidence. |
+| Gold-corpus metadata/provenance validator | DONE_VERIFIED only after CI | Empty template and synthetic unit tests are implemented; no gold rows have been admitted. |
+| Independent gold corpus | TODO | Collect rights-cleared, contextual material not sourced from either evaluated engine's documented training lexicons; obtain two independent annotations and adjudication. |
+| Smoke examples | NOT_GOLD | Preserve raw engine output only; no accuracy metrics. |
