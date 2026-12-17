@@ -305,3 +305,8 @@ The complete rime matrix is IPA evidence only. The Ukrainian vowel spelling/neut
 ### Python IPA parity
 
 Added a separate experimental Python package, cantonese_ukrainian, with python/src/cantonese_ukrainian/ipa.py and python/tests/test_cantonese_ipa.py. It mirrors the JS syllable parser and IPA adapter, consumes the same canonical LSHK JSON data synchronized by scripts/generate-mappings.mjs, and is packaged with its data. Python wheel assertions and generated-data drift checks were updated. This is only Jyutping syllable → broad IPA parity, not contextual Han G2P or Ukrainian output parity.
+
+
+### Scheme and character-table status separation
+
+The JS and Python Jyutping parsers now return both rimeStatus (current official LSHK scheme membership) and inventoryStatus (attestation in the pinned character table). Tests protect a1 (scheme-listed, not table-attested), zi5 (scheme-listed rime but exact syllable+tone not table-attested), and soei2 (table-attested but oei is outside current scheme; REVIEW_REQUIRED).
