@@ -253,3 +253,19 @@ Updated status:
 | Select production G2P engine | TODO | Decide only after benchmark, licensing and browser/Python parity evidence. |
 
 The self-reported 99% ToJyutping README figure is not adopted as a project benchmark.
+
+
+## IPA-first Ukrainian rime adaptation proposal — 2026-12-17
+
+A first complete Ukrainian practical rime proposal now exists for all 60 official LSHK rimes plus separate syllabic nasal cases:
+- data/cantonese/ukrainian-rime-proposal.json;
+- data/cantonese/ukrainian-onset-proposal.json;
+- JS adapter src/cantonese/ukrainian-practical.js;
+- Python counterpart python/src/cantonese_ukrainian/ukrainian.py;
+- JS and Python tests compare the output for every official rime.
+
+The vowel adaptation is based on the JIPA Ukrainian illustration (Pompino-Marschall, Steriopolo & Żygis 2017): six vowel phonemes /i ɪ ɛ a ɔ u/ and no contrastive vowel length. Proposed mappings: /aː,ɐ/→а; /i/→і; /ɪ/→и; /ɛ,e/→е; /ɔ,o/→о; /u,ʊ/→у; /y/→і, /œ/→е, /ɵ/→и (the last three REVIEW_REQUIRED because Ukrainian lacks corresponding front-rounded categories). Offglides /i̯/ and /u̯/ are proposed as й and у. Codas /p̚ t̚ k̚ m n ŋ/ become п т к м н нг, with /ŋ/ spelling still under review.
+
+The IPA-first adapter consumes onsetIpa and rimeIpa, not Jyutping graphemes. Tone remains metadata and is omitted from orthographic output. Aspirated consonant digraphs пх/тх/кх, цх and квх remain REVIEW_REQUIRED; they preserve an aspiration distinction provisionally but may be read as a stop followed by /x/. Syllabicity of m̩/ŋ̍ is retained internally but not represented in the proposed Ukrainian spelling.
+
+Status: complete 60-rime output table PARTIAL (all rows proposed, not validated); JS/Python proposal parity PARTIAL pending exact-head CI; independent Ukrainian phonetic/orthographic review BLOCKED.
