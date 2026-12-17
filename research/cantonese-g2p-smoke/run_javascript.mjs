@@ -19,8 +19,14 @@ function capture(text) {
   return result;
 }
 
+const firstText = fixtures[0]?.text ?? "";
+const startupStarted = process.hrtime.bigint();
+if (firstText) capture(firstText);
+const startupElapsedMs = Number((Number(process.hrtime.bigint() - startupStarted) / 1e6).toFixed(3));
+
 const output = {
   schema_version: 1,
+  engine_startup_elapsed_ms: { ToJyutping_javascript: startupElapsedMs },
   classification: "NON_GOLD_SMOKE_ONLY",
   scoring_performed: false,
   environment: {
