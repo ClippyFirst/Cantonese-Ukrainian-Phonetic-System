@@ -120,6 +120,8 @@ def validate(data: dict) -> list[str]:
                 for field in ("adjudicator_id", "rationale", "jyutping", "ipa", "ipa_convention"):
                     if not isinstance(adjudication.get(field), str) or not adjudication[field].strip():
                         errors.append(f"{prefix}.adjudication.{field} must be non-empty")
+                if isinstance(adjudication.get("adjudicator_id"), str) and adjudication["adjudicator_id"] in annotator_ids:
+                    errors.append(f"{prefix}.adjudication.adjudicator_id must be distinct from annotators")
         elif adjudication is not None:
             errors.append(f"{prefix} must not publish adjudication while status is {status!r}")
     return errors
