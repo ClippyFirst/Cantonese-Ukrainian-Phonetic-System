@@ -189,3 +189,14 @@ This is a broad reference convention, not a claim of narrow IPA or speaker-compl
 - `.github/workflows/quality.yml`: new CI step runs the dedicated adapter tests.
 
 The adapter is a conformance/reference component only. It is not wired into the copied Mandarin runtime, and no Han-text G2P, word segmentation, contextual reading engine, or Ukrainian output conversion is claimed.
+
+
+## Complete scheme-listed rime matrix and source discrepancy
+
+A separate reference matrix now records all **60 rimes listed in the current official LSHK Jyutping scheme** with broad segmental IPA, using the pinned PyCantonese/Matthews–Yip mapping convention. The two syllabic nasal forms `m` and `ng` are represented separately. See `data/cantonese/lshk-rime-ipa-reference.json`.
+
+The matrix deliberately retains the 2018-added rime `a` even though it is not attested in the pinned character table. The official LSHK scheme page identifies both `a` and `oet` as additions in 2018; the character table attests `oet` but not `a`. This demonstrates why the character table must be treated as an attestation source, not as the authoritative complete scheme inventory.
+
+A source discrepancy was found: the pinned character table contains `soei2` for 穗, with final `oei`, but `oei` does not occur in the current official scheme's rime list. It is recorded separately as REVIEW_REQUIRED and excluded from the canonical 60-rime table. Do not silently rewrite it to `eoi` or assume it is an accepted variant without LSHK clarification.
+
+A regression test now checks all 60 scheme-listed rimes against the adapter's computed IPA, verifies the unattested-but-scheme-listed `a`, and protects the `oei` discrepancy from accidental normalization. CI runs this test via `npm run test:cantonese-rimes`.
