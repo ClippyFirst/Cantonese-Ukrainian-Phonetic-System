@@ -138,3 +138,16 @@ The adapters now report both statuses independently. For example:
 - `soei2`: attested in the character table, but its `oei` rime is not listed in the current official scheme and is held for review.
 
 These are not interchangeable states and none should be silently converted into another.
+
+
+## IPA-first Ukrainian practical adapter
+
+A proposal-level implementation now exists at src/cantonese/ukrainian-practical.js, with a Python counterpart at python/src/cantonese_ukrainian/ukrainian.py. The adapter accepts IPA onset and IPA rime fields only; it does not accept Jyutping or Han text as its mapping key. The Jyutping→IPA adapter exposes onsetIpa and rimeIpa explicitly for this boundary.
+
+The proposal data are:
+- data/cantonese/ukrainian-onset-proposal.json;
+- data/cantonese/ukrainian-rime-proposal.json (all 60 official LSHK rimes plus separate syllabic nasal entries).
+
+The output is segmental Ukrainian practical spelling. Lexical tone remains in the token metadata and is omitted from default spelling; it is not converted to Ukrainian stress. Unsupported IPA values abstain. Proposal/review status and neutralized contrasts are returned with each result.
+
+The vowel choices are based on the six-vowel Ukrainian inventory /i ɪ ɛ a ɔ u/ and non-contrastive vowel length in the JIPA Ukrainian illustration. Mappings for front-rounded Cantonese vowels, aspiration digraphs, /ŋ/ as нг, glide rendering and syllabic nasals remain REVIEW_REQUIRED. This is an experimental system proposal, not an independently validated standard.
