@@ -656,3 +656,10 @@ Both language runtimes now report official LSHK rime membership separately from 
 Pinned ToJyutping Python 3.2.0 and JS 3.1.1 to exact repository commits; both package repositories bundle the same trie.txt blob and declare BSD-2-Clause. However, the inspected package documentation does not identify the trie dictionary's separate source lineage or data-specific terms. Redistribution as a production dependency is BLOCKED pending clarification. PyCantonese 5.0.0 remains an independent Python comparator with documented HKCanCor/Rime G2P lineage and a Rust extension dependency. The 99% figure in ToJyutping's README is not an independently reproduced benchmark.
 
 Next acceptance: build a held-out, source-linked engine comparison and publish coverage, exact-Jyutping agreement, candidate recall, context/polyphone, tone/coda errors and abstention. Do not select a production engine or report accuracy before this.
+
+
+### Ukrainian practical rime proposal milestone
+
+A full 60-rime IPA→Ukrainian proposal and onset correspondence table are now present in data/cantonese/ukrainian-rime-proposal.json and data/cantonese/ukrainian-onset-proposal.json. JS and Python adapters consume IPA onset/rime fields only and are tested against every scheme-listed rime. The proposal uses the six-vowel Ukrainian inventory /i ɪ ɛ a ɔ u/ and absence of contrastive vowel length (Pompino-Marschall et al. 2017). It explicitly neutralizes distinctions that Ukrainian orthography cannot encode and marks approximations for /y œ ɵ/, /ŋ/→нг, aspiration digraphs and syllabic nasals as REVIEW_REQUIRED. Tone remains metadata and is omitted from default spelling.
+
+Status: full rime mapping table PARTIAL (complete coverage, but proposed and unreviewed); IPA-first JS/Python adaptation PARTIAL pending exact-head CI and specialist/native-reader evaluation. This is not a validated standard.
