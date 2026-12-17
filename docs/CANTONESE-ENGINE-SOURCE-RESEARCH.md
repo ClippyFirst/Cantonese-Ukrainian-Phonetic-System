@@ -209,3 +209,11 @@ A parallel experimental adapter now exists at `python/src/cantonese_ukrainian/ip
 The existing `scripts/generate-mappings.mjs` now synchronizes the two canonical Cantonese JSON reference files into the Python package data directory. The Python wheel packaging assertions and generated-file drift checks were extended accordingly. Python regression tests compare the same representative Jyutping→IPA examples and all 60 official LSHK rimes.
 
 This establishes a first cross-runtime parity boundary for the **Jyutping syllable → IPA** adapter only. It does not establish parity for Han-text segmentation, contextual pronunciation resolution, or the final Ukrainian practical transcription.
+
+
+### Scheme membership vs character-table attestation
+
+Both JS and Python adapters now expose separate `rimeStatus` and `inventoryStatus` fields. This avoids treating a character-table gap as an illegal Jyutping rime, and also exposes the `soei2` / `oei` source discrepancy even though that form appears in the character table. Conformance cases include:
+- `a1`: official scheme rime, not attested in the character table;
+- `zi5`: official scheme rime, but this exact syllable+tone form is not attested;
+- `soei2`: attested in the character table, but rime `oei` is not listed in the current official scheme.
