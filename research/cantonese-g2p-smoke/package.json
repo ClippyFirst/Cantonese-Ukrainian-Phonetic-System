@@ -1,0 +1,10 @@
+{
+  "name": "cantonese-g2p-smoke",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Non-gold research smoke harness; not a production dependency.",
+  "dependencies": {
+    "to-jyutping": "3.1.1"
+  }
+}
