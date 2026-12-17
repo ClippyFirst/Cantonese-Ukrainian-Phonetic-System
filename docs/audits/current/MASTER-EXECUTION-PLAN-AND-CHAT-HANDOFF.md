@@ -705,7 +705,7 @@ The tested code head is `1f3978ec...`; the final audit/handoff commits after it 
 | ToJyutping phrase matching/customization semantics | DONE_VERIFIED (documentation inspected) | Upstream README behavior documented; no accuracy claim. |
 | ToJyutping trie source lineage and separate data terms | BLOCKED | Need maintainer confirmation or traceable upstream source/license before redistribution. |
 | PyCantonese G2P documented source scope | DONE_VERIFIED (documentation scope only) | HKCanCor + Rime mapping documented; exact pinned runtime file-use and notice audit remains. |
-| Contextual G2P held-out benchmark | TODO | Need independently reviewed gold, source/license register, pinned adapters, raw predictions, environment manifest and metrics. |
+| Contextual G2P held-out benchmark | TODO | SpiCE CC BY 4.0 is a candidate for a small fresh audio-based annotation set; exclude its existing PyCantonese-derived Jyutping and coarse forced-alignment phone tiers. Need two independent annotations, adjudication and participant-level split. |
 | Production engine choice | TODO | Wait for benchmark and data-rights acceptance. |
 
 The documentation-only commit that records this update is not covered by the prior CI run until a new run reports success. No runtime dependency, data file, or engine code was added. The PR remains draft/open and no merge, release, or deployment is performed.
@@ -751,7 +751,7 @@ Added a gold-corpus protocol:
 
 The validator does not judge phonetic truth or legally certify a license. Actual admission requires rights-cleared context, two independent annotations, an adjudicator and explicit IPA convention. No real gold rows or accuracy scores exist yet.
 
-**Next verification:** smoke workflow must pass its new corpus-template validation and unit tests; then run the full Quality workflow on the resulting exact branch head. Update this ledger only from completed run evidence.
+**Verification completed on head `eeeaae0e12668902103914ffdfe59b73a7dd7678`:** smoke workflow [50176813745](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50176813745) passed, including all six non-gold engine fixtures, parity and six gold-corpus validator unit tests; full Quality workflow [50176813716](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50176813716) passed 5/5 jobs, including the corpus gate, Python 3.10–3.13, JS tests, build, release checks and browser tests. The next SpiCE corpus work is TODO; no corpus has been downloaded or annotated.
 
 
 ### Additional external baseline — xjyutping 1.5.0
