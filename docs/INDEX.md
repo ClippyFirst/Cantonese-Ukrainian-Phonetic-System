@@ -1,4 +1,4 @@
-# Документація Chinese for Ukrainians
+# Документація Cantonese for Ukrainians
 
 Це канонічний навігатор. Актуальні статуси містяться в master register і handoff; датовані аудити є історичними доказами, а не паралельними планами.
 
@@ -48,3 +48,10 @@
 ## Current Mandarin benchmarking
 - [Mandarin benchmark source audit and dataset/license triage](./audits/current/MANDARIN-BENCHMARK-SOURCE-AUDIT-2026-11-08.md)
 - [Cross-engine benchmark protocol and execution ledger](./audits/current/CROSS-ENGINE-BENCHMARK-2026-10-24.md)
+
+
+## Cantonese adaptation
+- [Аудит успадкованої архітектури та план адаптації](./CANTONESE-ADAPTATION-AUDIT.md)
+- [Дослідження рушіїв і джерел](./CANTONESE-ENGINE-SOURCE-RESEARCH.md)
+- [Контракт фонологічного токена](./CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md)
+- [Проєкт української практичної транскрипції](./CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md)
