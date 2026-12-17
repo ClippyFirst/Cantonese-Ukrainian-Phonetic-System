@@ -1,0 +1,3877 @@
+{
+  "schemaVersion": 1,
+  "dialect": "Hong Kong Cantonese",
+  "romanization": "LSHK Jyutping",
+  "ipaConvention": "Broad segmental convention based on Matthews & Yip (2011: 461–463), following PyCantonese 5.0.0",
+  "sources": [
+    {
+      "name": "LSHK Jyutping Cantonese Romanization Scheme",
+      "url": "https://lshk.org/jyutping-scheme/",
+      "scope": "Official onset, nucleus, coda, syllabic nasal and tone inventory; notes 2018 addition of rimes a and oet."
+    },
+    {
+      "name": "LSHK Jyutping Table",
+      "url": "https://github.com/lshk-org/jyutping-table",
+      "commit": "dad2dd6d6f02fc51138ecc6818f7b38eba5c2ad3",
+      "blob": "522f41701dd10c4da08d82923ef7ae40d14b9ffb",
+      "license": "CC BY 4.0",
+      "scope": "Character-table attestation check only."
+    },
+    {
+      "name": "PyCantonese 5.0.0 IPA adapter",
+      "url": "https://github.com/jacksonllee/pycantonese",
+      "commit": "3d729c01e53f6056cb1c6c527953837e9a106147",
+      "license": "MIT",
+      "scope": "Inspectable Jyutping-to-IPA mapping; based on Matthews & Yip (2011: 461–463)."
+    }
+  ],
+  "count": 60,
+  "rimes": [
+    {
+      "jyutpingFinal": "aa",
+      "nucleus": "aa",
+      "coda": "",
+      "ipa": "aː",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aap",
+      "nucleus": "aa",
+      "coda": "p",
+      "ipa": "aːp̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aat",
+      "nucleus": "aa",
+      "coda": "t",
+      "ipa": "aːt̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aak",
+      "nucleus": "aa",
+      "coda": "k",
+      "ipa": "aːk̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aam",
+      "nucleus": "aa",
+      "coda": "m",
+      "ipa": "aːm",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aan",
+      "nucleus": "aa",
+      "coda": "n",
+      "ipa": "aːn",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aang",
+      "nucleus": "aa",
+      "coda": "ng",
+      "ipa": "aːŋ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aai",
+      "nucleus": "aa",
+      "coda": "i",
+      "ipa": "aːi",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aau",
+      "nucleus": "aa",
+      "coda": "u",
+      "ipa": "aːu",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "a",
+      "nucleus": "a",
+      "coda": "",
+      "ipa": "ɐ",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ap",
+      "nucleus": "a",
+      "coda": "p",
+      "ipa": "ɐp̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "at",
+      "nucleus": "a",
+      "coda": "t",
+      "ipa": "ɐt̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ak",
+      "nucleus": "a",
+      "coda": "k",
+      "ipa": "ɐk̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "am",
+      "nucleus": "a",
+      "coda": "m",
+      "ipa": "ɐm",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "an",
+      "nucleus": "a",
+      "coda": "n",
+      "ipa": "ɐn",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ang",
+      "nucleus": "a",
+      "coda": "ng",
+      "ipa": "ɐŋ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ai",
+      "nucleus": "a",
+      "coda": "i",
+      "ipa": "ɐi",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "au",
+      "nucleus": "a",
+      "coda": "u",
+      "ipa": "ɐu",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "i",
+      "nucleus": "i",
+      "coda": "",
+      "ipa": "i",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ip",
+      "nucleus": "i",
+      "coda": "p",
+      "ipa": "ip̚",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "it",
+      "nucleus": "i",
+      "coda": "t",
+      "ipa": "it̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ik",
+      "nucleus": "i",
+      "coda": "k",
+      "ipa": "ɪk̚",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "im",
+      "nucleus": "i",
+      "coda": "m",
+      "ipa": "im",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "in",
+      "nucleus": "i",
+      "coda": "n",
+      "ipa": "in",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ing",
+      "nucleus": "i",
+      "coda": "ng",
+      "ipa": "ɪŋ",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "iu",
+      "nucleus": "i",
+      "coda": "u",
+      "ipa": "iu",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "u",
+      "nucleus": "u",
+      "coda": "",
+      "ipa": "u",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "up",
+      "nucleus": "u",
+      "coda": "p",
+      "ipa": "up̚",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ut",
+      "nucleus": "u",
+      "coda": "t",
+      "ipa": "ut̚",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "uk",
+      "nucleus": "u",
+      "coda": "k",
+      "ipa": "ʊk̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "um",
+      "nucleus": "u",
+      "coda": "m",
+      "ipa": "um",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "un",
+      "nucleus": "u",
+      "coda": "n",
+      "ipa": "un",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ung",
+      "nucleus": "u",
+      "coda": "ng",
+      "ipa": "ʊŋ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ui",
+      "nucleus": "u",
+      "coda": "i",
+      "ipa": "uy",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "e",
+      "nucleus": "e",
+      "coda": "",
+      "ipa": "ɛ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ep",
+      "nucleus": "e",
+      "coda": "p",
+      "ipa": "ɛp̚",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "et",
+      "nucleus": "e",
+      "coda": "t",
+      "ipa": "ɛt̚",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ek",
+      "nucleus": "e",
+      "coda": "k",
+      "ipa": "ɛk̚",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "em",
+      "nucleus": "e",
+      "coda": "m",
+      "ipa": "ɛm",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "en",
+      "nucleus": "e",
+      "coda": "n",
+      "ipa": "ɛn",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "eng",
+      "nucleus": "e",
+      "coda": "ng",
+      "ipa": "ɛŋ",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ei",
+      "nucleus": "e",
+      "coda": "i",
+      "ipa": "ei",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "eu",
+      "nucleus": "e",
+      "coda": "u",
+      "ipa": "ɛu",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "eot",
+      "nucleus": "eo",
+      "coda": "t",
+      "ipa": "ɵt̚",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "eon",
+      "nucleus": "eo",
+      "coda": "n",
+      "ipa": "ɵn",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "eoi",
+      "nucleus": "eo",
+      "coda": "i",
+      "ipa": "ɵy",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "oe",
+      "nucleus": "oe",
+      "coda": "",
+      "ipa": "œ",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "oet",
+      "nucleus": "oe",
+      "coda": "t",
+      "ipa": "œt̚",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "oek",
+      "nucleus": "oe",
+      "coda": "k",
+      "ipa": "œk̚",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "oeng",
+      "nucleus": "oe",
+      "coda": "ng",
+      "ipa": "œŋ",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "o",
+      "nucleus": "o",
+      "coda": "",
+      "ipa": "ɔ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ot",
+      "nucleus": "o",
+      "coda": "t",
+      "ipa": "ɔt̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ok",
+      "nucleus": "o",
+      "coda": "k",
+      "ipa": "ɔk̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "on",
+      "nucleus": "o",
+      "coda": "n",
+      "ipa": "ɔn",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ong",
+      "nucleus": "o",
+      "coda": "ng",
+      "ipa": "ɔŋ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "oi",
+      "nucleus": "o",
+      "coda": "i",
+      "ipa": "ɔy",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ou",
+      "nucleus": "o",
+      "coda": "u",
+      "ipa": "ou",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "yu",
+      "nucleus": "yu",
+      "coda": "",
+      "ipa": "y",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "yut",
+      "nucleus": "yu",
+      "coda": "t",
+      "ipa": "yt̚",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "yun",
+      "nucleus": "yu",
+      "coda": "n",
+      "ipa": "yn",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    }
+  ],
+  "syllabicNasals": [
+    {
+      "jyutpingFinal": "m",
+      "ipa": "m̩",
+      "characterTableAttested": true,
+      "status": "scheme-listed-syllabic-nasal"
+    },
+    {
+      "jyutpingFinal": "ng",
+      "ipa": "ŋ̍",
+      "characterTableAttested": true,
+      "status": "scheme-listed-syllabic-nasal"
+    }
+  ],
+  "characterTableOutliers": [
+    {
+      "jyutpingFinal": "baa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "baai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "baak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "baan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "baang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "baat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "baau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ban",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "be",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bei",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "beng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bin",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bing",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "biu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bo",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bou",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bui",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "buk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "bung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "but",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "caa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "caai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "caak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "caam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "caan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "caang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "caap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "caat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "caau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "can",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ce",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ceng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ceoi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ceon",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ceot",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ci",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cim",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cin",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cing",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cip",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ciu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "co",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "coek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "coeng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "coi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cou",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cuk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cyu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cyun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "cyut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "daa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "daai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "daam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "daan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "daap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "daat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "de",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dei",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "deng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "deoi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "deon",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "deot",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "deu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "di",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dim",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "din",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ding",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dip",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "diu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "do",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "doe",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "doek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "doeng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "doi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dou",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "duk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dyun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "dyut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "faa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "faai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "faan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "faat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fe",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fei",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fing",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fiu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fo",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fui",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fuk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "fut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gaa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gaai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gaak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gaam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gaan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gaang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gaap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gaat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gaau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ge",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gei",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "geng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "geoi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gep",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gim",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gin",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ging",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gip",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "git",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "giu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "go",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "goe",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "goek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "goeng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "goi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gon",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "got",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gou",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gui",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "guk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gum",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwaa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwaai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwaak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwaan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwaang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwaat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwe",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwing",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwo",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwui",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gwut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gyun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "gyut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "haa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "haai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "haak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "haam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "haan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "haang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "haap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "haau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ham",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "han",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "he",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hei",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "heng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "heoi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "him",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hin",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hing",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hip",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hiu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hm",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ho",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hoe",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hoeng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hoi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hon",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hot",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hou",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "huk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hyun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "hyut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jaa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jaai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jaak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jaang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jaap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jaau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "je",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jeng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jeoi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jeon",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ji",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jim",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jin",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jing",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jip",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jiu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jo",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "joek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "joeng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "juk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jyu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jyun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "jyut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kaa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kaai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kaak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kaam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kaat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kaau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ke",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kei",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "keoi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kep",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "keu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kim",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kin",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "king",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kip",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kiu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ko",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "koe",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "koek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "koeng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "koi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kon",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ku",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kui",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kuk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kwaa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kwaai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kwaak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kwaang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kwai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kwan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kwang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kwik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kwok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kwong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kwu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kwui",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kwut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kyun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "kyut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "laa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "laai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "laak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "laam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "laan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "laang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "laap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "laat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "laau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "le",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lei",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lem",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "leng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "leoi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "leon",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "leot",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "leu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "li",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lim",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lin",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ling",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lip",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "liu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lo",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "loe",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "loek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "loeng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "loi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "long",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lou",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "luk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lyun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "lyut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "maa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "maai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "maak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "maan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "maang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "maat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "maau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "man",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "me",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mei",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "meng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "min",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ming",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "miu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mo",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mou",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mui",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "muk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "mut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "naa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "naai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "naam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "naan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "naap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "naat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "naau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ne",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nei",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "neoi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "neot",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngaa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngaai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngaak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngaam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngaan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngaang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngaap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngaat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngaau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nge",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngei",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngm",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngo",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngoi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngon",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngot",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngou",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nguk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ngung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ni",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nim",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nin",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ning",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nip",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "niu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "no",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "noek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "noeng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "noi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nou",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nuk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "nyun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "paa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "paai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "paak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "paan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "paang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "paat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "paau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pe",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pei",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "peng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pet",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pin",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ping",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "piu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "po",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pou",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pui",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "puk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "pung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "put",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "saa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "saai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "saak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "saam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "saan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "saang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "saap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "saat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "saau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "san",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "se",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sei",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "seng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "seoi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "seon",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "seot",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "si",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sim",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sin",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sing",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sip",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "siu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "so",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "soe",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "soei",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "soek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "soeng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "soi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "song",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sou",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "suk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "sung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "syu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "syun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "syut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "taa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "taai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "taam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "taan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "taap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "taat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "teng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "teoi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "teon",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "teot",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ti",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tim",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tin",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ting",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tip",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tiu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "to",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "toe",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "toi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tou",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tuk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tyun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "tyut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "waa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "waai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "waak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "waan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "waang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "waat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "we",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wet",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wing",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wo",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wui",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "wut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zaa",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zaai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zaak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zaam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zaan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zaang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zaap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zaat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zaau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zai",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zak",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zam",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zan",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zang",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zap",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zat",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zau",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ze",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zeng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zeoi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zeon",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zeot",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zep",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zik",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zim",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zin",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zing",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zip",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zit",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "ziu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zo",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zoe",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zoek",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zoeng",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zoet",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zoi",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zok",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zong",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zou",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zuk",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zung",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zyu",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zyun",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    },
+    {
+      "jyutpingFinal": "zyut",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    }
+  ]
+}
