@@ -140,3 +140,13 @@ Next research/engineering gate: run a pinned, reproducible JS/Python spike compa
 - Next executable task: build a pinned cross-runtime engine spike with ToJyutping Python/JS and PyCantonese, using the LSHK table as a character-level baseline. Keep candidate rankings separate from adjudicated gold.
 - Target CI run 50155094069: SUCCESS, all 5 jobs. Source Mandarin quality run 42496058168 also succeeded previously. Neither result constitutes Cantonese validation.
 - Current state remains an architecture/research baseline, not release-ready and not yet a Cantonese prototype.
+
+
+## Additional implementation details from direct module inspection
+
+- JavaScript `src/app/pronunciation.js` currently resolves each scanned Han character via an injected Pinyin engine and normalizes the returned Pinyin. `src/app/ipa.js` is explicitly Mandarin Pinyin → broad IPA; `src/app/transcribe.js` performs independent IPA-keyed lookups. Preserve the latter separation and replace the pronunciation/IPA adapters rather than rewriting the whole conversion pipeline.
+- Python currently concentrates scanner, pronunciation resolution, Pinyin → IPA, IPA mapping and CLI in `python/src/zhua/__init__.py`. It is less modular than the browser path; a Cantonese adapter should be extracted into focused modules instead of adding a second large language implementation to this file.
+- Generated mapping data are derived from the root CSV by `scripts/generate-mappings.mjs` and synchronized into the Python package. New Cantonese data must have its own canonical source file, schema validator and deterministic generator; do not mix Mandarin and Cantonese keys in the same canonical CSV.
+- Repository metadata still contains Mandarin identity: npm package `chinese-for-ukrainians`, Python distribution `chinese-ukrainian-transcription`, project descriptions, UI labels and CLI name `chuktrans`. Rename only as part of the Cantonese product migration, with package/CLI compatibility decisions documented. Do not assume a repository rename updates installed package metadata.
+- The inherited browser and Python implementations use separate Mandarin pronunciation libraries. For Cantonese, use the same pinned lexical source/engine behavior across runtimes where possible, or explicitly document and benchmark differences. A matching IPA boundary alone does not guarantee identical pronunciation resolution.
+- The current Mandarin adapter carries tone in a dedicated field while IPA mapping uses a base representation. The Cantonese token contract expands this with explicit Jyutping onset/nucleus/coda, lexical tone, checkedness, candidates and provenance.
