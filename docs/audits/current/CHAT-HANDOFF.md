@@ -372,8 +372,8 @@ See [Cantonese engine/source research](../../CANTONESE-ENGINE-SOURCE-RESEARCH.md
 |---|---|---|
 | Jyutping syllable → IPA reference adapters (JS/Python) | DONE_VERIFIED | Prior full Quality run passed; all 60 scheme rimes covered. |
 | IPA-first Ukrainian proposal adapters | DONE_VERIFIED (implementation only) | Proposal code/tests exist; phonetic and reader validation remains PARTIAL. |
-| Final previous-head CI | DONE_VERIFIED | Run 50170535587 success on 8a313486... |
-| ToJyutping trie data lineage / redistribution terms | BLOCKED | Obtain traceable source and explicit data rights before redistribution. |
+| Latest Quality CI | DONE_VERIFIED | Run 50176813716 passed 5/5 on exact head `eeeaae0e12668902103914ffdfe59b73a7dd7678`. |
+| ToJyutping trie data lineage | PARTIAL / BLOCKED | BSD-2-Clause repo notice confirmed; xjyutping documents partial Rime-derived word-list lineage; full trie inventory/build recipe and third-party obligations remain unresolved. |
 | Contextual G2P head-to-head benchmark | TODO | Independently adjudicated gold, pinned engine outputs, segmentation/candidate/IPA/abstention metrics and reproducible artifacts. |
 | Production engine selection | TODO | Evidence-gated on benchmark and licensing. |
 | Full Cantonese text converter integration | TODO | Contextual G2P, segmentation, source-span mapping, JS/Python parity and browser UI. |
@@ -382,7 +382,7 @@ See [Cantonese engine/source research](../../CANTONESE-ENGINE-SOURCE-RESEARCH.md
 
 ### Immediate next engineering action
 
-Build a non-gold, pinned smoke harness for the three candidate G2P implementations (ToJyutping Python 3.2.0, ToJyutping JS 3.1.1, PyCantonese 5.0.0) and LSHK character-table baseline. Capture raw outputs and environment metadata only; do not publish accuracy until an independent gold set and rights review exist. Do not add ToJyutping's trie to this repository or production package while its data lineage remains unresolved.
+Build a small SpiCE CC BY 4.0 external-domain subset from its audio and hand-corrected orthographic transcripts. Exclude its existing PyCantonese-derived Jyutping dictionary and coarse force-aligned phone tier from gold. Obtain two independent qualified annotations, adjudicate disagreements, preserve attribution, group splits by participant/session, and label the Metro Vancouver bilingual domain. Do not use WenetSpeech-Yue as unrestricted/commercial gold (CC BY-NC 4.0) or MagicHub Guangzhou CC BY-NC-ND 4.0 material as the HK core.
 
 
 ## G2P smoke implementation closeout — 2026-12-18
@@ -417,7 +417,7 @@ Implemented an empty gold-corpus template, JSON Schema, standard-library validat
 - HKCanCor/Rime are not independent held-out test data for PyCantonese because they are documented mapping sources.
 - Correction to smoke interpretation: ToJyutping README itself explains default `分數` falls back to character readings `fan1 sou3`, while a custom phrase entry can set `fan6 sou3`; it documents multiple semantic/context readings. PyCantonese performs segmentation on string input. This is an underspecified-context/phrase-coverage difference, not an engine correctness verdict.
 
-The smoke workflow now runs the gold-template validator and synthetic tests before installing/capturing engine outputs. These new steps await exact-head CI. No real gold records, accuracy scores, or redistributed third-party dictionaries have been added.
+The smoke workflow [50176813745](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50176813745) passed on exact head `eeeaae0e12668902103914ffdfe59b73a7dd7678`, including the template gate, six synthetic unit tests, all engine captures, non-gold guard and ToJyutping Python/JS parity. Full Quality workflow [50176813716](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50176813716) also passed 5/5 on that exact head. No real gold records, accuracy scores, corpus audio, or redistributed third-party dictionaries have been added.
 
 
 ## xjyutping source-map research — 2026-12-18
