@@ -24,6 +24,11 @@ def test_checkedness_and_attestation_are_separate():
     assert checked["coda"] == "k"
     assert checked["inventoryStatus"] == "attested-in-lshk-character-table"
     assert parse_jyutping_syllable("zi5")["inventoryStatus"] == "not-attested-in-lshk-character-table"
+    assert parse_jyutping_syllable("zi5")["rimeStatus"] == "not-in-current-lshk-scheme"
+    assert parse_jyutping_syllable("a1")["rimeStatus"] == "scheme-listed"
+    assert parse_jyutping_syllable("a1")["inventoryStatus"] == "not-attested-in-lshk-character-table"
+    assert parse_jyutping_syllable("soei2")["inventoryStatus"] == "attested-in-lshk-character-table"
+    assert parse_jyutping_syllable("soei2")["rimeStatus"] == "not-in-current-lshk-scheme"
 
 
 def test_all_official_lshk_rimes_match_reference():
