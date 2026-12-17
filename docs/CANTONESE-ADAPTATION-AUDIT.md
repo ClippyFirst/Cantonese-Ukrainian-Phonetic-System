@@ -176,3 +176,27 @@ Updated task ledger:
 | Complete Ukrainian vowel/rime mapping | TODO | Full LSHK rime coverage with documented neutralizations and IPA-backed tests. |
 | Independent Ukrainian phonetic/orthographic review | BLOCKED | Requires qualified Ukrainian phonetics/orthography review and native-reader usability evaluation. |
 | Implement the new Ukrainian mapping dataset and adapter | TODO | Separate Cantonese canonical data, schema, generator and tests; no reuse of Mandarin CSV as Cantonese evidence. |
+
+
+## Experimental IPA adapter and pinned character-table inventory — 2026-12-17
+
+A first executable Cantonese-only component has been added without wiring it into the inherited Mandarin product:
+- `data/cantonese/lshk-attested-jyutping-syllables.json`: 2,336 unique Jyutping forms extracted from the LSHK character-table `list.tsv`, pinned to upstream commit `dad2dd6d6f02fc51138ecc6818f7b38eba5c2ad3` and blob `522f41701dd10c4da08d82923ef7ae40d14b9ffb`. CC BY 4.0 attribution is in `data/cantonese/README.md`.
+- `src/cantonese/jyutping-ipa.js`: experimental structural syllable parser and broad IPA adapter based on Matthews & Yip (2011: 461–463), following the inspectable PyCantonese 5.0.0 mapping implementation pinned at `3d729c01e53f6056cb1c6c527953837e9a106147`.
+- `tests/cantonese-ipa.test.mjs`: targeted fixtures for /ts/ vs /tsʰ/, onset aspiration, contextual vowels, checked stops, syllabic nasals, tone separation and LSHK character-table attestation.
+- `npm run test:cantonese-ipa` and a dedicated step in `.github/workflows/quality.yml`.
+
+The inventory is explicitly an **attested character-table set**, not the complete theoretical syllable grammar. The parser reports inventory membership separately from structural validity; an absent form is not automatically rejected. The IPA adapter uses a broad convention and is not an acoustic measurement.
+
+### Updated ledger
+
+| Work item | Status | Evidence / acceptance |
+|---|---|---|
+| Pin LSHK character-table source | DONE_VERIFIED (data provenance) | Exact commit/blob and CC BY 4.0 attribution; 2,336 deduplicated syllable forms. |
+| Implement experimental Jyutping structural parser | PARTIAL | JS parser exists; needs independent parser comparison, full legal-syllable validation and Python parity. |
+| Implement broad Jyutping → IPA adapter | PARTIAL | PyCantonese/Matthews–Yip-based adapter and focused fixtures exist; exact-head CI is pending. |
+| Integrate contextual Han → Jyutping engine | TODO | Reproducible ToJyutping Python/JS vs PyCantonese comparison and source-backed held-out fixtures. |
+| Implement Ukrainian vowel/rime mappings | TODO | Complete mapping and explicit neutralization policy; do not infer Ukrainian spellings from the IPA adapter alone. |
+| Connect Cantonese browser/Python runtime | TODO | Separate Cantonese pipeline and parity; inherited Mandarin runtime remains untouched. |
+
+Exact-head Quality run for the new adapter is `50167379892` on head `5b50b149eab6ebbc6ffe772af6a1bc055e5892f6`; it was queued when this entry was written. Its result must be checked before claiming CI success. A local clone/test run was attempted but blocked because this execution environment could not resolve `github.com`; no local tests are claimed.
