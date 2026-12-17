@@ -573,3 +573,31 @@ See `docs/audits/current/OPEN-RESEARCH-GATES-2026-11-08.md` for the corpus contr
 - Current open gates: locked balanced G2P gold set; independently supported IPA targets; independent row-by-row collation of each Ukrainian method; same-corpus execution of g2pW/g2pM/g2pC; human screen-reader and physical-device QA; authenticated PyPI claimability/name decision.
 - Local clone/test execution remained unavailable in this environment due DNS resolution failure for github.com. Exact hosted Quality run supplies CI evidence for PR #55, not a substitute for independent linguistic review.
 - Current main SHA at merge: `49a5083076edafd71877824b3694bf0fba34f9e2`. This follow-up research branch is based on that merge commit; its own final SHA and PR Quality status must be recorded after review.
+
+
+---
+
+## Cantonese continuation update — 2026-12-17: Ukrainian target system correction
+
+The target is Hong Kong Cantonese + official LSHK Jyutping. The desired output is **one new Ukrainian practical transcription system**, adapted from the owner's supplied Cantonese–Russian practical transcription reference. The inherited Mandarin output methods Кірносова, Кірносова—Цісар and НАНУ are not three Ukrainian Cantonese systems and their data must not be reused as Cantonese evidence.
+
+Canonical new specification: `docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md`. It records the first IPA-backed Ukrainian correspondence proposal, its rationale, explicit uncertainties and acceptance tests. The phonological token contract, README, adaptation audit, engine research note and chat handoff were updated to align with this single-system target.
+
+### Task ledger
+
+| Work item | Status | Evidence / acceptance criterion |
+|---|---|---|
+| Correct Cantonese target output count and identity | DONE_VERIFIED (documentation) | One new Ukrainian practical system; inherited Mandarin methods explicitly excluded. |
+| Initial Ukrainian consonant correspondence proposal | PARTIAL | IPA-based proposal for /ts/, /tsʰ/, [tɕ]/[tʃ], /h/, /x/, /ŋ/, /n/, /p t k/, /d͡z/, /d͡ʒ/ and /g/ documented. |
+| Aspiration orthography (пх/тх/кх; цх/чх) | BLOCKED on native-reader review | Decide whether the digraphs are read as intended and whether a better practical notation exists. |
+| Velar nasal /ŋ/ spelling (нґ vs нг or another convention) | BLOCKED on Ukrainian orthographic/usability review | Distinguish /ŋ/ from /n/ and from /n+g/ without unacceptable reading ambiguity. |
+| Full vowel/rime adaptation | TODO | Complete LSHK rime inventory, IPA-backed spellings, neutralization policy and regression fixtures. |
+| Independent Ukrainian phonological/orthographic review | BLOCKED | Requires qualified reviewer and native-reader evaluation. |
+| Contextual Jyutping engine benchmark | TODO | Pinned ToJyutping Python/JS and PyCantonese comparison against source-backed held-out gold. |
+| Cantonese runtime and data implementation | TODO | Separate Cantonese data/schema/generator and matching browser/Python adapter; never mix with Mandarin CSV. |
+
+### Evidence and limits
+
+The Russian Wikipedia practical transcription article and the Lingvarium Cantonese transcription page were inspected as comparative/phonological sources. The former documents Russian spellings such as ч for /ts/ and чх for /tsʰ/; these are not adopted as Ukrainian mappings. The latter describes the /ts/–/tsʰ/ contrast, conditioned palatalized realizations, vowel/coda inventory and syllabic nasals. The Ukrainian mappings remain PROPOSED or REVIEW_REQUIRED; no row is VERIFIED gold.
+
+README now explicitly states that the repository is a research baseline and the inherited runtime is Mandarin-specific. Earlier inherited CI success is not evidence of Cantonese correctness. Do not merge or deploy until a functioning Cantonese implementation passes exact-head validation and linguistic review.
