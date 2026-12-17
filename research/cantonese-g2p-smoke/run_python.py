@@ -55,6 +55,14 @@ def main() -> None:
         },
         "fixtures": [],
     }
+    startup_ms = {}
+    first_text = FIXTURES[0]["text"] if FIXTURES else ""
+    for engine, fn in (("ToJyutping_python", capture_tjyutping), ("PyCantonese", capture_pycantonese)):
+        started = time.perf_counter()
+        fn(first_text)
+        startup_ms[engine] = round((time.perf_counter() - started) * 1000, 3)
+    output["engine_startup_elapsed_ms"] = startup_ms
+
     for fixture in FIXTURES:
         if fixture.get("gold_status") != "NOT_GOLD":
             raise SystemExit(f"Refusing non-NOT_GOLD fixture: {fixture.get('id')}")
