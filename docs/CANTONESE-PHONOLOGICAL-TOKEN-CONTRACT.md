@@ -1,0 +1,90 @@
+# Cantonese phonological token contract
+
+**Status:** proposed implementation contract for the confirmed Hong Kong Cantonese + LSHK Jyutping target. This defines the adapter boundary; it does not yet assert complete phonetic coverage.
+
+## Pipeline
+
+```text
+Unicode input
+  -> preserve source spans / non-Cantonese spans
+  -> word segmentation and pronunciation resolution
+  -> LSHK Jyutping syllable parsing
+  -> normalized phonological token
+  -> IPA realization adapter
+  -> three independent Ukrainian adaptation systems
+  -> structured conversion result
+```
+
+Jyutping is the normalized lexical romanization. IPA is the inspectable phonetic adapter boundary. Ukrainian systems must consume the normalized IPA/phonological token, not source Han characters or raw Jyutping. Retain Jyutping and source evidence for auditability.
+
+## Per-syllable record
+
+A resolved syllable should carry at least:
+
+| Field | Type / meaning |
+|---|---|
+| `sourceSpan` | Exact Unicode source range and source text |
+| `wordSpan` | Segmented lexical unit and range |
+| `jyutping` | Normalized LSHK Jyutping syllable, including tone digit |
+| `onset` | Parsed Jyutping onset; empty string means zero onset |
+| `nucleus` | Parsed Jyutping nucleus |
+| `coda` | Parsed Jyutping coda; preserve stop/nasal/vocalic distinctions |
+| `lexicalTone` | One of `1`–`6`; never infer from IPA text |
+| `checked` | Derived boolean: coda is `p`, `t`, or `k` |
+| `ipa` | IPA segmental realization, with the chosen transcription convention |
+| `toneContour` | Separate surface/phonetic contour if available; not conflated with lexical tone |
+| `syllableType` | `ordinary`, `syllabic-nasal`, or explicitly typed special case |
+| `status` | `resolved`, `ambiguous`, `unsupported`, or `invalid-input` |
+| `candidates` | Ranked candidate records with source and score semantics, if available |
+| `provenance` | Engine, version, dictionary/source identifiers, source row or model artifact |
+| `uncertainty` | Explicit reasons, confidence semantics, or abstention explanation |
+
+The final TypeScript/Python schema may refine names and represent source spans in runtime-native structures, but it must not drop these distinctions.
+
+## Invariants
+
+1. Jyutping parsing is structural: onset + nucleus + coda + tone. Validate against the LSHK inventory; do not accept arbitrary regex-shaped syllables as valid.
+2. Tone is a lexical category (1–6) and remains separately addressable after IPA generation.
+3. Checked syllables retain their coda identity. Never rewrite `-p/-t/-k` as an ordinary open syllable or discard unreleased-stop detail from the IPA layer.
+4. Syllabic `m` and `ng` are valid syllable forms, not missing onsets or malformed data.
+5. Candidate ranking is not gold evidence. Preserve multiple readings and ambiguity when the source cannot resolve them.
+6. Unknown characters, missing dictionary entries, unsupported colloquial spellings and unresolved context must be represented as abstentions/issues; no Mandarin Pinyin fallback and no guessed IPA.
+7. Non-Cantonese spans and punctuation survive conversion unchanged.
+8. Each Ukrainian system has its own IPA-to-Ukrainian mapping. Missing values remain missing; never silently borrow a result from another system.
+9. Provenance follows each resolved reading and each Ukrainian mapping row through generated files and final results.
+10. IPA convention changes are versioned data/adapter changes and require fixture updates, not silent string substitutions.
+
+## Tone and checked-syllable handling
+
+The LSHK romanization writes tone digits 1–6 after syllables. Keep the digit as `lexicalTone`. A checked syllable is identified by its stop coda, not by tone alone. Traditional entering-tone categories are associated with checked syllables, but the actual LSHK tone number and the coda must both be retained. Surface contour, duration and any speaker/style-conditioned realization are separate phonetic observations and must not be fabricated from a lexical tone digit.
+
+Tone sandhi / changed-tone readings are lexical/contextual pronunciation resolution. Where an engine returns a changed-tone form, record the selected Jyutping and its context/source; do not silently overwrite the dictionary citation form. If the engine cannot identify the context, return alternatives or abstain.
+
+## Adapter contract
+
+A pronunciation engine adapter should return:
+
+- segmented words with exact source spans;
+- one or more Jyutping candidates per syllable;
+- explicit primary/alternative status and documented score semantics (or no score);
+- source/version and dictionary/model provenance;
+- explicit unknown/unsupported status.
+
+A separate parser validates and decomposes Jyutping. A separate IPA adapter maps the parsed form to the project's chosen IPA convention. Keeping these boundaries independent lets the project compare ToJyutping and PyCantonese without confusing engine output with the gold phonological representation.
+
+## Required conformance fixtures
+
+- zero onset and all onset clusters (including `gw`, `kw`, `ng`);
+- all LSHK nuclei and legal finals;
+- `-p/-t/-k`, `-m/-n/-ng`, `-i/-u` codas;
+- syllabic `m` and `ng`;
+- tone 1–6 in legal syllable environments;
+- checked syllables stratified by coda and tone;
+- multi-syllable word boundaries;
+- polyphonic characters and changed-tone cases;
+- malformed Jyutping and unsupported characters;
+- preservation of punctuation, Latin text, digits and mixed-script spans.
+
+## Non-goals of this contract
+
+This is not a claim that broad IPA captures every Hong Kong speaker's phonetic realization. It is not a commitment to a specific tone contour notation, narrow IPA, a single lexical engine, or a Ukrainian transliteration standard. Those choices require separate documented decisions and evidence.
