@@ -13,6 +13,10 @@
 
 The inherited Mandarin methods Кірносова, Кірносова—Цісар and НАНУ are not three Ukrainian Cantonese systems. Their CSV and generated mappings are quarantined from Cantonese output development.
 
+## Experimental Cantonese component
+
+A standalone experimental LSHK Jyutping syllable parser and broad IPA adapter now exists at `src/cantonese/jyutping-ipa.js`. Its 2,336-form attestation list is pinned to the LSHK character table; its IPA convention is based on Matthews & Yip (2011: 461–463), following PyCantonese 5.0.0. Run `npm run test:cantonese-ipa` for its focused regression tests. This component does **not** perform contextual Han-to-Jyutping conversion and is not connected to the inherited Mandarin UI or Python runtime. It is not a Cantonese converter.
+
 ## Current research and specifications
 
 - [Adaptation audit](./docs/CANTONESE-ADAPTATION-AUDIT.md)
