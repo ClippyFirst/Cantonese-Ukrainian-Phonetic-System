@@ -264,3 +264,10 @@ Latest documentation commits on the working branch include:
 - engine research correction: `fb12e3fe061bb2e7bbeeab91d9869ffefcb9a39a`
 
 These are sequential commits on `chore/mirror-chinese-base-2026-12-17`; exact final branch head and exact-head CI must be checked before closeout. Do not merge PR #1 or deploy. Next work is a reproducible pinned Jyutping engine spike, followed by an independent Ukrainian vowel/rime and aspiration review.
+
+
+### Verification boundary after documentation correction
+
+- Quality run [50155969361](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50155969361) completed successfully, all 5 jobs (verify plus Python 3.10–3.13). It is associated with the earlier PR head `492fbe4e394be493e9e6a7eb0e9448f8f5cd703c`, not the current documentation-only head.
+- The current branch includes later documentation commits, most recently `7df1a50dd294bfc2d00b0bf5d8e368b08669f350` at the time of this entry. No exact-head run is available. The GitHub integration exposed workflow-run inspection but no workflow-dispatch action; the workflow supports manual dispatch, so exact-head CI remains unverified rather than assumed.
+- No local npm, Python, or browser commands were run in this session. Do not claim them as passed.
