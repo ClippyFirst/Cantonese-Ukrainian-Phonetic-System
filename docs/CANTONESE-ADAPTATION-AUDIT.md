@@ -214,3 +214,17 @@ Added tests/cantonese-rime-reference.test.mjs, npm run test:cantonese-rimes, and
 The matrix is a complete transcription of the current scheme's listed rimes into this chosen broad IPA convention; it is not yet a Ukrainian vowel spelling table, and it does not establish speaker-level phonetic realizations.
 
 Current exact-head Quality run must be checked after the final docs commit. The previously queued run 50167492485 was associated with an earlier head and was superseded by subsequent commits; do not treat a cancelled/superseded run as a pass.
+
+
+## Python parity adapter added — 2026-12-17
+
+A separate experimental Python package now mirrors the JavaScript Jyutping→IPA adapter:
+- python/src/cantonese_ukrainian/ipa.py and package __init__.py;
+- python/tests/test_cantonese_ipa.py;
+- root canonical LSHK JSON data synchronized into Python package data by scripts/generate-mappings.mjs;
+- pyproject package-data declaration extended for cantonese_ukrainian;
+- CI wheel assertions and generated-file drift checks extended to include both Cantonese JSON files.
+
+This is intentionally outside the inherited Mandarin zhua package. It provides parity only for syllable parsing and broad IPA conversion, not contextual Han-text G2P or Ukrainian output.
+
+Updated status: JS and Python IPA adapters PARTIAL pending exact-head CI and broader parser review; 60-rime IPA reference DONE_VERIFIED as a documented data table, pending CI; full contextual engine and Ukrainian practical adaptation remain TODO/BLOCKED as previously recorded.
