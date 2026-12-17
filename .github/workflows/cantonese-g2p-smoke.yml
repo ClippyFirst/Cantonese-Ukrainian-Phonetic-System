@@ -23,6 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22.12.0"
+      - name: Validate adjudicated-corpus template and validator tests
+        run: |
+          python research/cantonese-g2p-smoke/validate_gold_corpus.py research/cantonese-g2p-smoke/gold-corpus-template.json
+          python -m unittest discover -s research/cantonese-g2p-smoke -p "test_*.py" -v
       - name: Install pinned Python research engines
         run: python -m pip install --disable-pip-version-check -r research/cantonese-g2p-smoke/requirements.txt
       - name: Install pinned JavaScript research engine
