@@ -1,6 +1,6 @@
 import inventory from "../../data/cantonese/lshk-attested-jyutping-syllables.json" with { type: "json" };
 
-const ONSETS = ["gw", "kw", "ng", "b", "c", "d", "f", "g", "h", "j", "k", "l", "m", "n", "p", "s", "t", "w", "z", "v", ""];
+const ONSETS = ["gw", "kw", "ng", "b", "c", "d", "f", "g", "h", "j", "k", "l", "m", "n", "p", "s", "t", "w", "z", ""];
 const NUCLEI = ["aa", "oe", "eo", "yu", "ng", "a", "e", "i", "o", "u", "m"];
 const CODAS = ["ng", "p", "t", "k", "m", "n", "i", "u", ""];
 
@@ -8,7 +8,7 @@ const ONSET_IPA = {
   b: "p", d: "t", g: "k", gw: "kʷ", z: "ts",
   p: "pʰ", t: "tʰ", k: "kʰ", kw: "kʷʰ", c: "tsʰ",
   m: "m", n: "n", ng: "ŋ", f: "f", h: "h",
-  s: "s", l: "l", w: "w", j: "j", v: "v", "": ""
+  s: "s", l: "l", w: "w", j: "j", "": ""
 };
 const NUCLEUS_IPA = {
   aa: "aː", a: "ɐ", i: "i", yu: "y", u: "u",
