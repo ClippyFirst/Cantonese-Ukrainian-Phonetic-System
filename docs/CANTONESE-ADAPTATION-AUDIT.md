@@ -67,7 +67,7 @@ The two runtimes therefore share data and a declared contract, but do not share 
 - Source tests include JavaScript unit/integration tests, Python tests, Playwright browser tests, data validation, generated-file drift checks, release checks, a benchmark-corpus validator and an optional latency benchmark.
 - The source quality workflow pins Node 22.12.0 and Python 3.12 and checks wheel/sdist packaging, clean installation, JS/Python tests, browser tests and release gates.
 - Source `main` at `9c7e665b48f317a03ffcebaaf25f4d7794536652` had a successful Quality run `42496058168` and Pages deployment run `42496058181` (2026-11-08). These results validate the source revision, not the target mirror or Cantonese correctness.
-- No local npm/Python/browser commands were executed in this environment. The target branch had no Actions run at the time of this audit; its quality workflow is configured for pushes to `main` and pull requests targeting `main`, while Pages deployment is main-only.
+- No local npm/Python/browser commands were executed in this environment. Target PR #1 triggered Quality run [50155094069](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50155094069), which completed successfully on 2026-12-17. All 5 jobs passed: the main verify job plus Python 3.10, 3.11, 3.12 and 3.13. The verify job completed Python package tests, JS unit/integration tests, benchmark corpus and acoustic guard validators, production build, generated-map determinism, conversion benchmark, release constraints, and browser regression tests. This validates the inherited Mandarin baseline and repository reproducibility only; it does not validate Cantonese outputs. The target quality workflow is PR-enabled; Pages deployment remains main-only.
 
 ## Why this cannot be converted by renaming Mandarin labels
 
@@ -115,10 +115,10 @@ Implementation implications:
 | Mirror source repository | DONE_VERIFIED | Target mirror commit `6005d29...`; exact root tree SHA `4c31978...`. |
 | Inspect inherited JS and Python architecture | DONE_VERIFIED | Source modules and package metadata inspected; flow documented above. |
 | Identify stale/conflicting source documentation | DONE_VERIFIED | `docs/ARCHITECTURE.md` contains an obsolete claim that Python is not implemented; reconcile during adaptation. |
-| Establish Cantonese reference baseline | PARTIAL | LSHK scheme, Jyutping table and academic tone references identified; independent evidence matrix and source-level licensing audit remain. |
-| Decide initial Cantonese variety and output contract | BLOCKED | Maintainer must confirm whether Hong Kong Cantonese/Jyutping is the intended default or whether another regional variety is required. |
-| Select phrase-level pronunciation source/engine | TODO | Must demonstrate Cantonese lexical/contextual readings, polyphony policy, provenance and license compatibility. |
-| Build Cantonese phonology → IPA adapter | TODO | Complete onset/rime/coda/tone coverage, checked-tone handling, syllabic nasals and explicit unsupported states; independent tests required. |
+| Establish Cantonese reference baseline | DONE_VERIFIED | Official LSHK scheme, CC BY 4.0 character table and core inventory inspected; maintainer confirmed Hong Kong Cantonese + LSHK Jyutping. Per-source lineage register remains PARTIAL. |
+| Decide initial Cantonese variety and output contract | DONE_VERIFIED / PARTIAL | Hong Kong Cantonese + LSHK Jyutping confirmed by maintainer on 2026-12-17. IPA convention and phonetic realization policy remain TODO/BLOCKED on expert review. |
+| Select phrase-level pronunciation source/engine | PARTIAL | ToJyutping 3.2.0 (Python) / 3.1.1 (JS) and PyCantonese 5.0.0 source paths inspected. Neither selected; phrase/context limitations and package data lineage require benchmark evidence. |
+| Define Cantonese phonological adapter boundary | DONE_VERIFIED (spec) | `docs/CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md` defines typed Jyutping, IPA, lexical tone, coda, checkedness, candidates, provenance and abstention. Implementation and expert IPA convention remain TODO. |
 | Build Cantonese Ukrainian mapping datasets | TODO | New source-backed rows, separate systems, row-level provenance and blank/missing policy; no Mandarin data reuse as Cantonese evidence. |
 | Port browser and Python runtimes | TODO | Both must use the same declared Cantonese contract and pass cross-runtime fixtures. |
 | Cantonese gold corpus and benchmarks | TODO | Locked, license-cleared and independently adjudicated train/dev/held-out/challenge partitions; report coverage/abstention as well as errors. |
@@ -131,3 +131,12 @@ Implementation implications:
 The official LSHK scheme defines the onset, nucleus, coda, syllabic-nasal and tone inventories. The implementation must preserve the checked-coda distinction (`-p/-t/-k`) alongside tone metadata and must parse Jyutping structurally. The LSHK character table is a licensed character-level baseline, not a contextual G2P solution.
 
 Next research/engineering gate: run a pinned, reproducible JS/Python spike comparing ToJyutping 3.1.1 (Python package and npm package) with PyCantonese 5.0.0 plus the LSHK table. ToJyutping's README documents candidate rankings and custom phrase overrides, but also acknowledges context-dependent homographs; its self-reported 99% accuracy is not independently evidenced in this repository. PyCantonese's documented G2P path uses HKCanCor and Rime-derived data, and its Jyutping parser/IPA mapper are inspectable. Neither engine is accepted as the production default until source-linked gold fixtures and coverage/abstention comparisons are reviewed.
+
+
+## Maintainer-confirmed standard and continuation
+
+- Confirmed: Hong Kong Cantonese + official LSHK Jyutping.
+- Research documents: `docs/CANTONESE-ENGINE-SOURCE-RESEARCH.md` and `docs/CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md`.
+- Next executable task: build a pinned cross-runtime engine spike with ToJyutping Python/JS and PyCantonese, using the LSHK table as a character-level baseline. Keep candidate rankings separate from adjudicated gold.
+- Target CI run 50155094069: SUCCESS, all 5 jobs. Source Mandarin quality run 42496058168 also succeeded previously. Neither result constitutes Cantonese validation.
+- Current state remains an architecture/research baseline, not release-ready and not yet a Cantonese prototype.
