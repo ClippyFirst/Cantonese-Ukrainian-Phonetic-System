@@ -1,4 +1,5 @@
 import rimeProposal from "../../data/cantonese/ukrainian-rime-proposal.json" with { type: "json" };
+import { jyutpingSyllableToIpa } from "./jyutping-ipa.js";
 import onsetProposal from "../../data/cantonese/ukrainian-onset-proposal.json" with { type: "json" };
 
 const RIMES = new Map(rimeProposal.rows.map((row) => [row.ipa, row]));
@@ -50,3 +51,18 @@ export function transcribeIpaSyllable({ onsetIpa = "", rimeIpa, lexicalTone = nu
 }
 
 export const ukrainianRimeProposalCount = rimeProposal.count;
+
+
+/**
+ * Run the explicit Jyutping -> IPA -> Ukrainian proposal path for one syllable.
+ * The Ukrainian adapter receives only the IPA fields, never Jyutping graphemes.
+ */
+export function transcribeJyutpingSyllable(input) {
+  const ipa = jyutpingSyllableToIpa(input);
+  const ukrainian = transcribeIpaSyllable({
+    onsetIpa: ipa.onsetIpa,
+    rimeIpa: ipa.rimeIpa,
+    lexicalTone: ipa.lexicalTone
+  });
+  return { ...ipa, ukrainian, pipeline: "jyutping-to-ipa-to-ukrainian-practical-v1" };
+}
