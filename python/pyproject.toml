@@ -13,11 +13,9 @@ dependencies = ["ToJyutping==3.2.0"]
 
 [project.scripts]
 cantonese-ukrainian = "cantonese_ukrainian.cli:main"
-chuktrans = "zhua:main"
 
 [project.optional-dependencies]
 test = ["pytest>=8", "build>=1.2", "twine>=5"]
-legacy-mandarin = ["pypinyin==0.55.0"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
@@ -25,9 +23,9 @@ include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["cantonese_ukrainian*"]
 
 [tool.setuptools.package-data]
-zhua = ["data/*.csv", "data/*.json"]
 cantonese_ukrainian = ["data/*.json"]
 
 [tool.pytest.ini_options]
