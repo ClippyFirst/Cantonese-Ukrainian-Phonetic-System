@@ -42,7 +42,7 @@ jobs:
           python -m venv /tmp/zhua-wheel-venv
           /tmp/zhua-wheel-venv/bin/python -m pip install --upgrade pip build
           /tmp/zhua-wheel-venv/bin/python -m build python --outdir /tmp/zhua-dist
-          /tmp/zhua-wheel-venv/bin/python -c "import glob,zipfile; w=glob.glob('/tmp/zhua-dist/*.whl')[0]; z=zipfile.ZipFile(w); assert 'zhua/data/zh-in-ua.csv' in z.namelist(); assert 'zhua/data/traditional-to-simplified.json' in z.namelist(); assert 'zhua/data/pronunciation-overrides.json' in z.namelist(); assert 'cantonese_ukrainian/ipa.py' in z.namelist(); assert 'cantonese_ukrainian/data/lshk-attested-jyutping-syllables.json' in z.namelist(); assert 'cantonese_ukrainian/data/lshk-rime-ipa-reference.json' in z.namelist(); assert 'cantonese_ukrainian/ukrainian.py' in z.namelist(); assert 'cantonese_ukrainian/text.py' in z.namelist(); assert 'cantonese_ukrainian/data/ukrainian-rime-proposal.json' in z.namelist(); assert 'cantonese_ukrainian/data/ukrainian-onset-proposal.json' in z.namelist(); assert 'zhua/__init__.py' in z.namelist(); assert any(n.endswith('THIRD_PARTY_NOTICES.md') for n in z.namelist()); print(z.namelist())"
+          /tmp/zhua-wheel-venv/bin/python -c "import glob,zipfile; w=glob.glob('/tmp/zhua-dist/*.whl')[0]; z=zipfile.ZipFile(w); assert not any(n.startswith('zhua/') for n in z.namelist()); assert 'cantonese_ukrainian/ipa.py' in z.namelist(); assert 'cantonese_ukrainian/data/lshk-attested-jyutping-syllables.json' in z.namelist(); assert 'cantonese_ukrainian/data/lshk-rime-ipa-reference.json' in z.namelist(); assert 'cantonese_ukrainian/ukrainian.py' in z.namelist(); assert 'cantonese_ukrainian/text.py' in z.namelist(); assert 'cantonese_ukrainian/data/ukrainian-rime-proposal.json' in z.namelist(); assert 'cantonese_ukrainian/data/ukrainian-onset-proposal.json' in z.namelist(); assert not any(n.startswith('zhua/') for n in z.namelist()); assert not any('chuktrans' in n for n in z.namelist()); assert any(n.endswith('THIRD_PARTY_NOTICES.md') for n in z.namelist()); print(z.namelist())"
           /tmp/zhua-wheel-venv/bin/python -m pip install /tmp/zhua-dist/*.whl
           cd /tmp
           /tmp/zhua-wheel-venv/bin/python -c "import importlib.util; assert importlib.util.find_spec('pypinyin') is None; from cantonese_ukrainian import transcribe_cantonese_text; c=transcribe_cantonese_text('咁啱'); assert c['jyutping']; assert c['ipa']; print(c['jyutping'], c['ipa'])"
@@ -53,13 +53,11 @@ jobs:
           mkdir -p /tmp/zhua-sdist
           tar -xzf /tmp/zhua-dist/*.tar.gz -C /tmp/zhua-sdist
           SDIST_DIR="$(find /tmp/zhua-sdist -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-          test -f "$SDIST_DIR/tests/test_engine.py"
           test -f "$SDIST_DIR/tests/test_cantonese_text.py"
           test -f "$SDIST_DIR/tests/test_cantonese_cli.py"
-          test -f "$SDIST_DIR/tests/fixtures/cross_runtime_golden.json"
-          test -f "$SDIST_DIR/tests/fixtures/script_detection.json"
+          test -f "$SDIST_DIR/tests/fixtures/cantonese-common-jyutping.json"
           python -m venv /tmp/zhua-sdist-venv
-          /tmp/zhua-sdist-venv/bin/python -m pip install "$SDIST_DIR[test,legacy-mandarin]"
+          /tmp/zhua-sdist-venv/bin/python -m pip install "$SDIST_DIR[test]"
           cd "$SDIST_DIR"
           /tmp/zhua-sdist-venv/bin/python -m pytest -q tests
       - name: Upload built Python distributions
@@ -71,7 +69,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
       - name: Install Python package and test dependencies
-        run: python -m pip install -e "python[test,legacy-mandarin]"
+        run: python -m pip install -e "python[test]"
       - name: Run Python package tests
         run: python -m pytest -q python/tests
       - name: Validate Cantonese adjudicated-corpus protocol
@@ -142,6 +140,6 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install package and test dependencies
-        run: python -m pip install -e "python[test,legacy-mandarin]"
+        run: python -m pip install -e "python[test]"
       - name: Run Python package tests
         run: python -m pytest -q python/tests
