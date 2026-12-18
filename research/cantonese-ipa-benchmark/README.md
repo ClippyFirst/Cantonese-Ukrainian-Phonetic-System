@@ -53,3 +53,8 @@ An empty template validates as an empty template; scoring refuses to emit accura
 
 
 Additional candidate: [Naozumi0512/g2p-Cantonese-aggregate](https://huggingface.co/datasets/Naozumi0512/g2p-Cantonese-aggregate) describes 68,500 words/phrases and selected polyphonic-character labels in Jyutping. It aggregates Rime Cantonese, Words.hk and CantoDict with inherited/mixed terms; use only after per-source license and leakage audit. It is a contextual G2P/Jyutping candidate, not an IPA gold set.
+
+
+## Latest runtime and scorer clarification — 2026-12-18
+
+The product runtime is ToJyutping primary/candidate Jyutping → repository-owned Jyutping parser/IPA adapter → Ukrainian proposal. PyCantonese is a differential research baseline, not the production runtime or gold. Six NOT_GOLD fixtures show limited JS/Python ToJyutping parity; the phrase `分數` exposes a primary/candidate disagreement and a different PyCantonese segmented output. The scorer now rejects malformed prediction objects and IPA/tone types explicitly. No real gold records exist, so the benchmark still produces no accuracy score.
