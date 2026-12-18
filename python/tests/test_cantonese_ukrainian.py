@@ -46,6 +46,10 @@ def test_all_sixty_rimes_match_ipa_first_ukrainian_table():
         ipa = jyutping_syllable_to_ipa(row["jyutpingFinal"] + "1")
         result = transcribe_ipa_syllable(onset_ipa=ipa["onsetIpa"], rime_ipa=ipa["rimeIpa"])
         assert result["output"] == row["ukrainian"], row["jyutpingFinal"]
+        from cantonese_ukrainian import transcribe_jyutping_syllable
+        bridged = transcribe_jyutping_syllable(row["jyutpingFinal"] + "1")
+        assert bridged["ipa"] == ipa["ipa"], row["jyutpingFinal"]
+        assert bridged["ukrainian"]["output"] == row["ukrainian"], row["jyutpingFinal"]
 
 
 def test_syllabic_nasal_and_aspiration_review_status():
