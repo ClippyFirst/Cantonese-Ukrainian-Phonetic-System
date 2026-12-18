@@ -635,3 +635,36 @@ YUE-016 is therefore **PARTIAL**, not DONE_VERIFIED. Its remaining acceptance is
 | YUE-018 — Merge/release/Pages deployment | BLOCKED | Public deployment is held until YUE-011 data-rights clearance; linguistic and product acceptance gates also remain open. |
 
 No local tests are claimed. The two named GitHub Actions runs above are the available exact-head verification evidence. This handoff update changes documentation only; it does not alter runtime code, dependency behavior, data, licenses, CSP, or deployment settings.
+
+
+## License and exact-head reassessment — 2026-12-18
+
+This section supersedes the earlier blanket statement that the ToJyutping trie was categorically blocked from redistribution. The package and identified upstream sources have now been checked directly:
+
+- The locked npm dependency is `to-jyutping@3.1.1`; `package-lock.json` records `BSD-2-Clause`. The upstream `CanCLID/to-jyutping` repository's `package.json` and root `LICENSE` both state BSD 2-Clause and identify the copyright holder as the Cantonese Computational Linguistics Infrastructure Development Workgroup (2024). The package includes its trie in the compiled distribution. BSD 2-Clause permits source and binary redistribution provided the required copyright, conditions and disclaimer are retained/reproduced.
+- The known historical pre-trie data path is Rime Cantonese `jyut6ping3.dict.yaml` at pinned commit `5b6d334a878af8cdb180bb48408fae7cf839da1c`; Rime's main dictionary content is CC BY 4.0. CC BY 4.0 permits sharing/adaptation subject to attribution, license link and indication of changes. OpenCC is acknowledged for the historical Traditional-to-Simplified transformation under Apache-2.0. The LSHK Jyutping table is also CC BY 4.0.
+- Added `THIRD_PARTY_NOTICES.md` with the BSD 2-Clause notice, upstream attribution, CC BY 4.0 / Apache-2.0 references, exact-provenance caveat, and a clear distinction between project code and third-party data. Both site footers now link to the notices; the Cantonese page identifies the relevant package and upstream licenses.
+- The project's non-commercial research purpose is useful context, but it is not itself the source of permission. The relevant permission comes from the upstream licenses and is conditional on compliance with their notices/attribution. This is not a legal opinion.
+
+**Remaining distinction:** the current upstream trie was updated in commits `448624d6092d4573e0b8d252152d550727e56441` and `9b1a4a1977286228f5ebdae595fed656b0b7ee20` without complete source snapshots/generator; the exact encoder and historical OpenCC version are also not pinned. Therefore exact entry-by-entry provenance and byte-identical rebuild remain PARTIAL. This is a reproducibility/provenance limitation; it is not evidence that the published BSD-licensed package is categorically forbidden to redistribute. The dependency can be used under its published terms with the added notices, while no claim is made that every trie entry has been independently traced.
+
+### Updated task ledger interpretation
+
+| ID | Status | Updated acceptance |
+|---|---|---|
+| YUE-011 — ToJyutping package licensing and current-trie provenance | PARTIAL | Published package license and known upstream license lineage are identified; notices are now included and linked from both pages. Exact later-trie source inventory, encoder/OpenCC version and byte-identical rebuild remain outstanding. |
+| YUE-012 — Experimental Han → Jyutping candidates → IPA → Ukrainian path | DONE_VERIFIED (experimental scope) | Unchanged; exact-head Quality CI and smoke evidence remain narrow engineering checks, not G2P accuracy. |
+| YUE-013 — IPA benchmark protocol/scorer | DONE_VERIFIED (protocol only) | Unchanged; no gold corpus or accuracy result. |
+| YUE-014 — Ukrainian practical spelling | PARTIAL | Independent phonetics/orthography expert review and native-reader evaluation remain outstanding. |
+| YUE-015 — JS/Python parity | DONE_VERIFIED (six NOT_GOLD fixtures only) | Unchanged; no full corpus parity claim. |
+| YUE-016 — Segmentation and sentence prosody | PARTIAL | Candidate integration, payload policy, offsets/parity and prosody evidence remain outstanding. |
+| YUE-017 — Independent IPA gold | BLOCKED | Requires rights-cleared recordings/transcripts, two qualified independent annotators, adjudication and leakage-safe splits. |
+| YUE-018 — Merge/release/deployment | BLOCKED | No longer blocked by a blanket assumption that BSD/CC-BY data cannot be redistributed. Still blocked by missing independent linguistic acceptance, no gold accuracy evidence, and incomplete current-trie reproducibility/complete source inventory. |
+
+### Verification at this documentation checkpoint
+
+- Quality CI #186: **success, 5/5 jobs** on pre-notice head `5aee3d3527af0882942b18a38f4f1f6ebca4576d`. The verify job completed generated-data determinism, clean wheel/sdist build and install, Python tests, corpus/benchmark validators, JS tests, Cantonese IPA/rime/Ukrainian/text checks, production build, release checks and browser regressions; Python 3.10–3.13 matrix passed.
+- Cantonese G2P smoke #89: **success** on the same pre-notice head. Six fixtures remain NOT_GOLD / 25 aligned rows; this is smoke parity only.
+- The notice and HTML-footer changes are documentation/presentation only. A fresh CI run on the final post-notice head is required before claiming those latest changes verified.
+- PR #1 remains open Draft and unmerged. No merge, release or Pages deployment is performed in this checkpoint. The product remains an engineering-verified partial research prototype, not a validated public service.
+
