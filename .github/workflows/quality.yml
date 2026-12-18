@@ -45,7 +45,9 @@ jobs:
           /tmp/zhua-wheel-venv/bin/python -c "import glob,zipfile; w=glob.glob('/tmp/zhua-dist/*.whl')[0]; z=zipfile.ZipFile(w); assert 'zhua/data/zh-in-ua.csv' in z.namelist(); assert 'zhua/data/traditional-to-simplified.json' in z.namelist(); assert 'zhua/data/pronunciation-overrides.json' in z.namelist(); assert 'cantonese_ukrainian/ipa.py' in z.namelist(); assert 'cantonese_ukrainian/data/lshk-attested-jyutping-syllables.json' in z.namelist(); assert 'cantonese_ukrainian/data/lshk-rime-ipa-reference.json' in z.namelist(); assert 'cantonese_ukrainian/ukrainian.py' in z.namelist(); assert 'cantonese_ukrainian/text.py' in z.namelist(); assert 'cantonese_ukrainian/data/ukrainian-rime-proposal.json' in z.namelist(); assert 'cantonese_ukrainian/data/ukrainian-onset-proposal.json' in z.namelist(); assert 'zhua/__init__.py' in z.namelist(); assert any(n.endswith('THIRD_PARTY_NOTICES.md') for n in z.namelist()); print(z.namelist())"
           /tmp/zhua-wheel-venv/bin/python -m pip install /tmp/zhua-dist/*.whl
           cd /tmp
-          /tmp/zhua-wheel-venv/bin/python -c "import zhua; r=zhua.convert('你好'); assert r.pinyin == 'nǐ hǎo'; from cantonese_ukrainian import transcribe_cantonese_text; c=transcribe_cantonese_text('咁啱'); assert c['jyutping']; assert c['ipa']; print(r.pinyin, r.ipa, c['jyutping'], c['ipa'])"
+          /tmp/zhua-wheel-venv/bin/python -c "import zhua; r=zhua.convert('你好'); assert r.pinyin == 'nǐ hǎo'; from cantonese_ukrainian import transcribe_cantonese_text; c=transcribe_cantonese_text('咁啱'); assert c['jyutping']; assert c['ipa']; print(c['jyutping'], c['ipa'])"
+          /tmp/zhua-wheel-venv/bin/cantonese-ukrainian --json "香港人講廣東話。" > /tmp/cantonese-smoke.json
+          /tmp/zhua-wheel-venv/bin/python -c "import json; d=json.load(open('/tmp/cantonese-smoke.json')); assert d['source']=='香港人講廣東話。' and d['jyutping'] and d['ipa'] and d['pipeline']=='han-to-jyutping-to-ipa-to-ukrainian-v1'"
           /tmp/zhua-wheel-venv/bin/chuktrans --json "你好" > /tmp/zhua-smoke.json
           /tmp/zhua-wheel-venv/bin/python -c "import json; d=json.load(open('/tmp/zhua-smoke.json')); assert d['source']=='你好'"
       - name: Verify source distribution contains runnable tests and fixtures
@@ -55,6 +57,7 @@ jobs:
           SDIST_DIR="$(find /tmp/zhua-sdist -mindepth 1 -maxdepth 1 -type d | head -n 1)"
           test -f "$SDIST_DIR/tests/test_engine.py"
           test -f "$SDIST_DIR/tests/test_cantonese_text.py"
+          test -f "$SDIST_DIR/tests/test_cantonese_cli.py"
           test -f "$SDIST_DIR/tests/fixtures/cross_runtime_golden.json"
           test -f "$SDIST_DIR/tests/fixtures/script_detection.json"
           python -m venv /tmp/zhua-sdist-venv
