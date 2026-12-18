@@ -6,7 +6,9 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const srcRoot = path.join(root, 'src');
 const index = await fs.readFile(path.join(root, 'index.html'), 'utf8');
 const methodology = await fs.readFile(path.join(root, 'methodology.html'), 'utf8');
-const cantonese = await fs.readFile(path.join(root, 'cantonese.html'), 'utf8');\nconst mandarin = await fs.readFile(path.join(root, 'mandarin.html'), 'utf8');\nconst cantoneseMethodology = await fs.readFile(path.join(root, 'cantonese-methodology.html'), 'utf8');
+const cantonese = await fs.readFile(path.join(root, 'cantonese.html'), 'utf8');
+const mandarin = await fs.readFile(path.join(root, 'mandarin.html'), 'utf8');
+const cantoneseMethodology = await fs.readFile(path.join(root, 'cantonese-methodology.html'), 'utf8');
 const sourceFiles = [];
 
 async function collect(dir) {
