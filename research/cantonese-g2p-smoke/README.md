@@ -19,7 +19,7 @@ The capture runners retain raw outputs and environment/timing metadata. The pari
 
 ## Gold corpus: admission requirements
 
-`gold-corpus-template.json` is intentionally empty. The record schema is in `gold-corpus.schema.json`; the executable process gate is `validate_gold_corpus.py`.
+`gold-corpus-template.json` is intentionally empty. The JSON Schema in `gold-corpus.schema.json` describes the complete corpus document (`schema_version`, `corpus_id`, optional `purpose`, and `records`) and defines each record under `$defs/record`. The executable process gate is `validate_gold_corpus.py`; it additionally enforces cross-record source/leakage-group split isolation and distinct annotator/adjudicator identities, which ordinary JSON Schema cannot express portably.
 
 A record may be marked `ADJUDICATED` only when it has:
 - the exact Hong Kong Cantonese text, enough surrounding context, and an explicit intended interpretation;
