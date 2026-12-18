@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import inventory from "../data/cantonese/lshk-attested-jyutping-syllables.json" with { type: "json" };
 import {
   parseJyutpingSyllable,
   jyutpingSyllableToIpa,
@@ -6,6 +7,16 @@ import {
 } from "../src/cantonese/jyutping-ipa.js";
 
 assert.equal(lshkAttestedSyllableCount, 2336);
+
+assert.equal(inventory.syllables.length, lshkAttestedSyllableCount);
+for (const syllable of inventory.syllables) {
+  const token = jyutpingSyllableToIpa(syllable);
+  assert.equal(token.jyutping, syllable, `Normalization mismatch for ${syllable}`);
+  assert.equal(token.inventoryStatus, "attested-in-lshk-character-table", syllable);
+  assert.match(token.toneContour, /^(55|25|33|21|23|22)$/);
+  assert.ok(token.segmentalIpa.length > 0, `Missing segmental IPA for ${syllable}`);
+  assert.equal(token.ipa, token.segmentalIpa + token.toneContour, syllable);
+}
 
 const gwong = jyutpingSyllableToIpa("gwong2");
 assert.deepEqual(
