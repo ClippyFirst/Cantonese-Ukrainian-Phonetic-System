@@ -117,3 +117,7 @@ The production Vite build now includes only the Cantonese converter, its compati
 ### Python distribution boundary correction
 
 The Cantonese wheel and source distribution now include only the `cantonese_ukrainian` package and the `cantonese-ukrainian` console command. The historical `zhua` namespace, its Pinyin code and `chuktrans` command are excluded from wheel/sdist; `python/legacy_tests/` preserves its old regression suite outside active package CI. The default package has no Pypinyin dependency. This supersedes the earlier interim note describing Pypinyin as an optional installed extra.
+
+### Active browser test scope
+
+The active Playwright directory now contains Cantonese-only browser coverage (root and compatibility routes, methodology, keyboard/accessibility, responsive layout, copy behavior and visual screenshots). The inherited Mandarin converter/tone browser suites were moved to `tests/legacy-mandarin-browser/`, outside the active Playwright test directory. The static source audit continues to assert that the legacy files remain clearly scoped and are not shipped.
