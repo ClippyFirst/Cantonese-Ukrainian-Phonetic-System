@@ -4,6 +4,8 @@ import json
 from importlib.resources import files
 from typing import Any
 
+from .ipa import jyutping_syllable_to_ipa
+
 _DATA = files("cantonese_ukrainian").joinpath("data")
 with _DATA.joinpath("ukrainian-rime-proposal.json").open("r", encoding="utf-8") as stream:
     _RIMES = {row["ipa"]: row for row in json.load(stream)["rows"]}
@@ -45,3 +47,17 @@ def transcribe_ipa_syllable(*, onset_ipa: str = "", rime_ipa: str, lexical_tone:
         "neutralizations": neutralizations,
         "systemVersion": "uk-cantonese-practical-proposal-v1",
     }
+
+
+def transcribe_jyutping_syllable(value: str) -> dict[str, Any]:
+    """Run the explicit Jyutping -> IPA -> Ukrainian proposal path for one syllable.
+
+    The Ukrainian adapter receives only the IPA fields, never Jyutping graphemes.
+    """
+    ipa = jyutping_syllable_to_ipa(value)
+    ukrainian = transcribe_ipa_syllable(
+        onset_ipa=ipa["onsetIpa"],
+        rime_ipa=ipa["rimeIpa"],
+        lexical_tone=ipa["lexicalTone"],
+    )
+    return {**ipa, "ukrainian": ukrainian, "pipeline": "jyutping-to-ipa-to-ukrainian-practical-v1"}
