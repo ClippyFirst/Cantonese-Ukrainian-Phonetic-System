@@ -1,59 +1,50 @@
-# План перевірок і критерії якості
+# Cantonese QA plan
 
-Цей документ описує перевірки, які потрібно запускати, а не стверджує, що кожна з них виконувалася в кожному середовищі. Поточний результат має бути прив'язаний до конкретного SHA та GitHub Actions run; див. [актуальний handoff](./audits/current/CHAT-HANDOFF.md).
+This plan defines verification for the active Hong Kong Cantonese product. A test result is valid only for the exact commit and workflow run that executed it.
 
-## Обов'язкові автоматизовані перевірки
+## Required engineering checks
 
-~~~bash
+```bash
 npm ci
-npm run validate:data
+npm run validate:third-party-notices
+npm run generate:data
+git diff --exit-code -- src/generated/transcription-map.js python/src/zhua/data/zh-in-ua.csv python/src/cantonese_ukrainian/data
+python -m pip install -e "python[test,legacy-mandarin]"
+python -m pytest -q python/tests
 npm test
+npm run test:cantonese-ipa
+npm run test:cantonese-rimes
+npm run test:cantonese-ukrainian
+npm run test:cantonese-text
+npm run validate:benchmark-corpus
 npm run build
-git diff --exit-code -- src/generated/transcription-map.js
 npm run check:release
 npm run benchmark
-npx playwright install
 npm run test:browser
-~~~
+```
 
-## Покриття
+## Cantonese coverage
 
-### Дані та конвертація
-- CSV-схема, ширина рядків, нормалізовані ключі, дублікати та допустимі пропуски;
-- Unicode Han-сканування та збереження сторонніх символів, пунктуації й пробілів;
-- визначення спрощеного, традиційного, змішаного та невизначеного письма;
-- нормалізація Pinyin, тонові знаки та незалежні перемикачі тонів;
-- IPA-мапінг, апікальні голосні, класи фіналей і маркери непідтримуваних форм;
-- інтеграція з зафіксованою версією pinyin-pro;
-- незалежні українські стовпці, відсутні відповідники та відсутність fallback між системами;
-- детермінованість генератора й диференційна перевірка UW IPA-джерела.
+- Han input, source spans, Unicode code-point/UTF-16 alignment and punctuation preservation.
+- ToJyutping primary/candidate readings and explicit unresolved states.
+- Jyutping structural parsing, all documented rimes and syllabic nasals.
+- Typed IPA output with segmental form and lexical tone retained.
+- IPA-keyed Ukrainian proposal, unsupported IPA abstention and REVIEW_REQUIRED status.
+- Browser/Python schema parity on explicitly identified fixtures.
+- Cantonese homepage, methodology route, mobile layout, keyboard access, copy behavior, contrast and large-text zoom.
+- Production bundle contains only Cantonese pages and does not ship the legacy Mandarin HTML routes or Pinyin engine dependencies.
 
-### Браузер
-Playwright покриває стани порожнього/заповненого результату, п'ять подань (Pinyin, IPA і три українські системи), вибір письма, копіювання та live-region, приклад/очищення, незалежні перемикачі тонів, клавіатурну взаємодію, UI інтеграцію мовлення через mock, reduced motion, дизайн-токени, рівну вагу українських карток і горизонтальне переповнення на 320/360/390/430/1280 CSS px. Скриншоти можуть зберігатися як CI artifact; це не повний assistive-technology аудит.
+## Evidence boundaries
 
-### Додаткові перевірки
-- research/ipa-acoustic містить окремий дослідницький інструментарій для акустичних вимірювань. Наявність скрипта або тесту не означає, що вимірювання виконано чи що IPA акустично валідовано.
-- npm run benchmark вимірює час конвертації для 1, 10, 100 і 1000 символів; це performance check, а не тест мовної точності.
-- npm run check:release перевіряє обмеження статичного застосунку.
+- Unit tests and fixture parity establish implementation behavior, not pronunciation accuracy.
+- ToJyutping candidate ordering is not independent gold.
+- PyCantonese or another engine is a comparator, not an adjudicator.
+- No accuracy score is permitted until rights-cleared Cantonese audio/text, two independent qualified IPA annotators, adjudication and leakage-safe splits exist.
+- Ukrainian output remains a proposal until Cantonese phonetic specialists, Ukrainian orthographic specialists and native readers review it.
+- Lexical segmentation, tone sandhi and sentence prosody require separate evidence.
 
-## Інваріанти
-- Не-китайські символи, пробіли та пунктуація зберігаються.
-- Копіювання повертає точний вміст відповідної картки.
-- Перемикання письма не переписує оригінал.
-- Повторна конвертація та generated map детерміновані.
-- Одна українська система ніколи не заповнює порожню клітинку іншої.
-- Невідома вимова або непідтримувана форма не перетворюється мовчки на вигаданий результат.
-- Тестова узгодженість не прирівнюється до фонетичної істини.
+## Manual acceptance
 
-## Межі приймання
-Зелений CI підтверджує лише визначені автоматизовані гейти на відповідному commit SHA. Він не доводить правильності всіх CSV-значень, очищення прав на сторонні джерела, роботу фізичного аудіовиходу, поведінку системного clipboard у кожному браузері або повну доступність для assistive technology. Ці критерії мають окремі записи в release checklist і master register.
+After successful Pages deployment, inspect the actual published Cantonese homepage and methodology page at desktop and 320/360/390/430 px widths; exercise input, example, conversion, copy and clear; record screenshots and browser console status. CI deployment success alone is not manual visual QA.
 
-
-## Accessibility regression automation — 2026-11-08
-
-`tests/browser/accessibility.spec.js` adds browser checks for accessible names on interactive controls, valid `aria-describedby`/`aria-labelledby` references, page landmarks, language metadata, live regions, keyboard operation of script selection and the example action, and 200% text resizing without horizontal page overflow. These checks are automated regression guards; they do not replace manual NVDA/JAWS/VoiceOver/TalkBack testing, physical-device speech output, or real clipboard permission checks.
-
-
-### Screenshot review — 2026-11-08
-
-The generated visual QA artifact (`redesign-visual-qa`, run `42466148142`) was inspected at 320px mobile and 1280px desktop for the converter, with a 320px methodology-page capture also reviewed. No obvious clipped content or horizontal overflow was visible in these captures. This is a limited visual screenshot review, not physical-device testing, browser zoom certification, or screen-reader/assistive-technology sign-off.
+The exact current pass/fail/blocker ledger is maintained in [the Cantonese handoff](./audits/current/CANTONESE-POST-MERGE-HANDOFF-2026-12-18.md).
