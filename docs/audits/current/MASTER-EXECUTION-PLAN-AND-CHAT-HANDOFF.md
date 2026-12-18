@@ -829,3 +829,27 @@ YUE-001 and YUE-002 are now DONE_VERIFIED. The remaining corpus, data-lineage, p
 **Implementation:** The validator now checks the exact Python type (`int`, excluding `bool`) and value. JSON Schema declares both `type: integer` and `const: 1`. Added a regression test. The synthetic corpus-validator suite now has 12 tests.
 
 **Ledger:** Strict schema-version typing and its regression test are `PARTIAL` pending Quality and G2P smoke CI on the exact final head. No gold records or phonetic labels were introduced.
+
+
+## Exact-head verification closeout — 2026-12-18
+
+- Final verified implementation/documentation head at verification time: `43156af7cf0e8dbbe172e34ff0c0e86dce4cf95e`; branch `chore/mirror-chinese-base-2026-12-17`, 174 commits ahead and 0 behind `main` (base `afb3501b9a07be1418713617a8c8b1a1512a37ee`).
+- [Quality workflow 50249238526](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50249238526): **success, 5/5 jobs** on that exact SHA. This includes Python 3.10–3.13, package wheel/sdist checks, Python and JavaScript suites, Cantonese corpus protocol, Jyutping/IPA adapters, 60-rime matrix, IPA-first Ukrainian proposal, benchmark/acoustic validators, production build, generated-data determinism, conversion benchmark, release constraints, and browser regressions.
+- [Cantonese G2P smoke workflow 50249238570](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50249238570): **success** on the same SHA.
+- The strict schema-version validator and regression test (12 synthetic corpus-validator tests total) are now `DONE_VERIFIED` as an engineering/process gate. The corpus still has zero real Cantonese gold records; tests do not establish pronunciation accuracy or legal clearance.
+- PR #1 remains **open Draft**, mergeable but intentionally unmerged. No release, deployment, dataset import or license change was performed.
+
+### Current Cantonese task ledger
+
+| Work item | Status | Acceptance / evidence still required |
+|---|---|---|
+| Gold-corpus schema envelope, strict integer version, closed fields, leakage groups and synthetic regressions | DONE_VERIFIED | Quality 50249238526 and G2P smoke 50249238570 on exact SHA; process validation only. |
+| Six-fixture ToJyutping/PyCantonese smoke capture and ToJyutping Python/JS parity | DONE_VERIFIED (limited smoke scope) | Smoke workflow; fixtures remain NOT_GOLD and do not establish engine accuracy. |
+| Independent SpiCE-derived gold subset | TODO | Rights/ethics-safe selection, two independent qualified audio annotations, adjudication, explicit IPA convention and participant/session/source-lineage split isolation. |
+| Full ToJyutping trie lineage | BLOCKED | Upstream file-level source inventory/build recipe and applicable third-party data obligations; repository BSD-2-Clause alone is insufficient to establish trie provenance. |
+| Contextual G2P benchmark and production engine selection | TODO | Independent held-out gold; report segmentation, exact-match, candidate recall, tone/coda, coverage, abstention and latency. |
+| Ukrainian practical spelling validation | BLOCKED | Independent Cantonese phonetics/Ukrainian orthography review and native-reader evaluation; current mappings remain proposals. |
+| Full Cantonese browser/Python text converter | TODO | Contextual Han-to-Jyutping, segmentation, source-span preservation, IPA-first Ukrainian integration and cross-runtime/browser parity. Current copied application remains Mandarin-specific. |
+| Merge/release/deployment | DEFERRED | PR remains Draft; no production release until linguistic, data-rights and runtime gates are met. |
+
+The repository remains a **partial research prototype**, not a release-ready Cantonese converter. Green CI establishes engineering integrity only; it does not close linguistic, corpus, licensing or product-integration blockers.
