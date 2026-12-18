@@ -96,3 +96,8 @@ The engineering implementation, CI repair, benchmark workflow execution, documen
 ## Product identity and entry-point correction — 2026-12-18
 
 The prior `index.html` incorrectly exposed the inherited Putonghua/Mandarin converter as the product homepage, despite this repository's Cantonese scope. The homepage is now the Hong Kong Cantonese interface (`index.html`), with Cantonese as the primary navigation and brand. The inherited Mandarin interface is preserved at `mandarin.html` and explicitly labelled Mandarin/Putonghua. The existing `cantonese.html` route remains available for compatibility. This is a product-identity and navigation correction; it does not change the experimental phonetic pipeline or resolve the independent linguistic acceptance gates.
+
+
+## Cantonese-first interface correction — 2026-12-18
+
+The product landing page is now the Cantonese converter at `index.html`; the previous Putonghua interface is preserved at `mandarin.html` and explicitly labelled as Mandarin/Putonghua. The legacy `cantonese.html` route remains available with matching Cantonese-first branding. A Cantonese-specific methodology page (`cantonese-methodology.html`) now documents the Jyutping → IPA → Ukrainian pipeline and its experimental limits. The prior three-system methodology page remains at `methodology.html` but is explicitly identified as Mandarin/Putonghua methodology. This correction changes product identity, navigation and explanatory copy; it does not change phonetic mappings or claim linguistic validation.
