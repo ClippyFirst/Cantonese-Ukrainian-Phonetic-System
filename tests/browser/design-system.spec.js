@@ -42,7 +42,7 @@ test('redesign color tokens preserve WCAG AA contrast for core text and action p
     expect(ratio, `${label} contrast ratio was ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
   }
 
-  const primaryButton = page.getByRole('button', { name: 'Приклад' });
+  const primaryButton = page.getByRole('button', { name: 'Перетворити' });
   await expect(primaryButton).toHaveCSS('background-color', 'rgb(180, 35, 47)');
   await expect(primaryButton).toHaveCSS('color', 'rgb(255, 255, 255)');
 });
