@@ -1,5 +1,7 @@
 """Tests for the gold-corpus metadata gate; no linguistic judgments are encoded."""
+import json
 import unittest
+from pathlib import Path
 
 from validate_gold_corpus import validate
 
@@ -37,6 +39,18 @@ def base_record():
 
 
 class GoldCorpusValidationTests(unittest.TestCase):
+    def test_json_schema_describes_corpus_envelope_and_record_items(self):
+        schema_path = Path(__file__).with_name("gold-corpus.schema.json")
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
+        self.assertEqual(schema["type"], "object")
+        self.assertEqual(schema["required"], ["schema_version", "corpus_id", "records"])
+        self.assertEqual(schema["properties"]["schema_version"]["const"], 1)
+        self.assertEqual(schema["properties"]["records"]["items"]["$ref"], "#/$defs/record")
+        record_schema = schema["$defs"]["record"]
+        self.assertEqual(record_schema["type"], "object")
+        self.assertFalse(record_schema["additionalProperties"])
+        self.assertIn("leakage_groups", record_schema["properties"]["source"]["required"])
     def test_empty_template_is_valid(self):
         self.assertEqual(validate({"schema_version": 1, "corpus_id": "empty-template", "records": []}), [])
 
