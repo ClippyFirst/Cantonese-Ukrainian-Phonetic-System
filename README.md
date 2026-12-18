@@ -6,7 +6,7 @@
 
 ## Current execution handoff
 
-The canonical post-merge status, task ledger, deployment-verification boundary and remaining acceptance work are maintained in [Cantonese implementation handoff (2026-12-18)](./docs/audits/current/CANTONESE-POST-MERGE-HANDOFF-2026-12-18.md). The implementation PR #1 is merged into `main`; this does not mean the experimental pipeline is linguistically validated or release-ready.
+The canonical post-merge status, task ledger, deployment-verification boundary and remaining acceptance work are maintained in [Cantonese implementation handoff](./docs/audits/current/CANTONESE-POST-MERGE-HANDOFF-2026-12-18.md). Core corpus work (PR #1) and the Cantonese-first product/engine alignment (PR #5, squash merge `a1bf77d`) are on `main`; GitHub Pages deployment succeeded for that commit. This does not mean the experimental pipeline is linguistically validated or release-ready.
 
 ## Product target
 
