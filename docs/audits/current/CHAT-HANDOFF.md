@@ -818,3 +818,29 @@ This section supersedes the earlier blanket statement that the ToJyutping trie w
 - The notice and HTML-footer changes are documentation/presentation only. A fresh CI run on the final post-notice head is required before claiming those latest changes verified.
 - PR #1 remains open Draft and unmerged. No merge, release or Pages deployment is performed in this checkpoint. The product remains an engineering-verified partial research prototype, not a validated public service.
 
+
+
+## Final verification after license-notice and README reconciliation — 2026-12-18
+
+- Exact tested code/configuration HEAD: `11256af01fc8402430f164ccec352a5a2a86c1a5`.
+- Quality CI [run #194](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50343198001): **success, 5/5 jobs**. Python 3.10, 3.11, 3.12 and 3.13 each passed **32 tests**. The verify job passed clean wheel/sdist build and install, Python tests, corpus protocol/validator, JavaScript suite, Cantonese Jyutping/IPA, 60-rime reference matrix, IPA-first Ukrainian proposal, full-text converter, IPA benchmark guards, deterministic generation, production build, release checks and browser regressions (**67 passed, 1 skipped**).
+- The newly added `validate:third-party-notices` check passed before build and after build: repository-root and `public/` notices match exactly; both HTML pages link to them; the production bundle contains the complete notice. The Python wheel also contains a third-party notice, as asserted by the clean-wheel CI check.
+- Exact-head Cantonese G2P smoke [run #97](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50343198179): **success**. Six fixed fixtures remain NOT_GOLD / 25 aligned rows; this is limited engine smoke parity, not pronunciation accuracy.
+- The root README has now been reconciled: stale instructions claiming the test suite only validates Mandarin were removed; it now describes the separate Cantonese test coverage and the real remaining acceptance gates. It links the third-party notices.
+- The tested head above includes the executable notice validator, npm script, CI checks, public notice copy and HTML links. Subsequent commits in this continuation are documentation-only (README and this handoff/audit refresh); a new exact-head CI run is expected for the final documentation SHA.
+- PR #1 remains open Draft and unmerged. No local tests are claimed. No release, merge or Pages deployment was triggered.
+
+### Final task ledger
+
+| ID | Status | Evidence / remaining acceptance |
+|---|---|---|
+| YUE-011 — ToJyutping license and current-trie provenance | PARTIAL | The pinned `to-jyutping@3.1.1` BSD-2-Clause license and known Rime CC BY 4.0 / historical OpenCC Apache-2.0 lineage are recorded; notices are synchronized, linked and verified in the production bundle. Exact later-trie source inventory, encoder/OpenCC version and byte-identical rebuild remain incomplete. |
+| YUE-012 — Experimental Han → Jyutping candidates → IPA → Ukrainian path | DONE_VERIFIED (experimental scope) | Browser/Python APIs, source spans, alternatives, IPA-first adapter, uncertainty and abstention pass exact-head CI. No independent G2P accuracy claim. |
+| YUE-013 — IPA benchmark protocol/scorer | DONE_VERIFIED (protocol only) | Schema, validator, leakage/adjudication gates, metrics and malformed-input tests pass. Gold corpus remains empty. |
+| YUE-014 — Ukrainian practical spelling | PARTIAL | Executable proposal exists; independent Cantonese phonetic/Ukrainian orthographic review and native-reader evaluation remain outstanding. |
+| YUE-015 — JS/Python ToJyutping parity | DONE_VERIFIED (six NOT_GOLD fixtures only) | 25 aligned smoke rows agree in the fixed artifact; full dictionary/corpus parity is not established. |
+| YUE-016 — Lexical segmentation and sentence prosody | PARTIAL | Candidate integration is not shipped; payload/network/CSP, cross-runtime offsets and prosody evidence remain outstanding. |
+| YUE-017 — Independent IPA gold | BLOCKED | Requires rights-cleared speech/text, two qualified independent annotators, adjudication, explicit IPA convention and leakage-safe splits. |
+| YUE-018 — Merge/release/Pages deployment | BLOCKED | Not blocked by a blanket claim that the identified BSD/CC-BY dependencies cannot be redistributed. Still blocked as a validated public service by absent independent IPA gold/accuracy, specialist Ukrainian acceptance, broader parity and unresolved complete trie reproducibility/product acceptance. |
+
+**Readiness:** engineering-verified partial research prototype; not release-ready. The green CI proves the implemented code and build pipeline, not independent Cantonese pronunciation accuracy, lexical segmentation, sentence prosody or accepted Ukrainian orthography.
