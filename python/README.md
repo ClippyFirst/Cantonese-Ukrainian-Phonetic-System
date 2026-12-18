@@ -42,7 +42,7 @@ Unsupported IPA remains explicit; Ukrainian outputs are proposals, not validated
 
 ## Isolated legacy Mandarin compatibility package
 
-The `zhua` import and `chuktrans` command are retained solely for compatibility with the repository's inherited Mandarin research/tests. They are **not used by the Cantonese browser route, Cantonese Python API or Cantonese CLI**. They implement Putonghua/Pinyin and three Mandarin-specific Ukrainian transcription systems; do not use them for Cantonese. Their dependency `pypinyin` is retained only for this isolated compatibility surface.
+The `zhua` import and `chuktrans` command are retained solely for compatibility with the repository's inherited Mandarin research/tests. They are **not used by the Cantonese browser route, Cantonese Python API or Cantonese CLI**. They implement Putonghua/Pinyin and three Mandarin-specific Ukrainian transcription systems; do not use them for Cantonese. Their dependency `pypinyin` is an optional extra: run `python -m pip install '.[legacy-mandarin]'` from this directory only when you explicitly need the legacy API. The default installation contains only the Cantonese runtime dependency.
 
 ## Data, licensing and provenance
 
