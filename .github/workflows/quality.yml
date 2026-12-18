@@ -29,6 +29,8 @@ jobs:
           python-version: '3.12'
       - name: Install Node dependencies
         run: npm ci
+      - name: Validate third-party notices are synchronized and present
+        run: npm run validate:third-party-notices
       - name: Generate canonical maps and Python package data
         run: npm run generate:data
       - name: Verify generated files are committed and deterministic
