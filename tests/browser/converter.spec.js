@@ -68,7 +68,7 @@ test('clear returns to the empty state and hides issue feedback', async ({ page 
 test('keyboard users can reach the input and open contextual system help', async ({ page }) => {
   await page.goto('/mandarin.html');
   const input = page.getByRole('textbox', { name: 'Введіть китайський текст' });
-  const methodologyLink = page.getByRole('link', { name: /Методики мандаринської/u });
+  const methodologyLink = page.getByRole('link', { name: 'Методики' });
   const brandLink = page.getByRole('link', { name: 'На головну сторінку' });
   const cantoneseLink = page.getByRole('link', { name: 'Кантонська' });
   const mandarinLink = page.getByRole('link', { name: 'Мандаринська' });
