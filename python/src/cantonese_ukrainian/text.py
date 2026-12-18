@@ -31,6 +31,7 @@ def transcribe_cantonese_text(source: str) -> dict[str, Any]:
             "source": source, "jyutping": "", "ipa": "", "ukrainian": "",
             "tokens": [], "issues": [], "engine": "ToJyutping==3.2.0",
             "pipeline": "han-to-jyutping-to-ipa-to-ukrainian-v1",
+            "selectionPolicy": "ToJyutping primary reading; alternatives are engine candidates, not adjudicated gold",
         }
 
     readings = ToJyutping.get_jyutping_list(source)
@@ -116,6 +117,7 @@ def transcribe_cantonese_text(source: str) -> dict[str, Any]:
         "issues": issues,
         "engine": "ToJyutping==3.2.0",
         "pipeline": "han-to-jyutping-to-ipa-to-ukrainian-v1",
+        "selectionPolicy": "ToJyutping primary reading; alternatives are engine candidates, not adjudicated gold",
         "segmentation": "syllable-spaced; lexical word boundaries are not asserted",
         "tonePolicy": "lexical tone retained in Jyutping and IPA; omitted from Ukrainian spelling",
     }
