@@ -1,0 +1,74 @@
+# Cantonese implementation handoff — 2026-12-18
+
+**Repository:** https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System  
+**Default branch:** `main`  
+**Merged implementation PR:** [#1](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/pull/1)  
+**Merge commit:** `8e9ce618f6dc7253b9c68bf65d6dcf825eaa2bde`  
+**Implementation branch:** `chore/mirror-chinese-base-2026-12-17`  
+**Implementation head:** `cb7dac64cc1812b848e4e86420509e2eac8896d0`
+
+## Current state
+
+PR #1 was marked ready for review and merged into `main` on 2026-12-18. It contained 270 commits, 200 changed files, 34,189 additions and one deletion. The merge used a normal merge commit; no force-push or branch deletion was performed.
+
+The PR-head workflows immediately before merge were both successful:
+
+- [Quality checks #198](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50344584570) — success.
+- [Cantonese G2P smoke #101](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50344584533) — success.
+
+The Quality workflow covered five jobs. The G2P smoke covered six `NOT_GOLD` fixtures / 25 aligned rows. These establish engineering checks and bounded smoke parity, not independent pronunciation accuracy.
+
+The repository's `.github/workflows/pages.yml` is configured to deploy on pushes to `main`. The merge was therefore expected to trigger a Pages build/deployment. At handoff time, no push-event workflow run or live Cantonese Pages URL had been verified; do not claim deployment success until the Pages build and deploy jobs complete and the site is manually inspected.
+
+## Pipeline and preserved implementation
+
+The experimental flow is:
+
+`Cantonese Han text → ToJyutping contextual reading/candidates → project Jyutping/IPA adapter → Ukrainian practical proposal`
+
+The implementation includes separate browser and Python APIs, source spans, candidate readings, lexical tones, IPA, Ukrainian proposal status, unsupported-character handling and abstention. The inherited Mandarin path remains separate; its three Ukrainian systems and CSV data are not Cantonese output mappings.
+
+The Ukrainian output is a proposal, not a validated standard. Syllable spacing is not verified lexical word segmentation. Sentence prosody and tone sandhi are not claimed as implemented. PyCantonese is a research comparator, not an adjudicator.
+
+## Task ledger
+
+| ID | Status | Acceptance evidence still required |
+|---|---|---|
+| YUE-011 — ToJyutping license and current-trie provenance | PARTIAL | Complete later-trie source inventory, pin encoder and historical OpenCC version, and attempt byte-identical rebuild. Existing package/source licenses and notices are recorded. |
+| YUE-012 — Experimental text → IPA → Ukrainian path | DONE_VERIFIED (experimental scope) | No additional engineering acceptance; linguistic validity remains outside this status. |
+| YUE-013 — IPA benchmark protocol/scorer | DONE_VERIFIED (protocol only) | Admit independently annotated gold rows before reporting accuracy. Gold corpus is currently empty. |
+| YUE-014 — Ukrainian practical spelling | PARTIAL | Independent Cantonese phonetic and Ukrainian orthographic review plus native-reader evaluation. |
+| YUE-015 — JS/Python ToJyutping parity | DONE_VERIFIED (six NOT_GOLD fixtures only) | Broader dictionary/corpus parity remains unverified; smoke parity is not accuracy. |
+| YUE-016 — Word segmentation and sentence prosody | PARTIAL | Select a licensed segmenter, test browser payload/CSP/network behavior and cross-runtime source offsets; separately establish prosodic evidence. |
+| YUE-017 — Independent IPA gold | BLOCKED | Rights-cleared speech/text, two qualified independent annotators, declared IPA convention, adjudication and leakage-safe splits. |
+| YUE-018 — Public validated release | BLOCKED | Close independent linguistic acceptance, gold accuracy evidence, trie reproducibility, product acceptance and live deployment/manual QA. |
+
+## Remaining work, in dependency order
+
+1. **Deployment verification:** inspect the push-triggered Pages workflow on the merge SHA; confirm both build and deploy jobs; manually inspect the published page at desktop and mobile widths and record evidence.
+2. **Trie provenance:** inventory exact upstream snapshots and builder/encoder/OpenCC versions; rebuild and compare bytes. If upstream artifacts are unavailable, record the exact missing source and keep this task PARTIAL.
+3. **Independent pronunciation evidence:** obtain rights-cleared data and qualified annotators; adjudicate the target IPA convention; keep source/speaker/session groups isolated across development and held-out sets.
+4. **Ukrainian adaptation review:** have Cantonese and Ukrainian specialists review mappings, followed by native-reader evaluation. Preserve disputed and unsupported forms rather than guessing.
+5. **Segmentation/prosody:** evaluate a licensed browser-compatible segmenter with measured bundle/load cost and exact offset parity. Treat lexical boundaries, sentence prosody and tone sandhi as separate claims.
+6. **Re-run acceptance:** after changes, run the repository's clean-install, data, Python/JS, browser, build, release, benchmark and parity gates on the exact candidate SHA. Do not report benchmark accuracy until gold acceptance is complete.
+
+## Release classification
+
+**Engineering-verified research prototype; not release-ready as a validated transcription service.** Green CI does not establish linguistic accuracy. No independent IPA gold score, specialist sign-off, full current-trie reproducibility, or verified live Pages deployment is claimed here.
+
+## Branch / PR hygiene
+
+- PR #1 is merged. Its implementation branch is preserved.
+- The two research branches previously reconciled into PR #1 remain preserved; no user branch was deleted.
+- This handoff is maintained on a separate documentation branch and should be merged only after its own checks pass.
+
+
+## Post-merge CI incident and repair — 2026-12-18
+
+The first push to `main` triggered Pages deployment successfully ([run 50377876877](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50377876877)). The same merge commit also triggered Quality checks and Research benchmark runner:
+
+- Quality checks [run 50377876992](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50377876992): failed because GitHub-hosted runners could not connect to `github.com:443` during `actions/checkout@v4` in the main verify job and Python 3.13 matrix job. Python 3.10–3.12 matrix jobs succeeded. This is an infrastructure/network failure; a successful rerun on a reachable runner is still required.
+- Research benchmark runner [run 50377876972](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50377876972): its regression test command ran 95 tests, 93 passed and two JS↔Python tests failed because `No module named zhua`. Inspection found that this workflow installed Node dependencies but did not install the local Python package before running `npm test`. The workflow is amended in follow-up PR #2 to install `python[test]` before the cross-runtime tests. This repair requires its own successful CI run after merge.
+- PR #2 also links this handoff from README. It is open pending checks; no claim of merge is made.
+
+The Pages workflow completed successfully, but the public site has not yet passed a manual visual/mobile smoke inspection. Deployment success is not product or linguistic acceptance.

@@ -4,6 +4,10 @@
 
 **Статус: experimental Cantonese text converter is implemented; not release-ready.** The original home page remains the inherited Mandarin converter. A separate Cantonese page at [`cantonese.html`](./cantonese.html) now converts text through ToJyutping primary/candidate readings → project IPA adapter → Ukrainian proposal. It is a research prototype with unresolved data reproducibility, IPA gold, segmentation and expert-validation gates.
 
+## Current execution handoff
+
+The canonical post-merge status, task ledger, deployment-verification boundary and remaining acceptance work are maintained in [Cantonese implementation handoff (2026-12-18)](./docs/audits/current/CANTONESE-POST-MERGE-HANDOFF-2026-12-18.md). The implementation PR #1 is merged into `main`; this does not mean the experimental pipeline is linguistically validated or release-ready.
+
 ## Product target
 
 - Variety: Hong Kong Cantonese.
