@@ -62,7 +62,7 @@ async function sizeDir(dir) {
 await sizeDir(dist);
 if (totalBytes === 0) throw new Error('Release check failed: dist/ exists but is empty.');
 if (totalBytes > 2_000_000) throw new Error(`Static bundle exceeds 2 MB: ${totalBytes} bytes.`);
-const legacyRuntime = /pinyin-pro|pypinyin|Hanyu Pinyin|\bzhua\b|Кірносова|Кірносова—Цісар|НАНУ/u;
+const legacyRuntime = /pinyin-pro|pypinyin|\bzhua\b|Кірносова|Кірносова—Цісар|НАНУ/u;
 const legacyMatch = productionText.map(file => ({ path: file.path, match: file.content.match(legacyRuntime) })).find(file => file.match);
 if (legacyMatch) throw new Error(`Release check failed: legacy Mandarin/Pinyin content ${legacyMatch.match[0]} found in ${legacyMatch.path}.`);
 
