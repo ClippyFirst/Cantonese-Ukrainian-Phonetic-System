@@ -37,7 +37,7 @@ jobs:
       - name: Install pinned project dependencies
         run: npm ci
       - name: Install Python package for cross-runtime regression tests
-        run: python -m pip install -e "python[test,legacy-mandarin]"
+        run: python -m pip install -e "python[test]"
       - name: Run project regression tests
         run: npm test
       - name: Run research benchmark corpus validator regression tests
