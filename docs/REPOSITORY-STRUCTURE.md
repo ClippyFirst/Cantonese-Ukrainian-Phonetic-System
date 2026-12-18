@@ -23,8 +23,8 @@ Python: cantonese_ukrainian.transcribe_cantonese_text() → ToJyutping==3.2.0 �
 
 - mandarin.html and methodology.html — repository-only legacy Mandarin pages; excluded from the production Vite build and public site.
 - src/app/, src/data/, src/generated/ and src/main.js — inherited Pinyin and Mandarin transcription runtime.
-- zh-in-ua.csv and python/src/zhua/ — inherited Mandarin mappings and Python compatibility package.
-- Mandarin-specific tests remain isolated and are not evidence for Cantonese behavior.
+- zh-in-ua.csv and python/src/zhua/ — inherited Mandarin mappings and source-only Python archive; excluded from the Cantonese distribution.
+- Mandarin-specific tests and fixtures are archived under python/legacy_tests/ and are not run by the Cantonese package CI.
 
 Never import legacy Pinyin modules, Mandarin mappings or the three inherited Ukrainian systems into src/cantonese/ or cantonese_ukrainian. Never use Mandarin fixtures as Cantonese gold.
 
