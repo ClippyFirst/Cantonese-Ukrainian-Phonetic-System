@@ -82,3 +82,6 @@ export function mountCantoneseConverter(root = document) {
     });
   });
 }
+
+
+mountCantoneseConverter();
