@@ -62,11 +62,6 @@ class BenchmarkTests(unittest.TestCase):
         row["split"] = []
         gold = {"schema_version": 1, "ipa_convention": "broad-v1", "records": [row]}
         self.assertTrue(any(".split must be one of" in error for error in validate(gold)))
-
-
-if __name__ == "__main__":
-    unittest.main()
-
     def test_score_rejects_non_object_prediction_with_clear_error(self):
         row = base_record()
         gold = {"schema_version": 1, "ipa_convention": "broad-v1", "records": [row]}
@@ -78,3 +73,8 @@ if __name__ == "__main__":
         gold = {"schema_version": 1, "ipa_convention": "broad-v1", "records": [row]}
         with self.assertRaisesRegex(ValueError, "ipa_segmental must be a string"):
             score(gold, {"rec-1": {"ipa_segmental": ["h", "œ", "ŋ"], "tone": "55"}}, "test")
+
+
+
+if __name__ == "__main__":
+    unittest.main()
