@@ -161,7 +161,7 @@ References:
 
 ## End-to-end text implementation — 2026-12-18
 
-The separate experimental browser page is `cantonese.html`; its implementation is `src/cantonese/text-converter.js` and `src/cantonese/text-ui.js`. It uses ToJyutping only to select contextual Jyutping readings/candidates. Every selected syllable then passes through the repository's own Jyutping parser → IPA adapter → IPA-keyed Ukrainian proposal. The UI displays Jyutping, IPA, Ukrainian, candidate readings, per-code-point spans, and unresolved/review statuses. Python exposes the same conceptual operation as `cantonese_ukrainian.transcribe_cantonese_text()`.
+The separate experimental browser page is `cantonese.html`; its implementation is `src/cantonese/text-converter.js` and `src/cantonese/text-ui.js`. It uses ToJyutping to provide an engine-primary Jyutping reading plus alternative candidates; the primary reading is not independently adjudicated. Every selected syllable then passes through the repository's own Jyutping parser → IPA adapter → IPA-keyed Ukrainian proposal. The UI displays Jyutping, IPA, Ukrainian, candidate readings, per-code-point spans, and unresolved/review statuses. Python exposes the same conceptual operation as `cantonese_ukrainian.transcribe_cantonese_text()`.
 
 The first implementation is deliberately conservative: it preserves unknown Han characters, punctuation and non-Han text; retains multiple syllables for a single character; rejects engine/source alignment mismatch; and does not invent a Ukrainian output for unsupported IPA. Its display uses syllable spacing because ToJyutping's character-level API does not expose validated lexical word boundaries. Do not call that output natural orthographic word segmentation.
 
