@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 1,
+  "system": "Cantonese → Ukrainian practical transcription (proposal)",
+  "mappingBoundary": "IPA rime → Ukrainian orthographic rime",
+  "status": "PROPOSAL_NOT_VALIDATED",
+  "ukrainianVowelInventory": [
+    "і /i/",
+    "и /ɪ/",
+    "е /ɛ/",
+    "а /a/",
+    "о /ɔ/",
+    "у /u/"
+  ],
+  "principles": [
+    "Ukrainian has six vowel phonemes /i ɪ ɛ a ɔ u/; vowel length is not contrastive.",
+    "Use nearest Ukrainian vowel category; record every Cantonese distinction neutralized by the practical spelling.",
+    "Offglide /i̯/ is rendered й; offglide /u̯/ is rendered у.",
+    "Front rounded Cantonese vowels /y œ ɵ/ have no direct Ukrainian equivalent and remain REVIEW_REQUIRED."
+  ],
+  "sources": [
+    {
+      "name": "Pompino-Marschall, Steriopolo & Żygis (2017), Ukrainian, Journal of the IPA",
+      "doi": "10.1017/S0025100316000372",
+      "url": "https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/ukrainian/D20ECF62B57E4162670BD938A4B8EA33",
+      "scope": "Six-vowel inventory, non-contrastive vowel length, Ukrainian stop voicing/aspiration and glottal/velar fricative contrasts."
+    },
+    {
+      "name": "LSHK Jyutping scheme",
+      "url": "https://lshk.org/jyutping-scheme/",
+      "scope": "Canonical rime inventory."
+    },
+    {
+      "name": "PyCantonese 5.0.0 IPA adapter",
+      "url": "https://github.com/jacksonllee/pycantonese",
+      "commit": "3d729c01e53f6056cb1c6c527953837e9a106147",
+      "scope": "Broad IPA rime values."
+    }
+  ],
+  "count": 60,
+  "rows": [
+    {
+      "ipa": "aː",
+      "jyutpingFinal": "aa",
+      "ukrainian": "а",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а)."
+      ]
+    },
+    {
+      "ipa": "aːp̚",
+      "jyutpingFinal": "aap",
+      "ukrainian": "ап",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а)."
+      ]
+    },
+    {
+      "ipa": "aːt̚",
+      "jyutpingFinal": "aat",
+      "ukrainian": "ат",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а)."
+      ]
+    },
+    {
+      "ipa": "aːk̚",
+      "jyutpingFinal": "aak",
+      "ukrainian": "ак",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а)."
+      ]
+    },
+    {
+      "ipa": "aːm",
+      "jyutpingFinal": "aam",
+      "ukrainian": "ам",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а)."
+      ]
+    },
+    {
+      "ipa": "aːn",
+      "jyutpingFinal": "aan",
+      "ukrainian": "ан",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а)."
+      ]
+    },
+    {
+      "ipa": "aːŋ",
+      "jyutpingFinal": "aang",
+      "ukrainian": "анг",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а).",
+        "Velar nasal approximated by conventional digraph нг; reader interpretation requires evaluation."
+      ]
+    },
+    {
+      "ipa": "aːi",
+      "jyutpingFinal": "aai",
+      "ukrainian": "ай",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а).",
+        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation."
+      ]
+    },
+    {
+      "ipa": "aːu",
+      "jyutpingFinal": "aau",
+      "ukrainian": "ау",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а).",
+        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation."
+      ]
+    },
+    {
+      "ipa": "ɐ",
+      "jyutpingFinal": "a",
+      "ukrainian": "а",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а)."
+      ]
+    },
+    {
+      "ipa": "ɐp̚",
+      "jyutpingFinal": "ap",
+      "ukrainian": "ап",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а)."
+      ]
+    },
+    {
+      "ipa": "ɐt̚",
+      "jyutpingFinal": "at",
+      "ukrainian": "ат",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а)."
+      ]
+    },
+    {
+      "ipa": "ɐk̚",
+      "jyutpingFinal": "ak",
+      "ukrainian": "ак",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а)."
+      ]
+    },
+    {
+      "ipa": "ɐm",
+      "jyutpingFinal": "am",
+      "ukrainian": "ам",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а)."
+      ]
+    },
+    {
+      "ipa": "ɐn",
+      "jyutpingFinal": "an",
+      "ukrainian": "ан",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а)."
+      ]
+    },
+    {
+      "ipa": "ɐŋ",
+      "jyutpingFinal": "ang",
+      "ukrainian": "анг",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а).",
+        "Velar nasal approximated by conventional digraph нг; reader interpretation requires evaluation."
+      ]
+    },
+    {
+      "ipa": "ɐi",
+      "jyutpingFinal": "ai",
+      "ukrainian": "ай",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а).",
+        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation."
+      ]
+    },
+    {
+      "ipa": "ɐu",
+      "jyutpingFinal": "au",
+      "ukrainian": "ау",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Cantonese vowel length/centralization not distinguished in Ukrainian spelling (а).",
+        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation."
+      ]
+    },
+    {
+      "ipa": "i",
+      "jyutpingFinal": "i",
+      "ukrainian": "і",
+      "status": "PROPOSED",
+      "neutralizes": []
+    },
+    {
+      "ipa": "ip̚",
+      "jyutpingFinal": "ip",
+      "ukrainian": "іп",
+      "status": "PROPOSED",
+      "neutralizes": []
+    },
+    {
+      "ipa": "it̚",
+      "jyutpingFinal": "it",
+      "ukrainian": "іт",
+      "status": "PROPOSED",
+      "neutralizes": []
+    },
+    {
+      "ipa": "ɪk̚",
+      "jyutpingFinal": "ik",
+      "ukrainian": "ик",
+      "status": "PROPOSED",
+      "neutralizes": []
+    },
+    {
+      "ipa": "im",
+      "jyutpingFinal": "im",
+      "ukrainian": "ім",
+      "status": "PROPOSED",
+      "neutralizes": []
+    },
+    {
+      "ipa": "in",
+      "jyutpingFinal": "in",
+      "ukrainian": "ін",
+      "status": "PROPOSED",
+      "neutralizes": []
+    },
+    {
+      "ipa": "ɪŋ",
+      "jyutpingFinal": "ing",
+      "ukrainian": "инг",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Velar nasal approximated by conventional digraph нг; reader interpretation requires evaluation."
+      ]
+    },
+    {
+      "ipa": "iu",
+      "jyutpingFinal": "iu",
+      "ukrainian": "іу",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation."
+      ]
+    },
+    {
+      "ipa": "u",
+      "jyutpingFinal": "u",
+      "ukrainian": "у",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel quality difference not distinguished (у)."
+      ]
+    },
+    {
+      "ipa": "up̚",
+      "jyutpingFinal": "up",
+      "ukrainian": "уп",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel quality difference not distinguished (у)."
+      ]
+    },
+    {
+      "ipa": "ut̚",
+      "jyutpingFinal": "ut",
+      "ukrainian": "ут",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel quality difference not distinguished (у)."
+      ]
+    },
+    {
+      "ipa": "ʊk̚",
+      "jyutpingFinal": "uk",
+      "ukrainian": "ук",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel quality difference not distinguished (у)."
+      ]
+    },
+    {
+      "ipa": "um",
+      "jyutpingFinal": "um",
+      "ukrainian": "ум",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel quality difference not distinguished (у)."
+      ]
+    },
+    {
+      "ipa": "un",
+      "jyutpingFinal": "un",
+      "ukrainian": "ун",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel quality difference not distinguished (у)."
+      ]
+    },
+    {
+      "ipa": "ʊŋ",
+      "jyutpingFinal": "ung",
+      "ukrainian": "унг",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Cantonese vowel quality difference not distinguished (у).",
+        "Velar nasal approximated by conventional digraph нг; reader interpretation requires evaluation."
+      ]
+    },
+    {
+      "ipa": "uy",
+      "jyutpingFinal": "ui",
+      "ukrainian": "ій",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Front roundedness neutralized against Ukrainian і.",
+        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation."
+      ]
+    },
+    {
+      "ipa": "ɛ",
+      "jyutpingFinal": "e",
+      "ukrainian": "е",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (е)."
+      ]
+    },
+    {
+      "ipa": "ɛp̚",
+      "jyutpingFinal": "ep",
+      "ukrainian": "еп",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (е)."
+      ]
+    },
+    {
+      "ipa": "ɛt̚",
+      "jyutpingFinal": "et",
+      "ukrainian": "ет",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (е)."
+      ]
+    },
+    {
+      "ipa": "ɛk̚",
+      "jyutpingFinal": "ek",
+      "ukrainian": "ек",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (е)."
+      ]
+    },
+    {
+      "ipa": "ɛm",
+      "jyutpingFinal": "em",
+      "ukrainian": "ем",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (е)."
+      ]
+    },
+    {
+      "ipa": "ɛn",
+      "jyutpingFinal": "en",
+      "ukrainian": "ен",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (е)."
+      ]
+    },
+    {
+      "ipa": "ɛŋ",
+      "jyutpingFinal": "eng",
+      "ukrainian": "енг",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (е).",
+        "Velar nasal approximated by conventional digraph нг; reader interpretation requires evaluation."
+      ]
+    },
+    {
+      "ipa": "ei",
+      "jyutpingFinal": "ei",
+      "ukrainian": "ей",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (е).",
+        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation."
+      ]
+    },
+    {
+      "ipa": "ɛu",
+      "jyutpingFinal": "eu",
+      "ukrainian": "еу",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (е).",
+        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation."
+      ]
+    },
+    {
+      "ipa": "ɵt̚",
+      "jyutpingFinal": "eot",
+      "ukrainian": "ит",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Central rounding/height approximated by Ukrainian и."
+      ]
+    },
+    {
+      "ipa": "ɵn",
+      "jyutpingFinal": "eon",
+      "ukrainian": "ин",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Central rounding/height approximated by Ukrainian и."
+      ]
+    },
+    {
+      "ipa": "ɵy",
+      "jyutpingFinal": "eoi",
+      "ukrainian": "ій",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Front roundedness neutralized against Ukrainian і.",
+        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation."
+      ]
+    },
+    {
+      "ipa": "œ",
+      "jyutpingFinal": "oe",
+      "ukrainian": "е",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Front roundedness neutralized against Ukrainian е."
+      ]
+    },
+    {
+      "ipa": "œt̚",
+      "jyutpingFinal": "oet",
+      "ukrainian": "ет",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Front roundedness neutralized against Ukrainian е."
+      ]
+    },
+    {
+      "ipa": "œk̚",
+      "jyutpingFinal": "oek",
+      "ukrainian": "ек",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Front roundedness neutralized against Ukrainian е."
+      ]
+    },
+    {
+      "ipa": "œŋ",
+      "jyutpingFinal": "oeng",
+      "ukrainian": "енг",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Front roundedness neutralized against Ukrainian е.",
+        "Velar nasal approximated by conventional digraph нг; reader interpretation requires evaluation."
+      ]
+    },
+    {
+      "ipa": "ɔ",
+      "jyutpingFinal": "o",
+      "ukrainian": "о",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (о)."
+      ]
+    },
+    {
+      "ipa": "ɔt̚",
+      "jyutpingFinal": "ot",
+      "ukrainian": "от",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (о)."
+      ]
+    },
+    {
+      "ipa": "ɔk̚",
+      "jyutpingFinal": "ok",
+      "ukrainian": "ок",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (о)."
+      ]
+    },
+    {
+      "ipa": "ɔn",
+      "jyutpingFinal": "on",
+      "ukrainian": "он",
+      "status": "PROPOSED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (о)."
+      ]
+    },
+    {
+      "ipa": "ɔŋ",
+      "jyutpingFinal": "ong",
+      "ukrainian": "онг",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (о).",
+        "Velar nasal approximated by conventional digraph нг; reader interpretation requires evaluation."
+      ]
+    },
+    {
+      "ipa": "ɔy",
+      "jyutpingFinal": "oi",
+      "ukrainian": "ій",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Front roundedness neutralized against Ukrainian і.",
+        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation."
+      ]
+    },
+    {
+      "ipa": "ou",
+      "jyutpingFinal": "ou",
+      "ukrainian": "оу",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Cantonese vowel height difference not distinguished (о).",
+        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation."
+      ]
+    },
+    {
+      "ipa": "y",
+      "jyutpingFinal": "yu",
+      "ukrainian": "і",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Front roundedness neutralized against Ukrainian і."
+      ]
+    },
+    {
+      "ipa": "yt̚",
+      "jyutpingFinal": "yut",
+      "ukrainian": "іт",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Front roundedness neutralized against Ukrainian і."
+      ]
+    },
+    {
+      "ipa": "yn",
+      "jyutpingFinal": "yun",
+      "ukrainian": "ін",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Front roundedness neutralized against Ukrainian і."
+      ]
+    }
+  ],
+  "syllabicNasals": [
+    {
+      "ipa": "m̩",
+      "ukrainian": "м",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Syllabicity is not represented in Ukrainian orthography."
+      ]
+    },
+    {
+      "ipa": "ŋ̍",
+      "ukrainian": "нг",
+      "status": "REVIEW_REQUIRED",
+      "neutralizes": [
+        "Syllabicity and velar place are approximated by the digraph нг; reader interpretation requires evaluation."
+      ]
+    }
+  ]
+}

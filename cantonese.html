@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none';">
+  <meta name="description" content="Експериментальний конвертер гонконгської кантонської: Jyutping, IPA та українська практична пропозиція.">
+  <title>Кантонська → IPA → українська</title>
+  <link rel="stylesheet" href="./src/styles/main.css">
+  <link rel="stylesheet" href="./src/styles/redesign.css">
+  <link rel="stylesheet" href="./src/styles/cantonese.css">
+</head>
+<body>
+  <main class="page-shell cantonese-shell">
+    <header class="site-header">
+      <div class="topline">
+        <a class="brand brand-link" href="./index.html"><span class="brand-mark" aria-hidden="true">粵</span><span>КИТАЙСЬКА / УКРАЇНСЬКА</span></a>
+        <nav class="site-nav" aria-label="Основна навігація"><a href="./index.html">Мандаринська</a><a href="./methodology.html">Методика</a></nav>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Дослідницький конвертер · Гонконгська кантонська</p>
+          <h1>Кантонська вимова, <em>через IPA.</em></h1>
+          <p class="subtitle">Основне читання ToJyutping + альтернативи → структурований IPA → українська практична пропозиція. Працює локально у браузері.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="workspace" aria-labelledby="cantonese-input-heading">
+      <div class="workspace-bar">
+        <div class="section-title"><span class="section-number">A</span><div><p class="section-kicker">Вхід</p><h2 id="cantonese-input-heading">Текст кантонською</h2></div></div>
+        <span id="cantonese-count" class="character-count">0 символів</span>
+      </div>
+      <label class="sr-only" for="cantonese-input">Введіть текст гонконгською кантонською</label>
+      <textarea id="cantonese-input" rows="6" placeholder="例如：香港人講廣東話。"></textarea>
+      <div class="cantonese-actions">
+        <button id="cantonese-convert" class="button button-primary" type="button">Перетворити</button>
+        <button id="cantonese-example" class="button button-secondary" type="button">Приклад</button>
+        <button id="cantonese-clear" class="button button-secondary" type="button">Очистити</button>
+      </div>
+    </section>
+
+    <section id="cantonese-results" class="results cantonese-results" hidden aria-live="polite">
+      <div class="results-bar"><div class="section-title"><span class="section-number">B</span><div><p class="section-kicker">Вихід</p><h2>Результат перетворення</h2></div></div><span class="results-note">Проміжні форми збережено</span></div>
+      <article class="result-card"><div class="result-meta"><span class="result-index">01</span><div><h3>LSHK Jyutping</h3><p>Основне читання рушія; альтернативи наведено в розборі символів</p></div><button class="copy-button" data-cantonese-copy="#cantonese-jyutping" type="button">Копіювати</button></div><p id="cantonese-jyutping" class="result-value"></p></article>
+      <article class="result-card"><div class="result-meta"><span class="result-index">02</span><div><h3>IPA</h3><p>Широка конвенція Matthews &amp; Yip (2011), адаптована в рушії проєкту; тон збережено окремо</p></div><button class="copy-button" data-cantonese-copy="#cantonese-ipa" type="button">Копіювати</button></div><p id="cantonese-ipa" class="result-value" lang="und-fonipa"></p></article>
+      <article class="result-card"><div class="result-meta"><span class="result-index">03</span><div><h3>Українська практична транскрипція</h3><p>Проєктна пропозиція; не затверджений нормативний стандарт</p></div><button class="copy-button" data-cantonese-copy="#cantonese-ukrainian" type="button">Копіювати</button></div><p id="cantonese-ukrainian" class="result-value"></p></article>
+      <p id="cantonese-engine" class="cantonese-meta"></p>
+      <p id="cantonese-policy" class="cantonese-meta"></p>
+      <div class="cantonese-issues"><h3>Невирішені фрагменти та застереження</h3><ul id="cantonese-issues"></ul></div>
+      <details class="cantonese-details"><summary>Показати розбір кожного символу</summary><div class="cantonese-table-wrap"><table><thead><tr><th>Code-point span</th><th>UTF-16 span</th><th>Символ</th><th>Jyutping</th><th>Кандидати</th><th>IPA</th><th>Лексичний тон</th><th>Українська</th><th>Статус</th></tr></thead><tbody id="cantonese-token-rows"></tbody></table></div></details>
+    </section>
+    <section class="cantonese-notice"><strong>Обмеження поточної версії.</strong> ToJyutping 3.1.1 у браузері обирає основне читання та повертає альтернативи; це не незалежна ад’юдикація й не повноцінний контекстний сегментатор слів. Використано ToJyutping 3.1.1 (BSD-2-Clause) та відомі джерела Rime (CC BY 4.0); точний відтворюваний build chain для поточного trie ще не підтверджено. Атрибуцію та умови ліцензій наведено в <a href="./THIRD_PARTY_NOTICES.md">повідомленнях про сторонні компоненти</a>. Вихід показує межі складів, а не перевірені лексичні межі слів. IPA — широка конвенція, не вузька транскрипція конкретного мовця. Українські відповідники мають статус PROPOSED / REVIEW_REQUIRED. Не використовувати для академічної цитати без незалежної перевірки.
+    </section>
+    <footer class="site-footer"><div><strong>Кантонська → IPA → українська</strong><span>Дослідницький компонент, відокремлений від мандаринського конвертера.</span></div><div><a href="https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System">Репозиторій і дослідження</a> · <a href="./THIRD_PARTY_NOTICES.md">Ліцензії та атрибуція</a></div></footer>
+  </main>
+  <script type="module" src="./src/cantonese/text-ui.js"></script>
+</body>
+</html>

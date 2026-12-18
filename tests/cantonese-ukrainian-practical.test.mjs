@@ -1,0 +1,69 @@
+import assert from "node:assert/strict";
+import { jyutpingSyllableToIpa } from "../src/cantonese/jyutping-ipa.js";
+import { transcribeIpaSyllable, transcribeJyutpingSyllable, ukrainianRimeProposalCount } from "../src/cantonese/ukrainian-practical.js";
+import rimeProposal from "../data/cantonese/ukrainian-rime-proposal.json" with { type: "json" };
+import onsetProposal from "../data/cantonese/ukrainian-onset-proposal.json" with { type: "json" };
+
+assert.equal(ukrainianRimeProposalCount, 60);
+assert.equal(rimeProposal.rows.length, 60);
+
+for (const row of rimeProposal.rows) {
+  const token = jyutpingSyllableToIpa(row.jyutpingFinal + "1");
+  const result = transcribeIpaSyllable({ onsetIpa: token.onsetIpa, rimeIpa: token.rimeIpa, lexicalTone: token.lexicalTone });
+  assert.equal(result.output, row.ukrainian, `Ukrainian rime mismatch for ${row.jyutpingFinal}`);
+  const bridged = transcribeJyutpingSyllable(row.jyutpingFinal + "1");
+  assert.equal(bridged.ipa, token.ipa, `Bridge IPA mismatch for ${row.jyutpingFinal}`);
+  assert.equal(bridged.ukrainian.output, row.ukrainian, `Bridge Ukrainian mismatch for ${row.jyutpingFinal}`);
+}
+
+const consonants = [
+  ["p", "aː", "па"],
+  ["pʰ", "aː", "пха"],
+  ["t", "aː", "та"],
+  ["tʰ", "aː", "тха"],
+  ["k", "aː", "ка"],
+  ["kʰ", "aː", "кха"],
+  ["kʷ", "aː", "ква"],
+  ["kʷʰ", "aː", "квха"],
+  ["ts", "aː", "ца"],
+  ["tsʰ", "aː", "цха"],
+  ["h", "aː", "га"],
+  ["x", "aː", "ха"],
+  ["ŋ", "aː", "нга"],
+  ["ɡ", "aː", "ґа"],
+  ["tɕ", "aː", "ча"],
+  ["tʃ", "aː", "ча"],
+  ["d͡z", "aː", "дза"],
+  ["d͡ʒ", "aː", "джа"]
+];
+for (const [onsetIpa, rimeIpa, expected] of consonants) {
+  assert.equal(transcribeIpaSyllable({ onsetIpa, rimeIpa }).output, expected);
+}
+
+for (const row of onsetProposal.rows) {
+  assert.equal(transcribeIpaSyllable({ onsetIpa: row.ipa, rimeIpa: "aː" }).output, row.ukrainian + "а", `Onset mapping mismatch for ${row.ipa}`);
+}
+
+const tone = transcribeIpaSyllable({ onsetIpa: "ts", rimeIpa: "aː", lexicalTone: 2 });
+assert.equal(tone.output, "ца");
+assert.equal(tone.lexicalTone, 2);
+assert.equal(tone.tonePolicy, "lexical-tone-retained-as-metadata; omitted-from-orthographic-output");
+
+assert.equal(transcribeIpaSyllable({ onsetIpa: "q", rimeIpa: "aː" }).status, "UNSUPPORTED");
+assert.equal(transcribeIpaSyllable({ onsetIpa: "", rimeIpa: "unknown" }).status, "UNSUPPORTED");
+assert.equal(transcribeIpaSyllable({ rimeIpa: "m̩" }).output, "м");
+assert.equal(transcribeIpaSyllable({ rimeIpa: "ŋ̍" }).output, "нг");
+assert.equal(transcribeIpaSyllable({ onsetIpa: "tsʰ", rimeIpa: "aː" }).status, "REVIEW_REQUIRED");
+
+console.log("Ukrainian Cantonese IPA-to-practical proposal tests passed.");
+
+
+const endToEnd = transcribeJyutpingSyllable("zi1");
+assert.equal(endToEnd.jyutping, "zi1");
+assert.equal(endToEnd.ipa, "tsi55");
+assert.equal(endToEnd.ukrainian.output, "ці");
+assert.equal(endToEnd.ukrainian.lexicalTone, 1);
+assert.equal(endToEnd.pipeline, "jyutping-to-ipa-to-ukrainian-practical-v1");
+assert.equal(transcribeJyutpingSyllable("soei2").ukrainian.status, "UNSUPPORTED");
+
+console.log("End-to-end Jyutping -> IPA -> Ukrainian syllable bridge tests passed.");

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "purpose": "Non-gold smoke fixtures for raw engine-output capture only. These rows MUST NOT be scored as accuracy evidence.",
+  "fixtures": [
+    {
+      "id": "pycantonese-daan-isolated",
+      "text": "蛋",
+      "gold_status": "NOT_GOLD",
+      "note": "PyCantonese documentation example; isolated lexical reading is engine output, not benchmark truth."
+    },
+    {
+      "id": "pycantonese-daan-cake",
+      "text": "蛋糕",
+      "gold_status": "NOT_GOLD",
+      "note": "PyCantonese documentation example for changed-tone context; not independently adjudicated."
+    },
+    {
+      "id": "tojyutping-homograph-context",
+      "text": "上堂終於講到分數",
+      "gold_status": "NOT_GOLD",
+      "note": "ToJyutping README documents multiple phrase/readings; no intended interpretation is selected here."
+    },
+    {
+      "id": "tojyutping-customization-example",
+      "text": "好學生",
+      "gold_status": "NOT_GOLD",
+      "note": "ToJyutping README uses this to illustrate phrase override/fallback behavior."
+    },
+    {
+      "id": "common-hk-cantonese",
+      "text": "香港人講廣東話。",
+      "gold_status": "NOT_GOLD",
+      "note": "Documented common sentence; used only to smoke-test ordinary output and punctuation."
+    },
+    {
+      "id": "unknown-character-and-punctuation",
+      "text": "𠮷，。",
+      "gold_status": "NOT_GOLD",
+      "note": "Unknown-character and punctuation abstention probe; engine behavior is recorded without a correctness label."
+    }
+  ]
+}

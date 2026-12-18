@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none';" />
+    <meta name="description" content="Китайський текст → Hanyu Pinyin і три українські системи транскрипції." />
+    <title>中文 / УКРАЇНСЬКА</title>
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <link rel="stylesheet" href="./src/styles/redesign.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <div class="topline">
+          <a class="brand brand-link" href="./index.html" aria-label="На головну сторінку">
+            <span class="brand-mark" aria-hidden="true">中</span>
+            <span>中文 / УКРАЇНСЬКА</span>
+          </a>
+          <div class="topline-actions">
+            <nav class="site-nav" aria-label="Основна навігація">
+              <a href="./index.html" aria-current="page">Конвертер</a>
+              <a href="./methodology.html">Методики</a>
+            </nav>
+            <span class="local-badge"><i aria-hidden="true"></i> працює локально</span>
+          </div>
+        </div>
+        <div class="hero">
+          
+          <div>
+            <p class="eyebrow">Транскрипційний інструмент</p>
+            <h1>&#x41A;итайський текст, <em>українська передача вимови.</em></h1>
+            <p class="subtitle">Введіть китайський текст, щоб отримати його запис системою Hanyu Pinyin і результати за трьома українськими системами транскрипції. Усе обробляється локально.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="workspace" aria-labelledby="input-heading">
+        <div class="workspace-bar">
+          <div class="section-title">
+            <span class="section-number">A</span>
+            <div><p class="section-kicker">Вхід</p><h2 id="input-heading">Китайський текст</h2></div>
+          </div>
+          <span id="character-count" class="character-count">0 символів</span>
+        </div>
+
+        <label class="sr-only" for="source-input">Введіть китайський текст</label>
+        <div class="input-frame">
+          <span class="input-corner input-corner-tl" aria-hidden="true"></span>
+          <span class="input-corner input-corner-br" aria-hidden="true"></span>
+          <textarea id="source-input" rows="7" spellcheck="false" placeholder="例如：你好，世界！"></textarea>
+          <div class="input-hint"><span>Текст Unicode</span><span>локальна обробка</span></div>
+        </div>
+
+        <div class="control-deck" aria-label="Параметри перетворення">
+          <div class="control-cell script-cell">
+            <span class="control-label">Письмо</span>
+            <div class="segmented" role="radiogroup" aria-label="Режим письма">
+              <label><input id="script-auto" type="radio" name="script-choice" value="auto" checked /><span>Авто</span></label>
+              <label><input id="script-simplified" type="radio" name="script-choice" value="simplified" /><span>简 Спрощ.</span></label>
+              <label><input id="script-traditional" type="radio" name="script-choice" value="traditional" /><span>繁 Трад.</span></label>
+            </div>
+            <select id="script-mode" class="sr-only" aria-hidden="true" tabindex="-1">
+              <option value="auto">Авто</option><option value="simplified">Спрощене письмо</option><option value="traditional">Традиційне письмо</option>
+            </select>
+          </div>
+          <div class="control-cell">
+            <span class="control-label">Відображення</span>
+            <label class="switch-row"><input id="show-pinyin-tones" type="checkbox" checked aria-describedby="tones-help" /><span class="switch" aria-hidden="true"></span><span>Тони Pinyin</span></label>
+            <label class="switch-row"><input id="show-ukrainian-tones" type="checkbox" checked aria-describedby="tones-help" /><span class="switch" aria-hidden="true"></span><span>Тони в українському записі</span></label>
+            <p id="tones-help" class="control-help">Тонові позначки можна вмикати окремо для латинського та українського запису.</p>
+          </div>
+          <div class="speech-cell">
+            <button id="speak-button" class="button button-speech" type="button" aria-pressed="false">Прослухати</button>
+            <p id="speech-note">Стандартна вимова китайської мови путунхуа · голос браузера або операційної системи</p>
+          </div>
+          <div class="action-cell">
+            <button id="example-button" class="button button-primary" type="button"><span>Приклад</span><b aria-hidden="true">↗</b></button>
+            <button id="clear-button" class="button button-secondary" type="button">Очистити</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="empty-state" class="empty-state" aria-live="polite">
+        <div class="empty-glyph" aria-hidden="true">中</div>
+        <div><strong>Тут з’являться результати.</strong><span>Вставте китайський текст або завантажте приклад, щоб почати.</span></div>
+        <span class="empty-rule" aria-hidden="true"></span>
+      </section>
+
+      <section id="results" class="results" aria-labelledby="results-heading" hidden>
+        <div class="results-bar">
+          <div class="section-title"><span class="section-number">B</span><div><p class="section-kicker">Вихід</p><h2 id="results-heading">Результати</h2></div></div>
+          <p class="results-note">Одне читання · п’ять представлень</p>
+        </div>
+        <div class="pinyin-panel result-card">
+          <div class="result-meta"><span class="result-index">01</span><div><h3>Hanyu Pinyin</h3><p>Латинський запис вимови китайської мови путунхуа</p></div><button class="copy-button" type="button" data-copy-target="result-pinyin">Копіювати</button></div>
+          <p id="result-pinyin" class="result-value result-pinyin" lang="zh-Latn"></p>
+          <span class="tone-key">Hanyu Pinyin</span>
+        </div>
+        <div class="ipa-panel result-card">
+          <div class="result-meta"><span class="result-index">02</span><div><h3>IPA</h3><p>Міжнародна фонетична абетка (IPA) — система запису звуків мовлення</p></div><button class="copy-button" type="button" data-copy-target="result-ipa">Копіювати</button></div>
+          <p id="result-ipa" class="result-value result-ipa" lang="und-fonipa"></p>
+          <div class="ipa-explanation"><strong>Що таке IPA?</strong><p>Міжнародна фонетична абетка (International Phonetic Alphabet, IPA) — стандартизована система символів для запису звуків мовлення. Тут використано <strong>широку практичну транскрипцію путунхуа</strong>, а не вузький запис вимови конкретного мовця. Частина голосних і ковзних звуків передається за обраною конвенцією; окремі реалізації залежать від контексту й мовця.</p><div class="ipa-tones"><strong>Як читати тони?</strong><span><b>˥</b> — високий рівний тон (1-й тон). <b>˧˥</b> — висхідний тон (2-й тон). <b>˨˩˦</b> — умовний контур 3-го тону в ізольованій / цитатній формі. <b>˥˩</b> — спадний тон (4-й тон).</span><em>Наприклад, <b>nǐ</b> можна подати як <b>ni˨˩˦</b> у цитатному описі. У поточній версії нейтральний тон не отримує фіксованого контуру: його висота залежить від контексту. Тонові сандхі та повна вимова в потоці мовлення не моделюються.</em></div><p>IPA не є перекладом і не замінює українських систем практичної транскрипції. Використовуйте цей результат як орієнтир для порівняння звукових відповідників, а для вузької фонетичної або наукової транскрипції звіряйтеся з профільним джерелом.</p></div>
+        </div>
+        <div class="ukrainian-grid">
+          <article class="result-card"><div class="result-meta"><span class="result-index">03</span><div class="result-heading"><h3>Кірносова 2009</h3><button class="info-tip" type="button" aria-label="Довідка: Кірносова 2009" aria-describedby="tip-kirnosova"><span aria-hidden="true">i</span><span id="tip-kirnosova" class="info-popover" role="tooltip"><strong>Засади транскрибування китайської лексики українською мовою</strong><small>Надія Кірносова · 2009</small><span>Праця про принципи уніфікації української передачі китайської лексики, зокрема власних імен, географічних назв і реалій.</span><em>«Сходознавство», № 45–46, с. 38–57.</em></span></button><p>Українська система</p></div><button class="copy-button" type="button" data-copy-target="result-kirnosova">Копіювати</button></div><p id="result-kirnosova" class="result-value" lang="uk"></p></article>
+          <article class="result-card"><div class="result-meta"><span class="result-index">04</span><div class="result-heading"><h3>Кірносова—Цісар 2019</h3><button class="info-tip" type="button" aria-label="Довідка: Кірносова—Цісар 2019" aria-describedby="tip-kirnosova-tsisar"><span aria-hidden="true">i</span><span id="tip-kirnosova-tsisar" class="info-popover" role="tooltip"><strong>Українська практична транскрипція китайської мови</strong><small>Надія Кірносова · Наталія Цісар · 2019</small><span>Проєкт практичної транскрипції для українського читача, побудований з урахуванням фонетичних та артикуляційних особливостей української мови.</span><em>Тези «Вихідні положення транскрипції з китайської мови на українську».</em></span></button><p>Українська система</p></div><button class="copy-button" type="button" data-copy-target="result-kirnosova-tsisar">Копіювати</button></div><p id="result-kirnosova-tsisar" class="result-value" lang="uk"></p></article>
+          <article class="result-card"><div class="result-meta"><span class="result-index">05</span><div class="result-heading"><h3>АСТКС ІС НАН України · 2019</h3><button class="info-tip" type="button" aria-label="Довідка: АСТКС ІС НАН України 2019" aria-describedby="tip-nanu"><span aria-hidden="true">i</span><span id="tip-nanu" class="info-popover" role="tooltip"><strong>Академічна система транскрибування китайських слів та власних назв українською мовою</strong><small>Інститут сходознавства ім. А. Ю. Кримського НАН України · 2019</small><span>Система для уніфікованої передачі китайських слів і власних назв українською мовою у викладанні, наукових публікаціях, медіа та офіційному вжитку.</span><span>За основу взято систему І. К. Чирка; референтну таблицю складів і супутні правила підготувала Є. В. Гобова.</span><em>Затверджено 26 червня 2019 р., протокол № 4.</em></span></button><p>Українська система</p></div><button class="copy-button" type="button" data-copy-target="result-nanu">Копіювати</button></div><p id="result-nanu" class="result-value" lang="uk"></p></article>
+        </div>
+      </section>
+
+      <section id="issue-state" class="issue-state" aria-live="polite" hidden>
+        <span class="issue-symbol" aria-hidden="true">!</span><div><strong>Зверніть увагу</strong><p id="issue-text"></p></div>
+      </section>
+
+      <section class="feedback-panel" aria-labelledby="feedback-heading">
+        <div class="feedback-copy"><p class="section-kicker">Зворотний зв’язок</p><h2 id="feedback-heading">Помітили неточність або маєте пропозиції?</h2><p>Напишіть у GitHub Issues — там можна повідомити про помилку в транскрипції, запропонувати покращення або поставити запитання.</p></div>
+        <a class="feedback-link" href="https://github.com/ClippyFirst/chinese-for-ukrainians/issues/new" target="_blank" rel="noreferrer">Відкрити GitHub Issue <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <footer class="site-footer" aria-label="Відомості про проєкт">
+        <div>
+          <strong>中文 / УКРАЇНСЬКА</strong>
+          <span>Інструмент для передачі китайського тексту українською мовою та порівняння транскрипційних систем.</span>
+        </div>
+        <div>
+          <span>© 2026 Vitalii Tkachuk · Всі права застережено</span>
+          <span><a href="https://github.com/ClippyFirst" target="_blank" rel="noreferrer">Автор: ClippyFirst</a> · <a href="https://github.com/ClippyFirst/chinese-for-ukrainians" target="_blank" rel="noreferrer">GitHub</a></span>
+          <span><a href="./cantonese.html">Кантонська (експериментальна)</a> · <a href="./THIRD_PARTY_NOTICES.md">Ліцензії сторонніх компонентів</a></span>
+        </div>
+      </footer>
+      <p id="live-region" class="sr-only" aria-live="polite"></p>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

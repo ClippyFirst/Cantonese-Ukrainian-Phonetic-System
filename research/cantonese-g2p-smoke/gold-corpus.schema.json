@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/research/cantonese-g2p-smoke/gold-corpus.schema.json",
+  "title": "Cantonese contextual G2P gold corpus document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "corpus_id",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "corpus_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "$anchor": "record",
+      "title": "Cantonese contextual G2P annotation record",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "context",
+        "interpretation",
+        "language_variant",
+        "split",
+        "status",
+        "source",
+        "annotations"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,79}$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language_variant": {
+          "const": "yue-HK"
+        },
+        "split": {
+          "enum": [
+            "train",
+            "validation",
+            "test",
+            "challenge"
+          ]
+        },
+        "status": {
+          "enum": [
+            "DRAFT",
+            "PROVISIONAL",
+            "ADJUDICATED"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_id",
+            "kind",
+            "citation",
+            "locator",
+            "license",
+            "redistribution",
+            "leakage_groups"
+          ],
+          "properties": {
+            "source_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "enum": [
+                "recorded_audio",
+                "published_corpus",
+                "native_speaker_elicitation",
+                "lexicographic_reference"
+              ]
+            },
+            "citation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1
+            },
+            "redistribution": {
+              "enum": [
+                "allowed_with_attribution",
+                "restricted",
+                "permission_required",
+                "not_redistributable"
+              ]
+            },
+            "artifact_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "leakage_groups": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "annotator_id",
+              "jyutping",
+              "segmentation"
+            ],
+            "properties": {
+              "annotator_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "jyutping": {
+                "type": "string",
+                "minLength": 1
+              },
+              "segmentation": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "adjudication": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "adjudicator_id",
+            "rationale",
+            "jyutping",
+            "ipa",
+            "ipa_convention"
+          ],
+          "properties": {
+            "adjudicator_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            },
+            "jyutping": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ipa": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ipa_convention": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ADJUDICATED"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "adjudication"
+            ],
+            "properties": {
+              "annotations": {
+                "minItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "DRAFT",
+                  "PROVISIONAL"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "adjudication"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "dialect": "Hong Kong Cantonese",
+  "romanization": "LSHK Jyutping",
+  "ipaConvention": "Broad segmental convention based on Matthews & Yip (2011: 461–463), following PyCantonese 5.0.0",
+  "sources": [
+    {
+      "name": "LSHK Jyutping Cantonese Romanization Scheme",
+      "url": "https://lshk.org/jyutping-scheme/",
+      "scope": "Official onset, nucleus, coda, syllabic nasal and tone inventory; notes 2018 addition of rimes a and oet."
+    },
+    {
+      "name": "LSHK Jyutping Table",
+      "url": "https://github.com/lshk-org/jyutping-table",
+      "commit": "dad2dd6d6f02fc51138ecc6818f7b38eba5c2ad3",
+      "blob": "522f41701dd10c4da08d82923ef7ae40d14b9ffb",
+      "license": "CC BY 4.0",
+      "scope": "Character-table attestation check only."
+    },
+    {
+      "name": "PyCantonese 5.0.0 IPA adapter",
+      "url": "https://github.com/jacksonllee/pycantonese",
+      "commit": "3d729c01e53f6056cb1c6c527953837e9a106147",
+      "license": "MIT",
+      "scope": "Inspectable Jyutping-to-IPA mapping; based on Matthews & Yip (2011: 461–463)."
+    }
+  ],
+  "count": 60,
+  "rimes": [
+    {
+      "jyutpingFinal": "aa",
+      "nucleus": "aa",
+      "coda": "",
+      "ipa": "aː",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aap",
+      "nucleus": "aa",
+      "coda": "p",
+      "ipa": "aːp̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aat",
+      "nucleus": "aa",
+      "coda": "t",
+      "ipa": "aːt̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aak",
+      "nucleus": "aa",
+      "coda": "k",
+      "ipa": "aːk̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aam",
+      "nucleus": "aa",
+      "coda": "m",
+      "ipa": "aːm",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aan",
+      "nucleus": "aa",
+      "coda": "n",
+      "ipa": "aːn",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aang",
+      "nucleus": "aa",
+      "coda": "ng",
+      "ipa": "aːŋ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aai",
+      "nucleus": "aa",
+      "coda": "i",
+      "ipa": "aːi",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "aau",
+      "nucleus": "aa",
+      "coda": "u",
+      "ipa": "aːu",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "a",
+      "nucleus": "a",
+      "coda": "",
+      "ipa": "ɐ",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ap",
+      "nucleus": "a",
+      "coda": "p",
+      "ipa": "ɐp̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "at",
+      "nucleus": "a",
+      "coda": "t",
+      "ipa": "ɐt̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ak",
+      "nucleus": "a",
+      "coda": "k",
+      "ipa": "ɐk̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "am",
+      "nucleus": "a",
+      "coda": "m",
+      "ipa": "ɐm",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "an",
+      "nucleus": "a",
+      "coda": "n",
+      "ipa": "ɐn",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ang",
+      "nucleus": "a",
+      "coda": "ng",
+      "ipa": "ɐŋ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ai",
+      "nucleus": "a",
+      "coda": "i",
+      "ipa": "ɐi",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "au",
+      "nucleus": "a",
+      "coda": "u",
+      "ipa": "ɐu",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "i",
+      "nucleus": "i",
+      "coda": "",
+      "ipa": "i",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ip",
+      "nucleus": "i",
+      "coda": "p",
+      "ipa": "ip̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "it",
+      "nucleus": "i",
+      "coda": "t",
+      "ipa": "it̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ik",
+      "nucleus": "i",
+      "coda": "k",
+      "ipa": "ɪk̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "im",
+      "nucleus": "i",
+      "coda": "m",
+      "ipa": "im",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "in",
+      "nucleus": "i",
+      "coda": "n",
+      "ipa": "in",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ing",
+      "nucleus": "i",
+      "coda": "ng",
+      "ipa": "ɪŋ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "iu",
+      "nucleus": "i",
+      "coda": "u",
+      "ipa": "iu",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "u",
+      "nucleus": "u",
+      "coda": "",
+      "ipa": "u",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "up",
+      "nucleus": "u",
+      "coda": "p",
+      "ipa": "up̚",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ut",
+      "nucleus": "u",
+      "coda": "t",
+      "ipa": "ut̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "uk",
+      "nucleus": "u",
+      "coda": "k",
+      "ipa": "ʊk̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "um",
+      "nucleus": "u",
+      "coda": "m",
+      "ipa": "um",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "un",
+      "nucleus": "u",
+      "coda": "n",
+      "ipa": "un",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ung",
+      "nucleus": "u",
+      "coda": "ng",
+      "ipa": "ʊŋ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ui",
+      "nucleus": "u",
+      "coda": "i",
+      "ipa": "uy",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "e",
+      "nucleus": "e",
+      "coda": "",
+      "ipa": "ɛ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ep",
+      "nucleus": "e",
+      "coda": "p",
+      "ipa": "ɛp̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "et",
+      "nucleus": "e",
+      "coda": "t",
+      "ipa": "ɛt̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ek",
+      "nucleus": "e",
+      "coda": "k",
+      "ipa": "ɛk̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "em",
+      "nucleus": "e",
+      "coda": "m",
+      "ipa": "ɛm",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "en",
+      "nucleus": "e",
+      "coda": "n",
+      "ipa": "ɛn",
+      "characterTableAttested": false,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "eng",
+      "nucleus": "e",
+      "coda": "ng",
+      "ipa": "ɛŋ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ei",
+      "nucleus": "e",
+      "coda": "i",
+      "ipa": "ei",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "eu",
+      "nucleus": "e",
+      "coda": "u",
+      "ipa": "ɛu",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "eot",
+      "nucleus": "eo",
+      "coda": "t",
+      "ipa": "ɵt̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "eon",
+      "nucleus": "eo",
+      "coda": "n",
+      "ipa": "ɵn",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "eoi",
+      "nucleus": "eo",
+      "coda": "i",
+      "ipa": "ɵy",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "oe",
+      "nucleus": "oe",
+      "coda": "",
+      "ipa": "œ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "oet",
+      "nucleus": "oe",
+      "coda": "t",
+      "ipa": "œt̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "oek",
+      "nucleus": "oe",
+      "coda": "k",
+      "ipa": "œk̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "oeng",
+      "nucleus": "oe",
+      "coda": "ng",
+      "ipa": "œŋ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "o",
+      "nucleus": "o",
+      "coda": "",
+      "ipa": "ɔ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ot",
+      "nucleus": "o",
+      "coda": "t",
+      "ipa": "ɔt̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ok",
+      "nucleus": "o",
+      "coda": "k",
+      "ipa": "ɔk̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "on",
+      "nucleus": "o",
+      "coda": "n",
+      "ipa": "ɔn",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ong",
+      "nucleus": "o",
+      "coda": "ng",
+      "ipa": "ɔŋ",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "oi",
+      "nucleus": "o",
+      "coda": "i",
+      "ipa": "ɔy",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "ou",
+      "nucleus": "o",
+      "coda": "u",
+      "ipa": "ou",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "yu",
+      "nucleus": "yu",
+      "coda": "",
+      "ipa": "y",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "yut",
+      "nucleus": "yu",
+      "coda": "t",
+      "ipa": "yt̚",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    },
+    {
+      "jyutpingFinal": "yun",
+      "nucleus": "yu",
+      "coda": "n",
+      "ipa": "yn",
+      "characterTableAttested": true,
+      "status": "scheme-listed"
+    }
+  ],
+  "syllabicNasals": [
+    {
+      "jyutpingFinal": "m",
+      "ipa": "m̩",
+      "characterTableAttested": true,
+      "status": "scheme-listed-syllabic-nasal"
+    },
+    {
+      "jyutpingFinal": "ng",
+      "ipa": "ŋ̍",
+      "characterTableAttested": true,
+      "status": "scheme-listed-syllabic-nasal"
+    }
+  ],
+  "characterTableOutliers": [
+    {
+      "jyutpingFinal": "oei",
+      "status": "REVIEW_REQUIRED",
+      "note": "Observed in the LSHK character table but not listed in the current official scheme's finals table; do not silently treat as a canonical rime."
+    }
+  ]
+}
