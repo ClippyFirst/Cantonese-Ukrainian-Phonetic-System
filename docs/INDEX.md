@@ -29,7 +29,8 @@
 - [Python engine implementation plan](./superpowers/plans/2026-11-08-python-engine.md)
 
 ## Актуальні робочі реєстри
-- [Master execution plan](./audits/current/MASTER-EXECUTION-PLAN-AND-CHAT-HANDOFF.md)
+- [Поточний Cantonese handoff і task ledger](./audits/current/CANTONESE-POST-MERGE-HANDOFF-2026-12-18.md)
+- [Історичний master plan успадкованого Mandarin-проєкту](./audits/current/MASTER-EXECUTION-PLAN-AND-CHAT-HANDOFF.md)
 - [Chat handoff](./audits/current/CHAT-HANDOFF.md)
 - [Design QA evidence](./audits/current/DESIGN-QA-2026-10-22.md)
 - [Historical IPA adapter implementation addendum (superseded)](./audits/current/IPA-ADAPTER-EXECUTION-ADDENDUM-2026-10-23.md)
