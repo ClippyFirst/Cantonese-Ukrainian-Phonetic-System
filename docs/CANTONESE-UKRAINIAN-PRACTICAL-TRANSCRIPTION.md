@@ -172,3 +172,8 @@ The IPA-first mapping remains a proposal. The new full-text runtime does not upg
 ## Full-text IPA-first integration status — 2026-12-18
 
 The browser and Python text APIs now route contextual ToJyutping readings through the repository-owned Jyutping parser and IPA adapter before Ukrainian adaptation. Per-character source spans, multiple syllables per character, candidate readings, segmental IPA and lexical tone/contour are preserved. The Ukrainian table remains a practical proposal: unsupported forms abstain, REVIEW_REQUIRED rows remain visibly uncertain, and no expert/native-reader validation is claimed.
+
+
+## Reading-selection and segmentation disclosure — 2026-12-18
+
+The text API and UI now identify the ToJyutping result as the engine-primary reading, not an adjudicated contextual pronunciation, and preserve alternative candidates. A six-fixture NOT_GOLD smoke comparison showed parity between JS 3.1.1 and Python 3.2.0 on those fixtures only. The `分數` probe returns primary `fan1` with `fan6` among alternatives, while PyCantonese's own segmentation/mapping baseline returns `分數 fan6 sou3`; neither output is gold. The current output remains syllable-spaced and does not claim lexical word segmentation or phrase prosody.
