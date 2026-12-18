@@ -166,11 +166,11 @@ This closes the previously missing executable **syllable-level adapter connectio
 
 
 
-## Contextual full-text path — 2026-12-18
+## Experimental full-text path: engine-primary reading plus candidates — 2026-12-18
 
 The experimental browser page `cantonese.html` and Python API `cantonese_ukrainian.transcribe_cantonese_text()` implement:
 
-`Han text → ToJyutping contextual candidate trie → per-syllable Jyutping parse → typed broad IPA (segmental IPA + lexical tone/contour) → IPA-keyed Ukrainian proposal`.
+`Han text → ToJyutping engine-primary reading + candidate alternatives → per-syllable Jyutping parse → typed broad IPA (segmental IPA + lexical tone/contour) → IPA-keyed Ukrainian proposal`.
 
 The text layer preserves Unicode code-point and UTF-16 source spans, candidate lists, multiple syllables assigned to one character, punctuation and unknown source characters. Unsupported Jyutping/IPA is surfaced rather than guessed. Tone is carried separately (`lexicalTones`, `toneContours`) and remains in IPA output; the Ukrainian proposal omits tone from orthographic output. Current rendering spaces syllables; it does not claim lexical word segmentation. Browser and Python engine package versions differ; shared fixture parity is not complete corpus parity.
 
