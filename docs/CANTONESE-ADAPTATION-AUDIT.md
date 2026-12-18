@@ -305,3 +305,8 @@ The gold-corpus process gate is DONE_VERIFIED as engineering. It still contains 
 ## Gold-corpus schema contract correction — 2026-12-18
 
 The corpus JSON Schema now validates the same document envelope consumed by `gold-corpus-template.json` and `validate_gold_corpus.py`: schema version, corpus ID, optional purpose and record array. The per-record schema is defined at `$defs/record`. The harness includes a regression test for this contract. The Python validator remains responsible for cross-record split leakage and annotator/adjudicator identity checks. No gold rows were added. See [the corpus gate update](./CANTONESE-GOLD-CORPUS-GATE-2026-12-18.md). Exact-head CI is pending.
+
+
+## Corpus schema version strict typing — 2026-12-18
+
+The executable corpus gate now rejects JSON boolean `true` as a schema version. This matters because Python considers `True == 1`; the contract requires the integer 1. The JSON Schema now explicitly specifies `type: integer` and `const: 1`, and a synthetic regression test covers the rejection. Exact-head CI is pending.
