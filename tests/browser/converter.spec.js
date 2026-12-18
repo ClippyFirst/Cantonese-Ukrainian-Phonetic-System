@@ -183,7 +183,7 @@ test('methodology page stays within the viewport across mobile and desktop width
   await page.goto('/methodology.html');
   await expect(page.getByRole('heading', { name: /Різні розв'язки/u })).toBeVisible();
   await expect(page.locator('.site-nav').getByRole('link', { name: /Конвертер/u })).toBeVisible();
-  await expect(page.locator('.site-nav').getByRole('link', { name: 'Методики' })).toBeVisible();
+  await expect(page.locator('.site-nav').getByRole('link', { name: 'Методика путунхуа' })).toBeVisible();
 
   const widths = testInfo.project.name === 'mobile'
     ? [320, 360, 390, 430]
