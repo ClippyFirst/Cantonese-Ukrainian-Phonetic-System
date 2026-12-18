@@ -853,3 +853,31 @@ YUE-001 and YUE-002 are now DONE_VERIFIED. The remaining corpus, data-lineage, p
 | Merge/release/deployment | DEFERRED | PR remains Draft; no production release until linguistic, data-rights and runtime gates are met. |
 
 The repository remains a **partial research prototype**, not a release-ready Cantonese converter. Green CI establishes engineering integrity only; it does not close linguistic, corpus, licensing or product-integration blockers.
+
+
+## Executable Jyutping → IPA → Ukrainian syllable bridge — 2026-12-18
+
+Implemented an explicit syllable-level bridge in both runtimes:
+- JavaScript export: `transcribeJyutpingSyllable()` in `src/cantonese/ukrainian-practical.js`.
+- Python export: `transcribe_jyutping_syllable()` from `cantonese_ukrainian`.
+
+The bridge calls the structural Jyutping/IPA adapter first and passes only IPA onset/rime plus separate lexical-tone metadata to the Ukrainian practical adapter. It returns the full IPA token and a nested Ukrainian proposal result. Unsupported IPA remains `UNSUPPORTED`; mapping statuses remain `PROPOSED` or `REVIEW_REQUIRED`. No Han-text G2P, segmentation, source spans or linguistic gold were added.
+
+### Ledger update
+
+| ID | Task | Status | Acceptance / evidence |
+|---|---|---|---|
+| YUE-008 | Connect Jyutping parser/IPA adapter to Ukrainian proposal in JS and Python | DONE_VERIFIED (syllable-level only) | Exact-head Quality run 50251730164 passed 5/5 jobs, including Python 3.10–3.13, Python/JS suites, Cantonese adapters, 60-rime checks, build, generated-data determinism, release checks and browser regressions. Smoke run 50251730077 passed. |
+| YUE-006 | Full contextual Han-text converter and runtime integration | TODO | Still requires an accepted contextual Han-to-Jyutping engine, segmentation, source-span preservation, sentence-level conversion, browser UI and cross-runtime parity. |
+
+Regression examples include `zi1 → tsi55 → ці` and explicit `UNSUPPORTED` for the structurally parseable but unmapped `soei2` IPA rime. These tests verify adapter wiring and status propagation, not correctness of the proposed Ukrainian spelling.
+
+### Exact-head verification
+
+- Branch: `chore/mirror-chinese-base-2026-12-17`; verified code/documentation head: `e8f83775ea2b6d0b9d7484f6085093ddac6d25c3`.
+- [Quality #144](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50251730164): **success, 5/5 jobs**.
+- [G2P smoke #47](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50251730077): **success**.
+- At this point the branch was 184 commits ahead and 0 behind `main` (base `afb3501b9a07be1418713617a8c8b1a1512a37ee`).
+- PR #1 remains open Draft and unmerged. No release, deployment, dataset import or license change.
+
+The repository remains a partial research prototype, not a release-ready or full end-to-end Cantonese converter. Independent gold annotation, complete ToJyutping trie lineage, engine selection and Ukrainian expert/native-reader review remain open.
