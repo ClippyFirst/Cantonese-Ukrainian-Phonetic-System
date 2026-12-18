@@ -31,7 +31,8 @@ npm run test:browser
 - Typed IPA output with segmental form and lexical tone retained.
 - IPA-keyed Ukrainian proposal, unsupported IPA abstention and REVIEW_REQUIRED status.
 - Browser/Python schema parity on explicitly identified fixtures.
-- Cantonese homepage, methodology route, mobile layout, keyboard access, copy behavior, contrast and large-text zoom.
+- Cantonese-only Playwright suite: homepage, methodology route, mobile layout, keyboard access, copy behavior, contrast and large-text zoom.
+- Mandarin browser suites are archived outside the active Playwright test directory.
 - Production bundle contains only Cantonese pages and does not ship the legacy Mandarin HTML routes or Pinyin engine dependencies.
 
 ## Evidence boundaries
