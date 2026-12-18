@@ -1,26 +1,33 @@
 [build-system]
-requires=["setuptools>=69","wheel"]
-build-backend="setuptools.build_meta"
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name="chinese-ukrainian-transcription"
-version="0.1.0"
-description="Offline Chinese-to-Ukrainian transcription with an IPA-first adapter"
-readme="README.md"
-requires-python=">=3.10"
-license-files=["LICENSE","THIRD_PARTY_NOTICES.md"]
-dependencies=["pypinyin==0.55.0","ToJyutping==3.2.0"]
+name = "cantonese-ukrainian-transcription"
+version = "0.1.0"
+description = "Offline Hong Kong Cantonese to Ukrainian transcription with a Jyutping-to-IPA adapter"
+readme = "README.md"
+requires-python = ">=3.10"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = ["ToJyutping==3.2.0"]
+
 [project.scripts]
-chuktrans="zhua:main"
+cantonese-ukrainian = "cantonese_ukrainian.cli:main"
+
 [project.optional-dependencies]
-test=["pytest>=8","build>=1.2","twine>=5"]
+test = ["pytest>=8", "build>=1.2", "twine>=5"]
+
 [tool.setuptools]
-package-dir={""="src"}
-include-package-data=true
+package-dir = {"" = "src"}
+include-package-data = true
+
 [tool.setuptools.packages.find]
-where=["src"]
+where = ["src"]
+include = ["cantonese_ukrainian*"]
+
 [tool.setuptools.package-data]
-zhua=["data/*.csv","data/*.json"]
-cantonese_ukrainian=["data/*.json"]
+cantonese_ukrainian = ["data/*.json"]
+
 [tool.pytest.ini_options]
-testpaths=["tests"]
-addopts="-ra"
+testpaths = ["tests"]
+addopts = "-ra"

@@ -42,37 +42,20 @@ test('redesign color tokens preserve WCAG AA contrast for core text and action p
     expect(ratio, `${label} contrast ratio was ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
   }
 
-  const primaryButton = page.getByRole('button', { name: 'Приклад' });
+  const primaryButton = page.getByRole('button', { name: 'Перетворити' });
   await expect(primaryButton).toHaveCSS('background-color', 'rgb(180, 35, 47)');
   await expect(primaryButton).toHaveCSS('color', 'rgb(255, 255, 255)');
 });
 
-test('three Ukrainian result systems remain equally weighted at desktop and supported mobile widths', async ({ page }) => {
+test('Cantonese result panels remain readable and fit supported mobile widths', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   await page.getByRole('button', { name: 'Приклад' }).click();
-
-  const cards = page.locator('.ukrainian-grid > .result-card');
+  const cards = page.locator('.cantonese-results > .result-card');
   await expect(cards).toHaveCount(3);
-  const desktopBoxes = await cards.evaluateAll((items) => items.map((item) => {
-    const rect = item.getBoundingClientRect();
-    return { y: rect.y, width: rect.width };
-  }));
-  const desktopWidths = desktopBoxes.map((box) => box.width);
-  expect(Math.max(...desktopWidths) - Math.min(...desktopWidths)).toBeLessThanOrEqual(1);
-  expect(Math.max(...desktopBoxes.map((box) => box.y)) - Math.min(...desktopBoxes.map((box) => box.y))).toBeLessThanOrEqual(1);
-
-  for (const width of [320, 360, 390, 430]) {
-    await page.setViewportSize({ width, height: 844 });
-    const boxes = await cards.evaluateAll((items) => items.map((item) => {
-      const rect = item.getBoundingClientRect();
-      return { y: rect.y, width: rect.width };
-    }));
-    expect(boxes[1].y, `second result should stack at ${width}px`).toBeGreaterThan(boxes[0].y);
-    expect(boxes[2].y, `third result should stack at ${width}px`).toBeGreaterThan(boxes[1].y);
-    expect(Math.max(...boxes.map((box) => box.width)) - Math.min(...boxes.map((box) => box.width)))
-      .toBeLessThanOrEqual(1);
-
+  for (const width of [320, 360, 390, 430, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(cards).toHaveCount(3);
     const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,
@@ -84,9 +67,10 @@ test('three Ukrainian result systems remain equally weighted at desktop and supp
 });
 
 test('shared redesign tokens load on the methodology page without changing its content contract', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/methodology.html');
-  await expect(page.getByRole('heading', { name: /Різні розв'язки/u })).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/cantonese-methodology.html');
+  await expect(page.getByRole('link', { name: /мандаринська/iu })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: /Від Jyutping/u })).toBeVisible();
 
   const styles = await page.evaluate(() => ({
     accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),

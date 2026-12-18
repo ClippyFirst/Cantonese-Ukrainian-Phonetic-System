@@ -1,3 +1,5 @@
+> **Historical implementation plan (Mandarin/Pinyin, 2026-09-27):** this plan describes the inherited Chinese converter and its three Mandarin transcription systems. It is not an active plan for the Cantonese product. The current implementation plan and acceptance register are the [Cantonese handoff](../../audits/current/CANTONESE-POST-MERGE-HANDOFF-2026-12-18.md) and [Cantonese product requirements](../../PRODUCT-REQUIREMENTS.md).
+
 # Chinese for Ukrainians Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.

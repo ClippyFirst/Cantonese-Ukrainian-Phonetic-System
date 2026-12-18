@@ -2,7 +2,7 @@
 
 **Гонконгська кантонська вимова → LSHK Jyutping → IPA → українська практична транскрипція.**
 
-**Статус: experimental Cantonese text converter is implemented; not release-ready.** The original home page remains the inherited Mandarin converter. A separate Cantonese page at [`cantonese.html`](./cantonese.html) now converts text through ToJyutping primary/candidate readings → project IPA adapter → Ukrainian proposal. It is a research prototype with unresolved data reproducibility, IPA gold, segmentation and expert-validation gates.
+**Статус: Cantonese is the default product and home page; not release-ready.** The root route [`index.html`](./index.html) and [`cantonese.html`](./cantonese.html) open the Hong Kong Cantonese converter. The inherited Mandarin implementation is isolated at [`mandarin.html`](./mandarin.html) as repository-only historical source; it is excluded from the production build and not linked from the Cantonese UI. The Cantonese route converts text through ToJyutping primary/candidate readings → project IPA adapter → Ukrainian proposal. It is a research prototype with unresolved data reproducibility, IPA gold, segmentation and expert-validation gates.
 
 ## Current execution handoff
 
@@ -21,6 +21,10 @@ The inherited Mandarin methods Кірносова, Кірносова—Ціса
 
 A standalone experimental LSHK Jyutping syllable parser and broad IPA adapter now exists at `src/cantonese/jyutping-ipa.js`. A separate reference file covers all 60 scheme-listed rimes plus the two syllabic nasals, with explicit character-table attestation and a flagged `oei` source discrepancy. A matching experimental Python adapter lives in `python/src/cantonese_ukrainian/ipa.py`; both adapters distinguish official scheme membership from character-table attestation. An IPA-first Ukrainian practical adapter proposal is also implemented in `src/cantonese/ukrainian-practical.js` and mirrored in Python; its 60-rime outputs are proposals, with aspiration and front-rounded vowels still under review. Its 2,336-form attestation list is pinned to the LSHK character table; its IPA convention is based on Matthews & Yip (2011: 461–463), following PyCantonese 5.0.0. Run `npm run test:cantonese-ipa` for its focused regression tests. The separate Cantonese text path now uses pinned `to-jyutping@3.1.1` in the browser and `ToJyutping==3.2.0` in Python. It preserves per-code-point source spans, candidates, multiple syllables per character, punctuation, unresolved characters and typed IPA/Ukrainian statuses. It is linked from the main navigation. Its output is syllable-spaced; lexical word boundaries are not asserted. Python/JS engine package versions differ, so exact engine parity remains a verification task.
 
+## User interface and Python quick start
+
+The dedicated [Cantonese methodology](./cantonese-methodology.html) explains the Jyutping → IPA → Ukrainian pipeline. For offline Python use, install `python/` and run `cantonese-ukrainian "香港人講廣東話。"`; `--show-intermediates` displays Jyutping and IPA, while `--json` returns token/source-span details. The inherited `zhua` source is archived under `python/src/zhua/` and excluded from the Cantonese wheel/sdist; no Mandarin CLI is shipped.
+
 ## Current research and specifications
 
 - [Adaptation audit](./docs/CANTONESE-ADAPTATION-AUDIT.md)
@@ -33,7 +37,7 @@ The Ukrainian proposal explicitly distinguishes /ts/ → ц from [tɕ]/[tʃ] →
 
 ## Current Cantonese converter
 
-Open [`Кантонський конвертер`](./cantonese.html). The browser page keeps the inherited Mandarin converter separate. The Python API is `cantonese_ukrainian.transcribe_cantonese_text()`.
+Open the main [`Кантонський конвертер`](./index.html). The default browser page is Cantonese; the inherited Mandarin converter is retained separately at [`mandarin.html`](./mandarin.html). The Python API is `cantonese_ukrainian.transcribe_cantonese_text()`.
 
 - Engine reading selection: ToJyutping (contextual candidate trie; not accepted as gold).
 - IPA: repository-owned Jyutping parser and broad IPA adapter, with lexical tone retained in the IPA output.

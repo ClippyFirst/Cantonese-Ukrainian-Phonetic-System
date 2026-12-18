@@ -91,3 +91,33 @@ This section supersedes the earlier interim statements above that PR #2 was stil
 ### Final status
 
 The engineering implementation, CI repair, benchmark workflow execution, documentation handoff and automated Pages deployment are merged and verified on the recorded main commit. The project remains an **engineering-verified research prototype, not a validated release**. Outstanding acceptance is evidence-limited: independent rights-cleared IPA gold with two qualified annotators and adjudication; specialist/native-reader approval of Ukrainian adaptation; complete current-trie provenance and byte-identical reproducibility; broader full-dictionary JS/Python parity; lexical segmentation/prosody validation; and manual desktop/mobile site QA. These cannot responsibly be marked complete without the required external data, qualified reviewers, and inspection evidence.
+
+
+## Cantonese-first product interface correction — 2026-12-18
+
+The default product entry point previously opened the inherited Mandarin/Pinyin converter, while the Cantonese text converter was only available at a secondary `cantonese.html` route. This was a product-positioning defect: a Cantonese project presented a generic Chinese/Mandarin-first interface even though the Cantonese engine and research were separate.
+
+A dedicated branch now makes the Cantonese experience the default:
+- `index.html` is now the Hong Kong Cantonese → Jyutping → IPA → Ukrainian proposal interface.
+- `cantonese.html` remains an equivalent compatibility route.
+- The inherited Mandarin/Pinyin UI is preserved at `mandarin.html`, clearly labelled as Mandarin/Putonghua and removed from the default route.
+- Cantonese navigation points to Cantonese adaptation research and the separate Mandarin page; Mandarin methodology is explicitly labelled Mandarin-only.
+- Package identity/description and Vite build entries now identify the Cantonese product and include the retained Mandarin page.
+- Browser tests are retargeted to the explicit Mandarin route and expanded to assert that the root route is Cantonese and the legacy Mandarin route remains separately available.
+
+Status at branch creation: implementation committed on `fix/cantonese-first-product-interface-2026-12-18`; automated CI and browser regression evidence pending. This corrects product entry-point identity, not the linguistic acceptance blockers listed above. It does not imply that Ukrainian Cantonese mappings or pronunciation accuracy are validated.
+
+
+## Cantonese-only product and engine alignment — 2026-12-19
+
+The product entry point is Cantonese. The browser route uses only src/cantonese/ and does not import the inherited Pinyin conversion pipeline. Added cantonese-methodology.html and wired it into Vite and release checks. Rewrote current architecture, product requirements and user guide around Hong Kong Cantonese. Made cantonese_ukrainian the primary Python API, renamed the Python distribution to cantonese-ukrainian-transcription, and added a cantonese-ukrainian CLI with Ukrainian-only, intermediate and JSON modes plus regression tests. The historical zhua Python source remains repository-only and is excluded from the Cantonese wheel/sdist; the distribution exposes no Mandarin CLI. Archived tests live under python/legacy_tests and are not active package CI. This is scope alignment, not linguistic validation; full JS/Python engine parity and independent gold remain open.
+
+The production Vite build now includes only the Cantonese converter, its compatibility URL and the Cantonese methodology page. The inherited Mandarin HTML pages remain repository-only and are explicitly rejected by the release checker if they appear in dist/. Pinyin JS packages were moved to development dependencies so they are not part of the production runtime dependency set.
+
+### Python distribution boundary correction
+
+The Cantonese wheel and source distribution now include only the `cantonese_ukrainian` package and the `cantonese-ukrainian` console command. The historical `zhua` namespace, its Pinyin code and `chuktrans` command are excluded from wheel/sdist; `python/legacy_tests/` preserves its old regression suite outside active package CI. The default package has no Pypinyin dependency. This supersedes the earlier interim note describing Pypinyin as an optional installed extra.
+
+### Active browser test scope
+
+The active Playwright directory now contains Cantonese-only browser coverage (root and compatibility routes, methodology, keyboard/accessibility, responsive layout, copy behavior and visual screenshots). The inherited Mandarin converter/tone browser suites were moved to `tests/legacy-mandarin-browser/`, outside the active Playwright test directory. The static source audit continues to assert that the legacy files remain clearly scoped and are not shipped.

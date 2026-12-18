@@ -1,94 +1,72 @@
-# Chinese for Ukrainians — Product Requirements
+# Cantonese for Ukrainians — product requirements
 
 ## Product summary
 
-A lightweight static browser application that turns Chinese text into five parallel representations:
-1. Hanyu Pinyin;
-2. broad IPA under the project's documented literature-based convention;
-3. Ukrainian transcription — Kirnosova;
-4. Ukrainian transcription — Kirnosova–Tsisar;
-5. Ukrainian transcription — NANU.
+A lightweight static browser and offline Python tool for **Hong Kong Cantonese pronunciation → LSHK Jyutping → broad IPA → Ukrainian practical transcription proposal**. It transcribes pronunciation; it does not translate meaning.
 
-The Ukrainian systems are independent and correspond to separate columns in zh-in-ua.csv. Runtime adapters are keyed by segmental IPA derived from the pronunciation token; the CSV remains the canonical source of each system's values and provenance. The tool transcribes pronunciation; it does not translate meaning.
+The product is Cantonese-first in its public entry point, UI labels, navigation, browser engine, Python API and CLI. Mandarin/Pinyin modules are isolated legacy compatibility code, not alternate Cantonese engines.
 
 ## Primary user outcome
 
-A Ukrainian-speaking learner, translator, researcher, editor or reader can paste Chinese text and compare Pinyin, IPA and three Ukrainian transcription systems in the browser without an account or server-side conversion.
+A Ukrainian-speaking learner, translator, researcher, editor or reader can paste Hong Kong Cantonese text and inspect Jyutping, IPA and the proposed Ukrainian rendering, including candidates, source spans and unresolved states, without sending input to a server.
 
-## MVP scope
+## Input requirements
 
-### Input
-- Multiline text area, paste and keyboard input.
-- Preserve whitespace, punctuation, line breaks, Latin text, numbers and emoji.
-- Simplified, Traditional or mixed Chinese.
-- Script mode: Auto, Simplified, Traditional.
-- Character counter, clear action and example input.
-- Independent Pinyin-tone and Ukrainian-tone display toggles.
+- Accept multiline Unicode Cantonese text, including Traditional characters, colloquial Cantonese characters, punctuation, Latin text, numbers and emoji.
+- Preserve original source text and source offsets.
+- Preserve unknown Han characters and mark them unresolved rather than guessing a reading.
+- Provide example, convert and clear actions.
+- Do not infer that Han characters imply Mandarin or route Cantonese text through Pinyin.
 
-### Output
-Five visible representations: Pinyin, IPA and three Ukrainian systems. The Ukrainian renderers consume the token's segmental IPA key, not its Pinyin key.
-- Pinyin and Ukrainian tone display are independently configurable.
-- Result panels expose copy actions and the interface provides copy feedback.
-- Speech synthesis is offered through the browser's speech API when supported.
-- Empty, unresolved and missing-mapping states must be visible and non-destructive.
-- IPA is a broad project convention, not a promise of universal narrow phonetic accuracy.
-- Ukrainian mapping columns remain independent; no cross-system fallback.
-- IPA-key collisions must fail validation rather than silently overwrite a source row.
-- IPA forms unsupported by the current convention remain unresolved; no Pinyin fallback is permitted.
-- The product does not rank the Ukrainian systems as universally superior or translate the source meaning.
+## Processing contract
 
-## Script detection
+1. Resolve primary Jyutping readings and alternative candidates through the pinned Cantonese G2P engine.
+2. Preserve character/source alignment and code-point plus UTF-16 offsets.
+3. Parse Jyutping syllables structurally into the project's typed phonological representation.
+4. Produce broad IPA with segmental and lexical-tone metadata.
+5. Generate Ukrainian output only through the IPA-keyed Cantonese practical adapter.
+6. Preserve uncertainty, unsupported forms, candidate readings and source spans in structured output.
 
-Auto mode is deterministic and transparent:
-- detect characters that are unambiguously Simplified-only or Traditional-only;
-- shared-only text is Undetermined rather than guessed;
-- evidence from both exclusive sets yields Mixed;
-- detection never alters the input.
+The browser and Python implementations must maintain the same output schema and be compared on shared fixtures. Candidate agreement is not proof of correctness.
+
+## Output requirements
+
+- Jyutping is shown as the Cantonese romanization, not Hanyu Pinyin.
+- IPA is an inspectable intermediate boundary, not a parallel audit-only result.
+- Ukrainian output is a single experimental practical proposal, not the inherited Mandarin systems Кірносова, Кірносова—Цісар or НАНУ.
+- Unsupported Jyutping/IPA and unresolved characters remain explicit.
+- Current syllable spacing must not be described as validated lexical word segmentation.
+- Tone sandhi and sentence prosody must not be claimed as implemented.
+
+## Interface and accessibility
+
+- Cantonese is the only default product experience and is named explicitly in title, brand, headings, field labels, navigation and help.
+- No Pinyin, Simplified/Traditional Mandarin mode selector, or Mandarin speech voice may appear in the Cantonese UI.
+- Controls must be semantic, keyboard-operable and visibly focused.
+- Support narrow mobile and desktop viewports, text zoom, reduced motion and accessible contrast.
+- Conversion remains local; no source text is transmitted to a server.
 
 ## Functional requirements
 
-- **FR-01 Input:** accept arbitrary Unicode text.
-- **FR-02 Script mode:** visible, keyboard-operable selection.
-- **FR-03 Auto detection:** expose Simplified, Traditional, Mixed or Undetermined.
-- **FR-04 Pronunciation:** use the pinned Mandarin pronunciation engine; ambiguous words and names may require manual review.
-- **FR-05 Representations:** render Pinyin, broad IPA and the three CSV-defined Ukrainian systems.
-- **FR-06 Preservation:** retain non-Chinese text, punctuation, whitespace and line breaks wherever technically possible.
-- **FR-07 Copy:** copied output must match the visible representation and tone-display mode.
-- **FR-08 Responsive UI:** support desktop, tablet and narrow mobile widths.
-- **FR-09 Static privacy:** normal conversion must not send user text to a server.
-- **FR-10 Accessibility:** semantic controls, visible focus, keyboard use, contrast, assistive labels and reduced-motion support.
-- **FR-11 Tone controls:** changing either tone toggle must not mutate the underlying pronunciation or the other representation's tone setting.
+- **FR-01 Cantonese input:** accept arbitrary Unicode text and preserve source.
+- **FR-02 Jyutping resolution:** expose primary reading and engine alternatives.
+- **FR-03 IPA boundary:** render typed IPA derived from parsed Jyutping.
+- **FR-04 Ukrainian adapter:** derive the proposal from IPA keys only.
+- **FR-05 uncertainty:** expose unresolved, unsupported and review-required states.
+- **FR-06 parity:** keep browser/Python schemas aligned and record exact parity scope.
+- **FR-07 copy:** copy the exact visible result for each representation.
+- **FR-08 privacy:** no network submission of user text during conversion.
+- **FR-09 accessibility/responsiveness:** keyboard, focus, contrast, zoom, reduced motion and narrow layouts.
+- **FR-10 release honesty:** no accuracy claim without independent rights-cleared gold and qualified adjudication.
 
-## Data correctness
+## Data and evidence
 
-zh-in-ua.csv is the canonical source for the three Ukrainian systems. Do not silently correct source values or cross-fill blank cells.
-
-Validation must check UTF-8 parsing, expected columns, row shape, normalized-key duplicates, aliases, empty keys and permitted missing mappings. Source coverage and phonetic correctness require evidence beyond structural validation.
-
-## Error and uncertainty policy
-
-- Do not fabricate Pinyin for unresolved pronunciation.
-- Preserve original source text when pronunciation cannot be resolved.
-- Make missing mappings and unsupported IPA forms visible.
-- Distinguish unsupported/non-Chinese text, unresolved pronunciation and missing Ukrainian mapping where the implementation supports those distinctions.
-- Treat automated fixtures as implementation evidence, not proof of linguistic truth.
+LSHK scheme and character-table sources, ToJyutping package/trie provenance, IPA convention, and Ukrainian adaptation sources must remain separately recorded. Package/code licenses do not automatically license embedded data. Never fabricate IPA, corpus entries, license permissions, benchmark scores or expert sign-off.
 
 ## Non-goals
 
-Translation, Cantonese/Jyutping, OCR, user accounts, server-side API, database, analytics, automatic rewriting of Chinese input and reverse conversion from Pinyin/Ukrainian transcription to characters.
+Mandarin/Pinyin conversion, translation, OCR, user accounts, server-side conversion, automatic rewriting of source characters, reverse conversion, unvalidated word segmentation, tone-sandhi prediction and narrow acoustic transcription.
 
-## Privacy and performance
+## Acceptance
 
-No user input should leave the browser during normal conversion. Avoid per-character network calls; ordinary paragraphs should feel responsive after static assets load.
-
-## Definition of done
-
-- Simplified, Traditional, shared-only and mixed-script cases behave as documented.
-- Pinyin, broad IPA and all three independent Ukrainian outputs are present.
-- Tone toggles are independent.
-- Copy, clear, example and supported speech controls work.
-- Punctuation and line breaks are preserved.
-- Unknown pronunciation and blank mappings are not silently fabricated.
-- Data validation, unit/integration tests, generated-map drift, release checks and browser regression tests pass on the exact candidate SHA.
-- Static deployment works without a backend.
-- Documentation states the actual architecture and limitations accurately.
+Engineering acceptance requires all relevant Python/JavaScript, generated-data, source-license, package wheel/sdist, browser, build, security and release checks to pass on the exact candidate commit. Linguistic release acceptance additionally requires reproducible engine data, independent IPA gold with adjudication, specialist review of Ukrainian mappings, native-reader evaluation and documented segmentation/prosody scope. Green CI alone is not linguistic validation.

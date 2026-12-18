@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 test('loads the current interface with exactly one initial state', async ({ page }) => {
-  await page.goto('/');
-  await expect(page).toHaveTitle('中文 / УКРАЇНСЬКА');
-  await expect(page.getByRole('textbox', { name: 'Введіть китайський текст' })).toBeVisible();
+  await page.goto('/mandarin.html');
+  await expect(page).toHaveTitle('Мандаринська → українська');
+  await expect(page.getByRole('textbox', { name: 'Введіть текст путунхуа' })).toBeVisible();
   await expect(page.getByText('Тут з’являться результати.')).toBeVisible();
   await expect(page.locator('#empty-state')).toBeVisible();
   await expect(page.locator('#results')).toBeHidden();
@@ -11,7 +11,7 @@ test('loads the current interface with exactly one initial state', async ({ page
 });
 
 test('IPA help accurately states broad transcription and neutral-tone limitations', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/mandarin.html');
   const help = page.locator('.ipa-explanation');
   await expect(help).toContainText('широку практичну транскрипцію');
   await expect(help).toContainText('нейтральний тон не отримує фіксованого контуру');
@@ -20,7 +20,7 @@ test('IPA help accurately states broad transcription and neutral-tone limitation
 });
 
 test('example produces Pinyin, IPA and all three Ukrainian systems without overlapping states', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/mandarin.html');
   await page.getByRole('button', { name: 'Приклад' }).click();
   await expect(page.locator('#results')).toBeVisible();
   await expect(page.locator('#empty-state')).toBeHidden();
@@ -31,7 +31,7 @@ test('example produces Pinyin, IPA and all three Ukrainian systems without overl
 });
 
 test('script radio group changes mode without mutating source input', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/mandarin.html');
   const input = page.getByRole('textbox', { name: 'Введіть китайський текст' });
   await input.fill('中國');
   await page.getByText('繁 Трад.', { exact: true }).click();
@@ -47,7 +47,7 @@ test('copy controls write the exact visible result', async ({ page }) => {
       value: { writeText: async (text) => { window.__copiedText = text; } },
     });
   });
-  await page.goto('/');
+  await page.goto('/mandarin.html');
   await page.getByRole('button', { name: 'Приклад' }).click();
   const expected = await page.locator('#result-pinyin').textContent();
   await page.locator('[data-copy-target="result-pinyin"]').click();
@@ -56,7 +56,7 @@ test('copy controls write the exact visible result', async ({ page }) => {
 });
 
 test('clear returns to the empty state and hides issue feedback', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/mandarin.html');
   await page.getByRole('button', { name: 'Приклад' }).click();
   await page.getByRole('button', { name: 'Очистити' }).click();
   await expect(page.locator('#source-input')).toHaveValue('');
@@ -66,15 +66,18 @@ test('clear returns to the empty state and hides issue feedback', async ({ page 
 });
 
 test('keyboard users can reach the input and open contextual system help', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/mandarin.html');
   const input = page.getByRole('textbox', { name: 'Введіть китайський текст' });
-  const methodologyLink = page.getByRole('link', { name: /Методики/u });
+  const methodologyLink = page.getByRole('link', { name: 'Методики' });
   const brandLink = page.getByRole('link', { name: 'На головну сторінку' });
-  const converterLink = page.getByRole('link', { name: 'Конвертер' });
+  const cantoneseLink = page.getByRole('link', { name: 'Кантонська' });
+  const mandarinLink = page.getByRole('link', { name: 'Мандаринська' });
   await page.keyboard.press('Tab');
   await expect(brandLink).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(converterLink).toBeFocused();
+  await expect(cantoneseLink).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(mandarinLink).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(methodologyLink).toBeFocused();
   await page.keyboard.press('Tab');
@@ -88,7 +91,7 @@ test('keyboard users can reach the input and open contextual system help', async
 });
 
 test('mobile layout has no horizontal overflow at supported narrow widths', async ({ page }, testInfo) => {
-  await page.goto('/');
+  await page.goto('/mandarin.html');
   await page.getByRole('button', { name: 'Приклад' }).click();
 
   const widths = testInfo.project.name === 'mobile'
@@ -115,7 +118,7 @@ test('mobile layout has no horizontal overflow at supported narrow widths', asyn
 
 test('reduced-motion preference is respected', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/mandarin.html');
   const reduced = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   expect(reduced).toBe(true);
 });
@@ -123,10 +126,10 @@ test('reduced-motion preference is respected', async ({ page }) => {
 
 test('methodology page loads, links back to converter, and keeps comparison tables within the viewport', async ({ page }) => {
   await page.goto('/methodology.html');
-  await expect(page).toHaveTitle('Методики транскрипції — 中文 / УКРАЇНСЬКА');
+  await expect(page).toHaveTitle('Методики мандаринської транскрипції — Мандаринська / УКРАЇНСЬКА');
   await expect(page.getByRole('heading', { name: /Три системи\./u })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Методики в контексті' })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Відкрити конвертер/u })).toHaveAttribute('href', './index.html');
+  await expect(page.getByRole('link', { name: /Відкрити конвертер/u })).toHaveAttribute('href', './mandarin.html');
   const approvalLinks = page.getByRole('link', { name: /Сторінка затвердження в Інституті сходознавства/u });
   await expect(approvalLinks).toHaveCount(2);
   for (const link of await approvalLinks.all()) {
@@ -146,7 +149,7 @@ test('methodology page loads, links back to converter, and keeps comparison tabl
 
 test('Auto, Simplified and Traditional script selector segments have equal widths and heights', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/');
+  await page.goto('/mandarin.html');
   const segments = page.locator('.segmented label');
   await expect(segments).toHaveCount(3);
 
@@ -172,7 +175,7 @@ test('Auto, Simplified and Traditional script selector segments have equal width
 test('methodology page stays within the viewport across mobile and desktop widths', async ({ page }, testInfo) => {
   await page.goto('/methodology.html');
   await expect(page.getByRole('heading', { name: /Різні розв'язки/u })).toBeVisible();
-  await expect(page.locator('.site-nav').getByRole('link', { name: /Конвертер/u })).toBeVisible();
+  await expect(page.locator('.site-nav').getByRole('link', { name: 'Мандаринська' })).toBeVisible();
   await expect(page.locator('.site-nav').getByRole('link', { name: 'Методики' })).toBeVisible();
 
   const widths = testInfo.project.name === 'mobile'

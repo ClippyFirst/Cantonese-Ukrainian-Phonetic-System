@@ -1,3 +1,5 @@
+> **Historical / superseded scope notice (2026-12-19):** this document is the original Mandarin/Pinyin execution plan inherited from the source repository. It is retained for historical evidence only and is not the active product plan or acceptance contract for Cantonese. The active product is Hong Kong Cantonese → Jyutping → IPA → Ukrainian. Use [the current Cantonese handoff and task ledger](./CANTONESE-POST-MERGE-HANDOFF-2026-12-18.md), [Cantonese architecture](../../ARCHITECTURE.md) and [Cantonese product requirements](../../PRODUCT-REQUIREMENTS.md) for current work.
+
 # Master execution plan — Chinese-to-Ukrainian transcription
 **Audit snapshot:** 2026-10-20 (release-readiness and IPA traceability pass)  
 **Repository:** https://github.com/ClippyFirst/chinese-for-ukrainians  

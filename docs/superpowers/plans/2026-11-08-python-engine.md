@@ -1,3 +1,5 @@
+> **Historical implementation plan (Mandarin Python engine, 2026-11-08):** this plan concerns the inherited Pinyin/zhua engine. The active Python product is `cantonese_ukrainian` with the `cantonese-ukrainian` CLI. See [current Python package guide](../../../python/README.md) and [Cantonese handoff](../../audits/current/CANTONESE-POST-MERGE-HANDOFF-2026-12-18.md).
+
 # Python Engine Implementation Plan
 
 **Execution status: COMPLETED and merged to `main`.** This document began as an implementation plan. Its initial proposed module split was simplified during implementation; the as-built layout and exact CI evidence below supersede any target-file names that differ.

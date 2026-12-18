@@ -1,3 +1,5 @@
+> **Historical design specification (Mandarin/Pinyin, 2026-09-27):** this specification describes the inherited Mandarin product. It is not the Cantonese product design or engine contract. See [Cantonese product requirements](../../PRODUCT-REQUIREMENTS.md), [architecture](../../ARCHITECTURE.md) and [phonological token contract](../../CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md).
+
 # Chinese for Ukrainians — Product & Technical Design Specification
 
 **Date:** 2026-09-27  

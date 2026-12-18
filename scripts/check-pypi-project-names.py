@@ -2,9 +2,9 @@
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-for name in ("chinese-ukrainian-transcription", "chuktrans"):
+for name in ("cantonese-ukrainian-transcription",):
     url = f"https://pypi.org/pypi/{name}/json"
-    request = Request(url, headers={"User-Agent": "chinese-for-ukrainians-name-probe/1.0"})
+    request = Request(url, headers={"User-Agent": "cantonese-for-ukrainians-name-probe/1.0"})
     try:
         with urlopen(request, timeout=10) as response:
             print(f"{name}: REGISTERED (HTTP {response.status}); choose another distribution name.")
