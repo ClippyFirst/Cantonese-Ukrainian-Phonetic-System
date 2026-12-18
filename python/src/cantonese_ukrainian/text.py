@@ -18,10 +18,10 @@ def _is_han(value: str) -> bool:
 
 
 def transcribe_cantonese_text(source: str) -> dict[str, Any]:
-    """Context-aware Han text → Jyutping → IPA → Ukrainian proposal.
+    """Han text → ToJyutping primary/candidate readings → IPA → Ukrainian proposal.
 
-    ToJyutping resolves contextual readings. The repository's own typed IPA and
-    IPA-first Ukrainian adapters perform every downstream conversion.
+    The primary reading is an engine selection, not independently adjudicated
+    gold; candidate alternatives remain available for downstream review.
     """
     if not isinstance(source, str):
         raise TypeError("Cantonese input must be a string")
@@ -32,6 +32,7 @@ def transcribe_cantonese_text(source: str) -> dict[str, Any]:
             "tokens": [], "issues": [], "engine": "ToJyutping==3.2.0",
             "pipeline": "han-to-jyutping-to-ipa-to-ukrainian-v1",
             "selectionPolicy": "ToJyutping primary reading; alternatives are engine candidates, not adjudicated gold",
+            "segmentation": "syllable-spaced; lexical word boundaries are not asserted",
         }
 
     readings = ToJyutping.get_jyutping_list(source)
