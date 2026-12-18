@@ -72,3 +72,22 @@ The first push to `main` triggered Pages deployment successfully ([run 503778768
 - PR #2 also links this handoff from README. It is open pending checks; no claim of merge is made.
 
 The Pages workflow completed successfully, but the public site has not yet passed a manual visual/mobile smoke inspection. Deployment success is not product or linguistic acceptance.
+
+
+## Final post-merge verification — 2026-12-18
+
+This section supersedes the earlier interim statements above that PR #2 was still open or that its post-merge workflows were pending.
+
+- PR #2 (canonical handoff + missing Python package installation in the research benchmark workflow) was merged into `main`: https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/pull/2
+- Final verified `main` merge commit at this check: `344384939906fd5cff66a27c942f1b8010e2bdb7`.
+- PR #2 Quality CI: [run 50378223240](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50378223240) completed successfully, all five jobs passed.
+- Post-merge Quality checks: [run 50390864503](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50390864503) completed successfully, all five jobs passed, including Python 3.10, 3.11, 3.12 and 3.13.
+- Post-merge Research benchmark runner: [run 50390864479](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50390864479) completed successfully; all three jobs passed. This verifies the workflow repair and configured smoke/regression execution, not phonetic accuracy.
+- Post-merge GitHub Pages workflow: [run 50390864370](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50390864370) completed successfully; both build and deploy jobs passed. Manual visual inspection at desktop/mobile widths remains unperformed and is not claimed.
+- The earlier checkout/network failures and missing-`zhua` benchmark failures are superseded by these successful post-merge runs. They remain useful incident history, not current CI failures.
+- Current open issue search returned no open issues. Recent PR listing shows PR #1 and PR #2 merged; no open PRs were returned.
+- Research branches `feat/cantonese-end-to-end-benchmark-2026-12-18` and `research/gold-corpus-leakage-groups-2026-12-18` remain preserved; no branch deletion or force-push was performed.
+
+### Final status
+
+The engineering implementation, CI repair, benchmark workflow execution, documentation handoff and automated Pages deployment are merged and verified on the recorded main commit. The project remains an **engineering-verified research prototype, not a validated release**. Outstanding acceptance is evidence-limited: independent rights-cleared IPA gold with two qualified annotators and adjudication; specialist/native-reader approval of Ukrainian adaptation; complete current-trie provenance and byte-identical reproducibility; broader full-dictionary JS/Python parity; lexical segmentation/prosody validation; and manual desktop/mobile site QA. These cannot responsibly be marked complete without the required external data, qualified reviewers, and inspection evidence.
