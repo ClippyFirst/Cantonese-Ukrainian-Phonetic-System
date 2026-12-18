@@ -462,3 +462,30 @@ The official SpiCE download documentation states CC BY 4.0, permits use/copy/sha
 SpiCE remains a suitable source for a small independently re-annotated external-domain set, not a representative Hong Kong population sample. Its existing Jyutping was generated using PyCantonese and its phone tiers were force-aligned/coarsely inspected; neither is independent PyCantonese gold. Use audio and corrected orthographic transcripts only as inputs to fresh annotation, subject to the corpus documentation and ethics scope. No audio has been downloaded and no record has been admitted.
 
 Sources: [SpiCE download, license, citation and ethics](https://spice-corpus.readthedocs.io/en/latest/download/), [SpiCE corpus overview](https://spice-corpus.readthedocs.io/en/stable/).
+
+
+## ToJyutping source lineage audit and integration decision — 2026-12-18
+
+### Exact upstream artifacts
+
+- Python upstream: [CanCLID/ToJyutping](https://github.com/CanCLID/ToJyutping), inspected at current default branch; current Python package version is 3.2.0.
+- Browser upstream: [CanCLID/to-jyutping](https://github.com/CanCLID/to-jyutping), npm package 3.1.1, BSD-2-Clause. The root app pins npm tarball integrity in `package-lock.json`.
+- Python upstream `src/ToJyutping/trie.txt` current blob: `2f72975ced950786bf97e5edaea5f6f49379fefb`.
+- The trie replacement commit is `ed3630e9c1f62bd19f6bb38bdb52e9d92d3fadc1`; its parent is `2e6544cbe387c91f6badfc05a095354d06058bfe`.
+- The pre-trie `preprocess.py` at that parent explicitly downloads Rime's `jyut6ping3.dict.yaml` at commit `5b6d334a878af8cdb180bb48408fae7cf839da1c`. The Rime file blob is `129d1e937a332192858a9b88604b36d585619614`; its adjacent `LICENSE-CC-BY` blob is `f987f3daa1f8637793144323bcd10e330b8db97c` (CC BY 4.0).
+- That preprocessing script parses tab-separated entries, uses a default frequency of 0.07 when missing, selects the higher-frequency reading, breaks equal-frequency ties in favor of tone 2, and creates Simplified forms via OpenCC `t2s`. This is a concrete, source-backed lineage for the dictionary before trie encoding.
+- The later upstream commit removed the preprocessing script and added an encoded `trie.txt`; the current trie decoder is inspectable in `Trie.py` and the JavaScript port's `src/Trie.ts`.
+
+### Licensing decision
+
+The ToJyutping code repository now declares BSD-2-Clause, but its trie is derived from the pinned Rime dictionary, which is CC BY 4.0. Treat code and data separately. The app includes an attribution notice for Rime/ToJyutping and must retain the CC BY attribution for the dictionary-derived trie. Do not state that all ToJyutping data are BSD-only. The project does not copy the trie into its own source tree.
+
+### What is still not fully reproducible
+
+The upstream tree no longer contains the complete trie serialization/build script. The historical dictionary preprocessor is recoverable from Git history, but the exact encoder and a pinned OpenCC version needed to reproduce the current `trie.txt` byte-for-byte are absent. A source file lineage is now established, but a complete reproducible build chain is **PARTIAL**, not DONE_VERIFIED. A maintainer/upstream confirmation or independently reconstructed encoder plus exact hash reproduction is still required before claiming full provenance.
+
+### Runtime selection and limits
+
+The browser uses ToJyutping JS 3.1.1; Python uses ToJyutping 3.2.0. They are pinned independently, expose character-level candidates and multi-syllable readings, and may differ. The application does not use ToJyutping's own IPA output as its IPA authority: it passes Jyutping through the repository's own typed parser and IPA-first bridge. The selected first candidate remains a baseline choice, not a certainty estimate. Candidate lists and abstentions are surfaced.
+
+No Words.hk, WenetSpeech-Yue, CantoMap, CC-Canto or unlicensed dictionary files were copied into this repository.

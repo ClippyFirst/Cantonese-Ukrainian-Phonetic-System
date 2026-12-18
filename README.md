@@ -2,7 +2,7 @@
 
 **Гонконгська кантонська вимова → LSHK Jyutping → IPA → українська практична транскрипція.**
 
-**Статус: research baseline; Cantonese converter is not implemented.** This repository currently contains a mirrored Mandarin implementation. It must not be used or presented as a Cantonese converter: its current runtime resolves Mandarin Pinyin and its existing three output methods are Mandarin-specific.
+**Статус: experimental Cantonese text converter is implemented; not release-ready.** The original home page remains the inherited Mandarin converter. A separate Cantonese page at [`cantonese.html`](./cantonese.html) now converts text through contextual ToJyutping → project IPA adapter → Ukrainian proposal. It is a research prototype with unresolved data reproducibility, IPA gold, segmentation and expert-validation gates.
 
 ## Product target
 
@@ -15,7 +15,7 @@ The inherited Mandarin methods Кірносова, Кірносова—Ціса
 
 ## Experimental Cantonese component
 
-A standalone experimental LSHK Jyutping syllable parser and broad IPA adapter now exists at `src/cantonese/jyutping-ipa.js`. A separate reference file covers all 60 scheme-listed rimes plus the two syllabic nasals, with explicit character-table attestation and a flagged `oei` source discrepancy. A matching experimental Python adapter lives in `python/src/cantonese_ukrainian/ipa.py`; both adapters distinguish official scheme membership from character-table attestation. An IPA-first Ukrainian practical adapter proposal is also implemented in `src/cantonese/ukrainian-practical.js` and mirrored in Python; its 60-rime outputs are proposals, with aspiration and front-rounded vowels still under review. Its 2,336-form attestation list is pinned to the LSHK character table; its IPA convention is based on Matthews & Yip (2011: 461–463), following PyCantonese 5.0.0. Run `npm run test:cantonese-ipa` for its focused regression tests. This component does **not** perform contextual Han-to-Jyutping conversion and is not connected to the inherited Mandarin UI or Python runtime. It is not a Cantonese converter.
+A standalone experimental LSHK Jyutping syllable parser and broad IPA adapter now exists at `src/cantonese/jyutping-ipa.js`. A separate reference file covers all 60 scheme-listed rimes plus the two syllabic nasals, with explicit character-table attestation and a flagged `oei` source discrepancy. A matching experimental Python adapter lives in `python/src/cantonese_ukrainian/ipa.py`; both adapters distinguish official scheme membership from character-table attestation. An IPA-first Ukrainian practical adapter proposal is also implemented in `src/cantonese/ukrainian-practical.js` and mirrored in Python; its 60-rime outputs are proposals, with aspiration and front-rounded vowels still under review. Its 2,336-form attestation list is pinned to the LSHK character table; its IPA convention is based on Matthews & Yip (2011: 461–463), following PyCantonese 5.0.0. Run `npm run test:cantonese-ipa` for its focused regression tests. The separate Cantonese text path now uses pinned `to-jyutping@3.1.1` in the browser and `ToJyutping==3.2.0` in Python. It preserves per-code-point source spans, candidates, multiple syllables per character, punctuation, unresolved characters and typed IPA/Ukrainian statuses. It is linked from the main navigation. Its output is syllable-spaced; lexical word boundaries are not asserted. Python/JS engine package versions differ, so exact engine parity remains a verification task.
 
 ## Current research and specifications
 
@@ -25,6 +25,17 @@ A standalone experimental LSHK Jyutping syllable parser and broad IPA adapter no
 - [Ukrainian practical transcription proposal](./docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md)
 
 The Ukrainian proposal explicitly distinguishes /ts/ → ц from [tɕ]/[tʃ] → ч; /h/ from /x/ (proposed г vs х); /ŋ/ from /n/; and reserves дз, дж and ґ for source-backed /d͡z/, /d͡ʒ/ and /g/. Aspiration notation and several vowel/rime choices remain under review. Proposed mappings are not validated gold.
+
+## Current Cantonese converter
+
+Open [`Кантонський конвертер`](./cantonese.html). The browser page keeps the inherited Mandarin converter separate. The Python API is `cantonese_ukrainian.transcribe_cantonese_text()`.
+
+- Engine reading selection: ToJyutping (contextual candidate trie; not accepted as gold).
+- IPA: repository-owned Jyutping parser and broad IPA adapter, with lexical tone retained in the IPA output.
+- Ukrainian: repository-owned IPA-keyed proposal; rows remain `PROPOSED` or `REVIEW_REQUIRED` and unsupported IPA abstains.
+- Text output currently spaces syllables and preserves source punctuation; it does not claim validated lexical word segmentation.
+- ToJyutping's historical trie lineage is traced to a pinned Rime dictionary source and OpenCC variant conversion, but its exact serializer/build recipe is missing upstream. See the source research and third-party notices.
+- IPA benchmark protocol and dataset assessment: [`research/cantonese-ipa-benchmark/`](./research/cantonese-ipa-benchmark/README.md). No independent IPA gold records have been admitted.
 
 ## Required engineering sequence
 
@@ -56,4 +67,9 @@ These commands currently exercise the inherited Mandarin implementation. They do
 
 ## Release status
 
-**Not release-ready; not yet a functioning Cantonese prototype.** Engine selection, Cantonese data provenance, contextual gold fixtures, the Ukrainian vowel/rime table, aspiration and velar-nasal spelling decisions, independent review, and runtime implementation remain open.
+**Not release-ready; an experimental end-to-end text path now exists.** Remaining gates include byte-for-byte ToJyutping trie rebuild, pinned compatible JS/Python engine parity, independent IPA gold data, word segmentation review, Ukrainian vowel/rime/aspiration/velar-nasal decisions, and specialist/native-reader validation.
+
+
+## Independent Cantonese → IPA benchmark research
+
+See [`research/cantonese-ipa-benchmark/README.md`](../research/cantonese-ipa-benchmark/README.md) for the source comparison, licensing limits and executable IPA-PER/tone/coverage scorer. The public yue-g2p-benchmark and xjyutping published scores evaluate Han-to-Jyutping, not direct IPA accuracy. SpiCE's existing phone tier is force-aligned from a PyCantonese-derived pronunciation dictionary and was not manually corrected; it is not independent IPA gold. HKCAC has historical IPA transcription and CUSYL is a strong syllable/acoustic candidate, but access, rights and label formats are not yet admitted.

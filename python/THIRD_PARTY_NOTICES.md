@@ -13,3 +13,14 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 The JSON file is generated from the pinned npm dependency by `npm run generate:data`; do not edit it manually.
+
+
+## ToJyutping runtime — source code and bundled trie data
+
+- JavaScript package: `to-jyutping@3.1.1`, BSD-2-Clause code license; npm tarball integrity: `sha512-8dqSOTbYC5pBs1DQtC9olmFLhf/pzKqxMfQLRUYu1BXXtWgqyS8dSFy9mHuF0cHjgjtX86pCBvGIvKzzlVM6lw==`.
+- Python package: `ToJyutping==3.2.0`, upstream repository https://github.com/CanCLID/ToJyutping, BSD-2-Clause code license.
+- The upstream pre-trie `preprocess.py` downloads Rime's `jyut6ping3.dict.yaml` at commit `5b6d334a878af8cdb180bb48408fae7cf839da1c`, selects readings by dictionary frequency (default 0.07; frequency tie-break favors tone 2), and creates Simplified forms with OpenCC. The pinned Rime source file is CC BY 4.0; Rime's `LICENSE-CC-BY` blob is `f987f3daa1f8637793144323bcd10e330b8db97c`.
+- The generated trie is a derivative of Rime dictionary data, not merely source code. The current ToJyutping repository declares BSD-2-Clause, while the historical preprocessor's Rime input is CC BY 4.0. Treat code and data separately; do not describe the trie as BSD-only.
+- The historical dictionary preprocessor and source commit are recoverable, but the exact trie serialization/build script and a pinned OpenCC version are not present in the current upstream tree. Source lineage is materially traced, but byte-for-byte reproducibility is not verified. This project consumes the pinned upstream package and does not copy or modify its trie.
+
+Attribution: CanCLID, *ToJyutping*, https://github.com/CanCLID/ToJyutping; Rime Cantonese, `jyut6ping3.dict.yaml`, commit `5b6d334a878af8cdb180bb48408fae7cf839da1c`, https://github.com/rime/rime-cantonese; Linguistic Society of Hong Kong Jyutping scheme. The selected Jyutping is passed through this project's own parser, IPA adapter and IPA-keyed Ukrainian proposal tables.

@@ -453,3 +453,14 @@ The JavaScript and Python adapter test suites now iterate over every one of the 
 | Merge/release/deployment | DEFERRED | Reassess only after research, licensing and product acceptance gates pass. |
 
 **Readiness decision:** partial, engineering-verified Cantonese research prototype; not a functioning end-to-end Cantonese text converter and not release-ready. Green CI verifies engineering reproducibility and adapter consistency, not linguistic accuracy, dataset rights or Ukrainian user acceptance.
+
+
+## Text-converter integration pass — 2026-12-18
+
+- Added a separate Cantonese browser page at `cantonese.html`; the inherited Mandarin home page remains separate and its three Mandarin output methods were not repurposed.
+- Added `transcribeCantoneseText()` in `src/cantonese/text-converter.js`: ToJyutping JS 3.1.1 candidate resolution → repository Jyutping parser → IPA → Ukrainian proposal. Per-code-point spans, candidate lists, multi-syllabic character readings, punctuation passthrough, unknown-character preservation and unsupported statuses are retained.
+- Added Python `transcribe_cantonese_text()` using ToJyutping 3.2.0 and the same local downstream IPA/Ukrainian adapters.
+- Added JS/Python tests and browser regression test; final status awaits GitHub Actions on the candidate commit.
+- The output is syllable-spaced and does not assert word segmentation. JS and Python ToJyutping package versions differ; cross-runtime engine-output parity must be checked and version alignment remains open.
+- ToJyutping trie lineage now traced to Rime Cantonese dictionary commit `5b6d334a878af8cdb180bb48408fae7cf839da1c` (CC BY 4.0) and OpenCC traditional/simplified conversion, but the exact trie encoder/OpenCC version are not recoverable from current upstream source. Mark provenance `PARTIAL`, not complete.
+- Added an IPA-specific benchmark protocol with an empty gold template, leakage/independent-annotation validator, segmental PER, exact syllable accuracy, tone accuracy and coverage scorer. It correctly refuses accuracy scoring when there are no adjudicated IPA gold records.

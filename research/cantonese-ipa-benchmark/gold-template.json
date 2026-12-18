@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "corpus_id": "cantonese-ipa-gold-v1",
+  "ipa_convention": "pycantonese-matthews-yip-2011-461-463-adapted-v1",
+  "purpose": "Empty template. No gold records are admitted yet.",
+  "records": []
+}

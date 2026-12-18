@@ -157,3 +157,12 @@ The IPA-first mapping data are proposals, not a validated standard. The direct v
 
 References:
 - Pompino-Marschall, Bernd, Elena Steriopolo & Marzena Żygis (2017), “Ukrainian”, Journal of the International Phonetic Association, DOI: https://doi.org/10.1017/S0025100316000372. https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/ukrainian/D20ECF62B57E4162670BD938A4B8EA33
+
+
+## End-to-end text implementation — 2026-12-18
+
+The separate experimental browser page is `cantonese.html`; its implementation is `src/cantonese/text-converter.js` and `src/cantonese/text-ui.js`. It uses ToJyutping only to select contextual Jyutping readings/candidates. Every selected syllable then passes through the repository's own Jyutping parser → IPA adapter → IPA-keyed Ukrainian proposal. The UI displays Jyutping, IPA, Ukrainian, candidate readings, per-code-point spans, and unresolved/review statuses. Python exposes the same conceptual operation as `cantonese_ukrainian.transcribe_cantonese_text()`.
+
+The first implementation is deliberately conservative: it preserves unknown Han characters, punctuation and non-Han text; retains multiple syllables for a single character; rejects engine/source alignment mismatch; and does not invent a Ukrainian output for unsupported IPA. Its display uses syllable spacing because ToJyutping's character-level API does not expose validated lexical word boundaries. Do not call that output natural orthographic word segmentation.
+
+The IPA-first mapping remains a proposal. The new full-text runtime does not upgrade any Ukrainian mapping row to VERIFIED. Native-reader evaluation of aspiration notation, velar nasal, front-rounded vowels, glide spelling, and tone display is still required.

@@ -34,3 +34,19 @@ The separate experimental `cantonese_ukrainian` package exposes:
 - `transcribe_jyutping_syllable(value)` to connect those adapters for one syllable. It returns the inspectable IPA token plus a nested `ukrainian` result. Unsupported IPA stays explicit; outputs remain proposals, not validated orthography.
 
 This is not contextual Han-text G2P or a complete Cantonese converter. See `docs/CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md` and `docs/CANTONESE-ADAPTATION-AUDIT.md` for scope and evidence gates.
+
+
+## Experimental Cantonese full-text API
+
+The separate `cantonese_ukrainian` namespace exposes a text-level pipeline:
+
+```python
+from cantonese_ukrainian import transcribe_cantonese_text
+result = transcribe_cantonese_text("香港人講廣東話。")
+print(result["jyutping"])
+print(result["ipa"])
+print(result["ukrainian"])
+print(result["tokens"])  # source spans, candidate readings, IPA and status
+```
+
+This uses `ToJyutping==3.2.0` for contextual Jyutping selection, then the repository's own Jyutping → IPA → Ukrainian proposal adapters. It preserves unknown Han and punctuation. The current display is syllable-spaced, not a validated word segmentation. IPA and Ukrainian outputs are research proposals; no independent IPA gold accuracy is claimed.

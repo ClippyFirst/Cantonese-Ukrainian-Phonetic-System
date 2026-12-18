@@ -1,0 +1,6 @@
+{
+  "id": "common-tojyutping-001",
+  "text": "咁啱",
+  "jyutping": ["gam3", "ngaam1"],
+  "scope": "cross-runtime smoke parity only; not independent pronunciation gold"
+}
