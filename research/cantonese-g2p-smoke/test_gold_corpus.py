@@ -20,6 +20,7 @@ def base_record():
             "locator": "turn-014",
             "license": "Project-owned annotation; source audio access restricted",
             "redistribution": "not_redistributable",
+            "leakage_groups": ["speaker:anon-001", "session:anon-session-001"],
         },
         "annotations": [
             {"annotator_id": "annotator-a", "jyutping": "SYNTHETIC-PLACEHOLDER", "segmentation": ["SYNTHETIC-TEST-TOKEN"]},
@@ -57,7 +58,29 @@ class GoldCorpusValidationTests(unittest.TestCase):
         second["id"] = "same-source-train"
         second["split"] = "train"
         errors = validate({"schema_version": 1, "corpus_id": "x", "records": [first, second]})
-        self.assertTrue(any("leaks across" in e for e in errors))
+        self.assertTrue(any("source_id" in e and "leaks across" in e for e in errors))
+
+    def test_related_speaker_or_session_cannot_leak_across_splits(self):
+        first = base_record()
+        second = base_record()
+        second["id"] = "related-speaker-record"
+        second["source"]["source_id"] = "different-recording-id"
+        second["source"]["leakage_groups"] = ["speaker:anon-001", "session:anon-session-002"]
+        second["split"] = "train"
+        errors = validate({"schema_version": 1, "corpus_id": "x", "records": [first, second]})
+        self.assertTrue(any("speaker:anon-001" in e and "leaks across" in e for e in errors))
+
+    def test_missing_leakage_groups_are_rejected(self):
+        row = base_record()
+        row["source"].pop("leakage_groups")
+        errors = validate({"schema_version": 1, "corpus_id": "x", "records": [row]})
+        self.assertTrue(any("leakage_groups must be a non-empty array" in e for e in errors))
+
+    def test_unknown_fields_are_rejected(self):
+        row = base_record()
+        row["source"]["license_guess"] = "MIT"
+        errors = validate({"schema_version": 1, "corpus_id": "x", "records": [row]})
+        self.assertTrue(any("unknown field 'license_guess'" in e for e in errors))
 
     def test_non_adjudicated_record_cannot_claim_gold_target(self):
         row = base_record()

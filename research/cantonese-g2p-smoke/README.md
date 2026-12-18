@@ -19,16 +19,17 @@ The capture runners retain raw outputs and environment/timing metadata. The pari
 
 ## Gold corpus: admission requirements
 
-`gold-corpus-template.json` is intentionally empty. The schema is in `gold-corpus.schema.json`; the executable process gate is `validate_gold_corpus.py`.
+`gold-corpus-template.json` is intentionally empty. The record schema is in `gold-corpus.schema.json`; the executable process gate is `validate_gold_corpus.py`.
 
 A record may be marked `ADJUDICATED` only when it has:
 - the exact Hong Kong Cantonese text, enough surrounding context, and an explicit intended interpretation;
 - source citation, stable locator, declared license/rights status, and source artifact SHA-256 where available;
 - two independent annotations with distinct anonymized annotator IDs;
 - a named adjudicator, a rationale, adjudicated Jyutping and IPA, and an explicit IPA convention;
-- one fixed split assignment.
+- one fixed split assignment;
+- one or more anonymized `source.leakage_groups` identifiers for every related speaker, recording session, transcript lineage, or derived excerpt.
 
-A source ID must not cross train/validation/test/challenge splits. For stronger leakage control, group related speakers, recordings, sessions, transcripts and derived excerpts under the same source ID. This validator checks only the ID-level rule; it cannot discover semantic overlap or certify a license.
+A source ID must not cross train/validation/test/challenge splits. Nor may any leakage-group ID cross those splits: for example, two different recordings from the same participant must remain in one split. Use stable anonymized group IDs such as `speaker:participant-001`, `session:session-014`, or `transcript:source-document-02`. Add all applicable groups to each record. This prevents obvious participant/session/source leakage when identifiers are supplied; it cannot detect semantic overlap if the curator fails to link related records. This validator does not certify a license or linguistic correctness.
 
 Use source material independent of the engines under evaluation. In particular, HKCanCor and Rime-Cantonese are documented sources for PyCantonese's G2P mapping and must not be presented as independent held-out PyCantonese test data. Keep any restricted audio/transcripts outside the public repository; publish only metadata or derived annotations when the applicable rights permit it.
 
