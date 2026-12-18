@@ -587,3 +587,25 @@ PyCantonese 4.2.0 exposes `segment(text, offsets=True)` and has a matching publi
 The cost is not hypothetical: the PyCantonese wheel is 41,244,134 bytes, the Rustling wheel is 1,694,642 bytes, and the model file is 34,037,187 bytes. The current Cantonese page blocks remote scripts and all network connections through CSP (`script-src 'self'`, `connect-src 'none'`). A network-loaded Pyodide option would change the offline/privacy contract; a local option would add roughly 43 MB of wheels plus the Pyodide runtime. No such change was made without a product decision.
 
 YUE-016 is therefore **PARTIAL**, not DONE_VERIFIED. Its remaining acceptance is: choose and document the payload/network policy; pin a matched Pyodide/PyCantonese/Rustling set; verify browser installation and Python/browser source-offset parity; measure cold-load size/latency; complete the model/data license inventory; and handle sentence prosody/tone sandhi as a separate evidence-backed work item.
+## Final continuation verification — 2026-12-18
+
+- Code/documentation head immediately before this final handoff refresh: `c4f9a59d49d92e30ff628f1ce8082a06a18bf5e5`; branch `chore/mirror-chinese-base-2026-12-17`; base `main` at `afb3501b9a07be1418713617a8c8b1a1512a37ee`; 246 commits ahead, 0 behind.
+- Exact-head [Quality CI #184](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50294097112) succeeded with **5/5 jobs**. Python 3.10, 3.11, 3.12 and 3.13 each passed 32 tests; browser regressions passed 67 with 1 skipped; the run also completed wheel/sdist builds, generated-data determinism, JS/Python suites, Cantonese adapters, benchmark/corpus validators, production build and release checks.
+- Exact-head [Cantonese G2P smoke #87](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50294097167) succeeded on the same SHA. Its six fixed fixtures remain NOT_GOLD; 25 aligned rows are smoke parity only.
+- PR #1 title/body were refreshed to remove stale claims that the text converter and source spans were unfinished. PR #1 remains open Draft and unmerged. The active branch is the only open/recent PR branch; no review comments were found. The previously identified feature and research branches remain preserved.
+- This final handoff refresh is documentation-only. No runtime code, data, CSP, dependencies, external network behavior, corpus imports, license selection, merge, release or deployment was changed.
+
+### Final task ledger
+
+| ID | Status | Genuine remaining acceptance |
+|---|---|---|
+| YUE-011 — ToJyutping current-trie provenance | PARTIAL | Initial Rime/OpenCC pre-trie path traced; later trie updates lack source snapshots/generator. Need current file-level inventory, exact build inputs/encoder/OpenCC version, byte-identical rebuild and data-rights review. Do not redistribute trie. |
+| YUE-012 — Experimental Han → Jyutping candidates → IPA → Ukrainian path | DONE_VERIFIED (experimental scope) | Browser/Python APIs, source spans, candidates, IPA-first adaptation, unsupported states and abstention are implemented and CI-tested. No gold G2P or word-level accuracy claim. |
+| YUE-013 — IPA benchmark protocol/scorer | DONE_VERIFIED (protocol only) | Validator/scorer and guardrails are tested; no independent gold records or IPA accuracy result. |
+| YUE-014 — Ukrainian practical spelling | PARTIAL | Independent Cantonese phonetics/orthography expert review and native-reader evaluation remain required. |
+| YUE-015 — JS/Python ToJyutping parity | DONE_VERIFIED (six NOT_GOLD fixtures only) | 25 smoke rows agree; full dictionary/corpus parity is unverified. |
+| YUE-016 — Word segmentation and sentence prosody | PARTIAL | PyCantonese 4.2.0/Rustling 0.8.0 is a technically plausible offset segmenter candidate, but not integrated. Its wheels total ~43 MB plus Pyodide runtime; current offline CSP blocks remote loading. Need payload/network policy, actual browser install, cross-runtime offsets, performance and file-level license review. Prosody/tone sandhi remains separate and unresolved. |
+| YUE-017 — Independent IPA gold | BLOCKED | Rights-cleared speech/text, two qualified independent annotators, adjudication, explicit IPA convention and leakage-safe splits are still missing. |
+| YUE-018 — Merge/release/deployment | DEFERRED | PR remains Draft; linguistic, corpus, provenance and product acceptance gates are not met. |
+
+**Final readiness:** partial, engineering-verified research prototype; **not release-ready**. Green CI proves software/build integrity and limited smoke parity, not independent pronunciation accuracy, complete current-trie provenance, lexical segmentation/prosody, expert-validated Ukrainian spelling or complete third-party data clearance.
