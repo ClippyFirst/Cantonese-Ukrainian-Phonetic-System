@@ -11,6 +11,7 @@ export default defineConfig({
         mandarin: 'mandarin.html',
         methodology: 'methodology.html',
         cantonese: 'cantonese.html',
+        cantoneseMethodology: 'cantonese-methodology.html',
       },
     },
   },
