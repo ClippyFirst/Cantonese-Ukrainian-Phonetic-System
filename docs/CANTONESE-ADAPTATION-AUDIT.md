@@ -694,3 +694,14 @@ This section supersedes the earlier blanket statement that the ToJyutping trie w
 | YUE-018 — Merge/release/Pages deployment | BLOCKED | Not blocked by a blanket claim that the identified BSD/CC-BY dependencies cannot be redistributed. Still blocked as a validated public service by absent independent IPA gold/accuracy, specialist Ukrainian acceptance, broader parity and unresolved complete trie reproducibility/product acceptance. |
 
 **Readiness:** engineering-verified partial research prototype; not release-ready. The green CI proves the implemented code and build pipeline, not independent Cantonese pronunciation accuracy, lexical segmentation, sentence prosody or accepted Ukrainian orthography.
+
+
+## Final branch closeout — 2026-12-18
+
+- Final tested implementation/configuration HEAD: `501bdfcd9774e73c8243c2417d705cd8892fd5b0`.
+- Exact-head Quality CI [run #197](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50343907881): **success, 5/5 jobs**. Python 3.10–3.13 each passed 32 tests; the main verify job passed clean wheel/sdist, Python and JS suites, Cantonese adapter/rime/Ukrainian/text tests, corpus/benchmark validators, notice validation and production-bundle notice check, deterministic generation, production build, release constraints and browser regressions.
+- Browser regression result on that head: **67 passed, 1 skipped**. Exact-head Cantonese G2P smoke [run #100](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50343907883): **success**; six NOT_GOLD fixtures / 25 aligned rows, no accuracy scoring.
+- PR [#1](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/pull/1) remains open Draft and unmerged. The branch is **267 commits ahead, 0 behind** `main`; no branches were deleted or rewritten.
+- This closeout is documentation-only; the tested implementation/configuration head above is unchanged. No local tests are claimed, no merge/release was performed, and no Pages deployment is claimed.
+- The next genuine blockers remain independent IPA gold/adjudication, expert/native-reader acceptance of Ukrainian mappings, broader JS/Python corpus parity, lexical segmentation/prosody, and complete current-trie source rebuild/provenance. The project remains an engineering-verified partial research prototype, not release-ready.
+
