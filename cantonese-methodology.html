@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none';">
+  <meta name="description" content="Методика експериментальної системи передачі гонконгської кантонської вимови українською: Jyutping → IPA → українська практична пропозиція.">
+  <title>Методика кантонської транскрипції — Кантонська / українська</title>
+  <link rel="stylesheet" href="./src/styles/main.css">
+  <link rel="stylesheet" href="./src/styles/redesign.css">
+  <link rel="stylesheet" href="./src/styles/cantonese.css">
+</head>
+<body>
+  <main class="page-shell cantonese-shell">
+    <header class="site-header">
+      <div class="topline">
+        <a class="brand brand-link" href="./index.html" aria-label="На головну сторінку">
+          <span class="brand-mark" aria-hidden="true">粵</span>
+          <span>КАНТОНСЬКА / УКРАЇНСЬКА</span>
+        </a>
+        <nav class="site-nav" aria-label="Основна навігація">
+          <a href="./index.html">Конвертер</a>
+          <a href="./cantonese-methodology.html" aria-current="page">Методика</a>
+          <a href="./mandarin.html">Мандаринська</a>
+        </nav>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Гонконгська кантонська · методика</p>
+          <h1>Від Jyutping <em>до українського запису.</em></h1>
+          <p class="subtitle">Кантонський результат будується через окремі фонетичні рівні. Це не конвертація за мандаринським Pinyin і не застосування систем, розроблених для путунхуа.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <div class="workspace-bar"><div class="section-title"><span class="section-number">01</span><div><p class="section-kicker">Мовний різновид</p><h2>Гонконгська кантонська</h2></div></div></div>
+      <div class="result-card">
+        <p>Проєкт орієнтований на кантонську Гонконгу. Для латинського подання використовується Jyutping за схемою Linguistic Society of Hong Kong (LSHK). Не слід ототожнювати кантонську з мандаринською лише тому, що обидві мови можуть записуватися китайськими ієрогліфами.</p>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="workspace-bar"><div class="section-title"><span class="section-number">02</span><div><p class="section-kicker">Послідовність</p><h2>Фонетичний конвеєр</h2></div></div></div>
+      <div class="result-card">
+        <ol>
+          <li><strong>Кантонський текст.</strong> Вхідні ієрогліфи аналізуються окремо від мандаринської вимови.</li>
+          <li><strong>Jyutping.</strong> ToJyutping повертає основне читання та альтернативні кандидати; основне читання не вважається незалежно підтвердженим gold.</li>
+          <li><strong>IPA.</strong> Власний адаптер проєкту перетворює структуровані Jyutping-склади на широку IPA-форму зі збереженням лексичного тону.</li>
+          <li><strong>Українська практична пропозиція.</strong> Окремий IPA-ключований адаптер пропонує українське написання. Непідтримані або неперевірені форми не повинні мовчки вгадуватися.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="workspace-bar"><div class="section-title"><span class="section-number">03</span><div><p class="section-kicker">Межі поточної версії</p><h2>Що результат означає — і чого не означає</h2></div></div></div>
+      <div class="result-card">
+        <ul>
+          <li>Це експериментальна дослідницька реалізація, а не затверджений стандарт української кантонської транскрипції.</li>
+          <li>Вивід розділяє склади; підтвердженої лексичної сегментації слів наразі немає.</li>
+          <li>Тонові сандхі та повна просодія фрази не моделюються.</li>
+          <li>Незалежний IPA gold-корпус і вимір точності ще не доступні; згода двох рушіїв сама по собі не є доказом правильності.</li>
+          <li>Українські відповідники потребують незалежної перевірки фахівцями з кантонської фонетики й української орфографії та оцінки носіями української.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="feedback-panel">
+      <div class="feedback-copy"><p class="section-kicker">Джерела й специфікації</p><h2>Дослідницька документація</h2><p>Докладні правила, джерельні обмеження, ліцензії та статуси перевірок підтримуються в репозиторії.</p></div>
+      <div class="feedback-link"><a href="./docs/CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md">Контракт фонологічних токенів ↗</a><br><a href="./docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md">Українська практична пропозиція ↗</a><br><a href="./docs/CANTONESE-ENGINE-SOURCE-RESEARCH.md">Дослідження рушія та джерел ↗</a></div>
+    </section>
+
+    <footer class="site-footer"><div><strong>КАНТОНСЬКА → IPA → УКРАЇНСЬКА</strong><span>Експериментальний інструмент для гонконгської кантонської.</span></div><div><a href="./index.html">Відкрити кантонський конвертер</a> · <a href="./THIRD_PARTY_NOTICES.md">Ліцензії та атрибуція</a></div></footer>
+  </main>
+</body>
+</html>
