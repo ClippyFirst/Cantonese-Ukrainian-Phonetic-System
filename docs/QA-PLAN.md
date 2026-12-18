@@ -9,7 +9,7 @@ npm ci
 npm run validate:third-party-notices
 npm run generate:data
 git diff --exit-code -- src/generated/transcription-map.js python/src/zhua/data/zh-in-ua.csv python/src/cantonese_ukrainian/data
-python -m pip install -e "python[test,legacy-mandarin]"
+python -m pip install -e "python[test]"
 python -m pytest -q python/tests
 npm test
 npm run test:cantonese-ipa
