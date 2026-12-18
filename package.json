@@ -2,7 +2,7 @@
   "name": "chinese-for-ukrainians",
   "private": true,
   "version": "0.1.0",
-  "description": "Chinese to Ukrainian transcription utility for Ukrainian-speaking users.",
+  "description": "Hong Kong Cantonese to Ukrainian phonetic transcription research prototype.",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
