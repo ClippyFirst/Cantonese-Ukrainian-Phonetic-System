@@ -20,3 +20,12 @@ The validator also rejects unknown keys at document, record, source, annotation,
 ## Verification
 
 Pending exact-HEAD GitHub Actions after commit.
+
+
+## Schema/document contract correction — 2026-12-18
+
+A consistency review found that the original JSON Schema described a single record at its root, while both `gold-corpus-template.json` and `validate_gold_corpus.py` operate on a corpus document envelope. This meant the published schema could not validate the actual empty template.
+
+Corrected `gold-corpus.schema.json` to define the corpus envelope (`schema_version`, `corpus_id`, optional `purpose`, and `records`) and place the existing record contract under `$defs/record`. Updated the harness README to distinguish structural JSON Schema validation from semantic/cross-record checks performed by the Python validator. Added a regression test asserting that the schema root and record item reference match the template/validator contract.
+
+This correction adds no corpus records, pronunciations, licenses or benchmark claims. Cross-record leakage and distinct-person constraints remain enforced by the executable validator because they are not expressible as portable basic JSON Schema constraints. Exact-head CI is required before marking this change verified.
