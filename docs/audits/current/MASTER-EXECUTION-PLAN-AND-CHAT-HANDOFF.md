@@ -907,3 +907,14 @@ The JavaScript and Python integration suites now exercise every row in the exist
 - Existing blockers are unchanged: no independently annotated Cantonese gold corpus; contextual Han-text G2P, segmentation and source-span pipeline remain unimplemented; full ToJyutping trie provenance remains unresolved; Ukrainian proposal still requires expert/native-reader validation. The 60-rime integration suite verifies adapter consistency, not those linguistic acceptance criteria.
 
 The above exact-head CI evidence applies to code HEAD `d064e504...`; any subsequent documentation-only commit must receive its own exact-HEAD CI verification before that new SHA is called fully verified.
+
+
+## Full LSHK character-table Jyutping inventory IPA parser coverage — 2026-12-18
+
+The JavaScript and Python adapter suites now iterate over all 2,336 forms in the existing LSHK-attested Jyutping character-table inventory. For every form, tests verify normalization, the inventory provenance tag, a supported typed tone contour, a non-empty segmental IPA representation, and the complete IPA serialization. This is structural/parser coverage only: it does not add pronunciations, establish independent phonetic gold labels, or claim Ukrainian orthography validation.
+
+- Task YUE-010 — exhaustive parser coverage for the existing 2,336-form LSHK inventory: **DONE_VERIFIED**.
+- [Quality workflow #151](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50266001397): **success, 5/5 jobs**, exact tested code HEAD `88616c1685e93b530eef0a07e60b3c3f447a3e65`. Main `verify` passed generated-data determinism, clean wheel/sdist checks, Python and JavaScript tests, corpus protocol, Jyutping/IPA adapters including all 2,336 forms, full LSHK rime/IPA matrix, IPA-first Ukrainian adapter, benchmark/acoustic validators, production build, conversion benchmark, release constraints and browser regression tests. Python package matrix passed on 3.10, 3.11, 3.12 and 3.13.
+- [Cantonese G2P smoke #54](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50266001090): **success**.
+- The branch remains `chore/mirror-chinese-base-2026-12-17`; PR #1 remains open Draft and unmerged. No merge, release, deployment, dataset import or licensing change was made.
+- Remaining acceptance blockers: independently annotated Cantonese gold corpus and expert review; contextual Han-text G2P with segmentation/source spans; verified full ToJyutping trie provenance; Ukrainian expert/native-reader validation. These are not satisfied by inventory parser coverage.
