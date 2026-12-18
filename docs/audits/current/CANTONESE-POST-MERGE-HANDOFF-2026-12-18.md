@@ -121,3 +121,46 @@ The Cantonese wheel and source distribution now include only the `cantonese_ukra
 ### Active browser test scope
 
 The active Playwright directory now contains Cantonese-only browser coverage (root and compatibility routes, methodology, keyboard/accessibility, responsive layout, copy behavior and visual screenshots). The inherited Mandarin converter/tone browser suites were moved to `tests/legacy-mandarin-browser/`, outside the active Playwright test directory. The static source audit continues to assert that the legacy files remain clearly scoped and are not shipped.
+
+
+## Final product alignment, verification and deployment — 2026-12-19
+
+### Git state and PR reconciliation
+
+- Starting `main` before the Cantonese product-alignment work: `1e13…` (the base recorded by PR #5 at creation).
+- Dedicated implementation branch: `fix/cantonese-first-product-interface-2026-12-18`; final branch head before merge: `582bcbcaa6fb74ce6da9295c980408d7032ec6bd`.
+- PR #5 [Make the shipped product and engines Cantonese-first](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/pull/5) merged by squash as `a1bf77d1e243b5c194d1cf3a6a0bf7637fd560c7`.
+- One standalone commit `59ae8f628d7b2a6370586373cad8eba23e12cabc` added the Cantonese methodology HTML to `main` while synchronizing the feature branch. The same file content was synchronized into PR #5 before merge; the resulting merge is clean and the full feature branch passed CI. No history rewrite or force-push was used.
+- PR #4 was closed as superseded after its useful Cantonese design/accessibility changes were ported into PR #5. Its branch `feat/cantonese-first-homepage-2026-12-18` was left untouched. Other research/benchmark branches were preserved.
+
+### Exact verification evidence
+
+- PR Quality CI run [50403970226](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50403970226): **5/5 jobs passed**. This includes Python 3.10–3.13, clean Cantonese wheel and sdist install, Python tests, JavaScript/integration tests, Cantonese Jyutping/IPA adapters, LSHK 60-rime reference matrix, IPA-first Ukrainian proposal, full-text converter, benchmark protocol/corpus guardrails, production build/release checks and browser regression.
+- Browser regression: **31 passed**. Active Playwright tests now cover Cantonese routes only; archived Mandarin browser tests are outside `tests/browser/`.
+- Post-merge Quality CI run [50404468201](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50404468201): **5/5 jobs passed** on the merge commit.
+- Research benchmark run [50404468251](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50404468251): **3/3 jobs passed**. This is smoke/protocol evidence, not a Cantonese accuracy score.
+- GitHub Pages deployment [50404468242](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50404468242): **2/2 jobs passed**, deployed `a1bf77d1e243b5c194d1cf3a6a0bf7637fd560c7` to [the public site](https://clippyfirst.github.io/Cantonese-Ukrainian-Phonetic-System/).
+- Visual evidence artifact `redesign-visual-qa` (artifact `17273192799` from run `50403970226`) contains 15 screenshots: desktop 1280 px and 320/360/390/430 px for the converter and methodology. Screenshots were inspected. This found and led to a fix for the methodology resource-link overflow at 320 px and removed its remaining Mandarin navigation link. The final browser run passed after the fix.
+- Direct live-page inspection through the available web viewer was unavailable, so the live HTTP rendering was not independently inspected. Pages deployment and CI-generated screenshots are verified; keep manual live-site QA as an explicit remaining item rather than claiming it was performed.
+
+### Final task ledger
+
+| Workstream | Status | Evidence / remaining acceptance |
+|---|---|---|
+| Cantonese-first public UI and methodology | DONE_VERIFIED | Root, compatibility and methodology pages are Cantonese-only; 31 browser tests and 15 responsive screenshots. |
+| Production browser bundle | DONE_VERIFIED | Vite ships only `index.html`, `cantonese.html`, `cantonese-methodology.html`; release checker rejects Mandarin pages/runtime. |
+| JavaScript engine | DONE_VERIFIED | ToJyutping → Jyutping structure → typed IPA → IPA-keyed Ukrainian proposal; adapter and full-text tests pass. |
+| Python engine/package/CLI | DONE_VERIFIED | Wheel/sdist include only `cantonese_ukrainian` and `cantonese-ukrainian`; no Pypinyin dependency or Mandarin CLI; clean install and Python 3.10–3.13 tests pass. |
+| Active browser test scope | DONE_VERIFIED | Playwright directory is Cantonese-only; Mandarin suites are archived under `tests/legacy-mandarin-browser/`. |
+| Docs and operational registers | DONE_VERIFIED | Current README, architecture, requirements, design system, QA, release checklist, roadmap and handoff are Cantonese-scoped. |
+| Deployment | DONE_VERIFIED | Pages build and deploy 2/2 for merge SHA. |
+| YUE-011 ToJyutping trie provenance/reproducibility | PARTIAL | Complete trie source inventory and byte-identical rebuild still required. |
+| YUE-012 experimental IPA-first pipeline | DONE_VERIFIED | Experimental implementation and typed adapter boundary; not a claim of phonetic accuracy. |
+| YUE-013 benchmark protocol | DONE_VERIFIED | Protocol/scorer guardrails pass; no independent gold corpus or accuracy score exists. |
+| YUE-014 Ukrainian practical spelling | PARTIAL | Independent Cantonese phonetic and Ukrainian orthographic review plus native-reader evaluation remain. |
+| YUE-015 JS/Python parity | PARTIAL | Shared NOT_GOLD smoke fixtures pass; full-dictionary and broad corpus parity remain unverified. |
+| YUE-016 segmentation/prosody | PARTIAL | Licensed lexical segmentation, source-offset parity, tone sandhi and sentence prosody remain. |
+| YUE-017 independent IPA gold | BLOCKED | Requires rights-cleared Cantonese speech/text, two qualified independent annotators, adjudication and leakage-safe splits. |
+| YUE-018 validated release acceptance | BLOCKED | Deployment is done; linguistic gold, specialist/native review, trie reproducibility and manual live-site QA are still missing. |
+
+**Final classification:** engineering-verified and deployed Cantonese research prototype. **Not a linguistically validated or release-ready transcription standard.** No accuracy score or unsupported pronunciation claim is authorized.
