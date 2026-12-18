@@ -30,7 +30,7 @@ export function mountCantoneseConverter(root = document) {
       setText("cantonese-ipa", converted.ipa);
       setText("cantonese-ukrainian", converted.ukrainian);
       setText("cantonese-engine", `Рушій: ${converted.engine} · ${converted.pipeline}`);
-      setText("cantonese-policy", `${converted.selectionPolicy} · ${converted.segmentation}`);
+      setText("cantonese-policy", "Основне читання ToJyutping; альтернативи — кандидати рушія, а не незалежно підтверджені еталони. Вивід розділяє склади, але не визначає лексичні межі слів.");
       issueList.replaceChildren();
       for (const issue of converted.issues) {
         const item = document.createElement("li");
