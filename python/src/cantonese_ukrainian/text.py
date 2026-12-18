@@ -61,6 +61,9 @@ def transcribe_cantonese_text(source: str) -> dict[str, Any]:
             "jyutping": syllables,
             "candidates": [str(value) for value in alternatives],
             "ipa": [],
+            "ipaSegmental": [],
+            "lexicalTones": [],
+            "toneContours": [],
             "ukrainian": [],
             "status": "PASSTHROUGH",
         }
@@ -72,6 +75,9 @@ def transcribe_cantonese_text(source: str) -> dict[str, Any]:
                 try:
                     converted = transcribe_jyutping_syllable(syllable)
                     token["ipa"].append(converted["ipa"])
+                    token["ipaSegmental"].append(converted["segmentalIpa"])
+                    token["lexicalTones"].append(converted["lexicalTone"])
+                    token["toneContours"].append(converted["toneContour"])
                     token["ukrainian"].append(converted["ukrainian"])
                     status = converted["ukrainian"]["status"]
                     if status == "UNSUPPORTED":
@@ -82,6 +88,9 @@ def transcribe_cantonese_text(source: str) -> dict[str, Any]:
                 except (TypeError, ValueError) as error:
                     token["status"] = "UNSUPPORTED_JYUTPING"
                     token["ipa"].append(None)
+                    token["ipaSegmental"].append(None)
+                    token["lexicalTones"].append(None)
+                    token["toneContours"].append(None)
                     token["ukrainian"].append(None)
                     issues.append({"type": "unsupported-jyutping", "source": character, "jyutping": syllable, "issue": str(error)})
             jp_parts.extend(("syllable", value) for value in syllables)

@@ -53,6 +53,9 @@ export function transcribeCantoneseText(source) {
       jyutping: syllables,
       candidates: alternatives,
       ipa: [],
+      ipaSegmental: [],
+      lexicalTones: [],
+      toneContours: [],
       ukrainian: [],
       status: "PASSTHROUGH"
     };
@@ -64,6 +67,9 @@ export function transcribeCantoneseText(source) {
         try {
           const converted = transcribeJyutpingSyllable(syllable);
           token.ipa.push(converted.ipa);
+          token.ipaSegmental.push(converted.segmentalIpa);
+          token.lexicalTones.push(converted.lexicalTone);
+          token.toneContours.push(converted.toneContour);
           token.ukrainian.push(converted.ukrainian);
           if (converted.ukrainian.status === "UNSUPPORTED") {
             token.status = "UNSUPPORTED_IPA";
@@ -74,6 +80,9 @@ export function transcribeCantoneseText(source) {
         } catch (error) {
           token.status = "UNSUPPORTED_JYUTPING";
           token.ipa.push(null);
+          token.ipaSegmental.push(null);
+          token.lexicalTones.push(null);
+          token.toneContours.push(null);
           token.ukrainian.push(null);
           issues.push({ type: "unsupported-jyutping", source: character, jyutping: syllable, issue: String(error) });
         }

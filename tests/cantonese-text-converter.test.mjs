@@ -10,6 +10,8 @@ test("converts a full Cantonese sentence through Jyutping, IPA and Ukrainian", (
   assert.equal(result.pipeline, "han-to-jyutping-to-ipa-to-ukrainian-v1");
   assert.equal(result.tokens.length, Array.from(source).length);
   assert.equal(result.tokens[0].jyutping[0], "gam3");
+  assert.deepEqual(result.tokens[0].lexicalTones, [3]);
+  assert.equal(result.tokens[0].ipaSegmental.length, 1);
   assert.ok(result.jyutping.includes("gam3"));
   assert.ok(result.ipa.includes("55"));
   assert.ok(result.ukrainian.length > 0);

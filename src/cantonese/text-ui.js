@@ -47,6 +47,7 @@ export function mountCantoneseConverter(root = document) {
           token.jyutping.join(" "),
           token.candidates.slice(0, 4).join(" / "),
           token.ipa.join(" "),
+          token.lexicalTones.join(" "),
           token.ukrainian.map((value) => value?.output ?? "—").join(" "),
           token.status
         ];

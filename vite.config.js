@@ -4,7 +4,7 @@ export default defineConfig({
   base: './',
   build: {
     target: 'es2022',
-    sourcemap: true,
+    sourcemap: false, // Do not ship large production source maps; source remains versioned in Git.
     rollupOptions: {
       input: {
         main: 'index.html',

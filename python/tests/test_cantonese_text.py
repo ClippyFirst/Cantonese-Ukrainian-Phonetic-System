@@ -10,6 +10,8 @@ def test_contextual_cantonese_text_pipeline_preserves_intermediate_representatio
     assert result["ipa"]
     assert result["ukrainian"]
     assert result["tokens"][0]["jyutping"] == ["gam3"]
+    assert result["tokens"][0]["lexicalTones"] == [3]
+    assert len(result["tokens"][0]["ipaSegmental"]) == 1
     assert "55" in result["ipa"]
     assert result["tokens"][-1]["source"] == "。"
 

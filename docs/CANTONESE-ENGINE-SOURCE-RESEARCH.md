@@ -489,3 +489,10 @@ The upstream tree no longer contains the complete trie serialization/build scrip
 The browser uses ToJyutping JS 3.1.1; Python uses ToJyutping 3.2.0. They are pinned independently, expose character-level candidates and multi-syllable readings, and may differ. The application does not use ToJyutping's own IPA output as its IPA authority: it passes Jyutping through the repository's own typed parser and IPA-first bridge. The selected first candidate remains a baseline choice, not a certainty estimate. Candidate lists and abstentions are surfaced.
 
 No Words.hk, WenetSpeech-Yue, CantoMap, CC-Canto or unlicensed dictionary files were copied into this repository.
+
+
+## IPA benchmark additions — 2026-12-18
+
+- [CJKI Yue Phonetic Database](https://www.cjk.org/data/chinese/nlp/yue-phonetic-database/) reports 300,000 compound entries and ~80,000 readings/variants for ~13,000 Traditional characters, with accurate IPA/SAMPA transcription available and specialist proofreading. It is a high-value licensed reference lexicon, not an open corpus; seek an evaluation license before use.
+- [PyCantonese 5.x `g2p()`](https://docs.pycantonese.org/stable/g2p.html) is a direct Han→IPA baseline with internal segmentation. Compare it as an independent implementation, but do not call it gold: it has its own lexicon and segmentation errors and shares the same broad IPA convention lineage.
+- [HKCAC] (Leung & Law, 2001; see the [thesis description](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu1143227948&disposition=attachment#page=112)) is described as eight hours of spontaneous radio speech, ~170,000 syllables and 56 Excel files with orthographic and IPA phonetic transcription. The historical HKU download page no longer establishes current availability; rights and data access remain blocked.
