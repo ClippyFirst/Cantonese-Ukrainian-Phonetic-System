@@ -1,42 +1,26 @@
-# Дорожня карта Chinese for Ukrainians
+# Cantonese roadmap
 
-Це перелік напрямів, а не альтернативний task register. Поточні статуси, acceptance criteria та докази ведуться лише в [master execution register](./audits/current/MASTER-EXECUTION-PLAN-AND-CHAT-HANDOFF.md).
+This is a scope summary, not a second task register. Exact statuses and evidence are maintained in [the canonical Cantonese handoff](./audits/current/CANTONESE-POST-MERGE-HANDOFF-2026-12-18.md).
 
-## Реалізований вебпродукт
+## Implemented engineering surface
 
-- Статичний браузерний конвертер китайського тексту в Pinyin, широку IPA та три незалежні українські системи.
-- Автоматичне/ручне визначення спрощеного й традиційного письма.
-- Pinyin → сегментний IPA → три окремі IPA-keyed українські адаптери.
-- Канонічний CSV, детермінований JS generator, перевірка колізій, provenance та явні missing/unresolved стани.
-- Методологічна сторінка, посібник користувача, unit/integration/browser тести, CI та GitHub Pages deployment.
+- Cantonese default browser page and compatibility route.
+- Cantonese-specific methodology page.
+- Browser ToJyutping → Jyutping parser → typed IPA → IPA-keyed Ukrainian proposal pipeline.
+- Python Cantonese API and Cantonese-first CLI.
+- Source spans, candidate readings, tone metadata, unresolved and unsupported states.
+- LSHK rime/character references and explicit source/license notices.
+- Dedicated Cantonese unit, integration, Python, browser and research-protocol tests.
+- Production build limited to Cantonese pages; inherited Mandarin pages and Pinyin engine dependencies are not shipped.
 
-Статус вебпродукту: **public beta / research preview**. Автоматизовані тести не є доказом фонетичної правильності кожного запису, очищення прав на всі джерела або завершення ручного assistive-technology QA.
+## Remaining work in dependency order
 
-## Поточний пріоритет: Python library + CLI
+1. Verify current PR CI, merge normally only after all required jobs pass, then verify post-merge CI and Pages deployment.
+2. Complete source inventory and reproducible rebuild of the currently shipped ToJyutping trie.
+3. Expand JS/Python parity across a rights-cleared and linguistically reviewed corpus.
+4. Recruit two qualified independent annotators; create adjudicated IPA gold and leakage-safe evaluation splits.
+5. Obtain Cantonese phonetic, Ukrainian orthographic and native-reader review of the Ukrainian proposal.
+6. Evaluate licensed lexical segmentation and validate source-offset parity; separately investigate tone sandhi and sentence prosody.
+7. Perform manual visual/accessibility QA against the deployed site.
 
-Python-рушій задуманий як окремий спосіб використання того самого продукту, а не як сервер для сайту або другий незалежний набір лінгвістичних правил.
-
-Цільова архітектура, структура пакета й покроковий план описані в:
-- [Python engine architecture](./PYTHON-ENGINE-ARCHITECTURE.md)
-- [Repository structure](./REPOSITORY-STRUCTURE.md)
-- [Design specification](./superpowers/specs/2026-11-08-python-engine-design.md)
-- [Implementation plan](./superpowers/plans/2026-11-08-python-engine.md)
-
-**Статус:** документацію та контракт підготовлено; Python package, CLI, wheel і PyPI release ще не реалізовані. Не називати їх доступними до проходження всіх packaging/CI acceptance gates.
-
-## Інші пріоритети
-
-1. **Дані та наукові докази:** продовжувати первинну перевірку значень і джерел; додавати лише перевірені word-level приклади; не заповнювати пропуски автоматично.
-2. **Права на джерела:** завершити source-by-source review для відтворених таблиць, словників і third-party datasets.
-3. **Доступність:** ручна перевірка screen reader, клавіатури, фізичного speech output і clipboard permissions на реальних пристроях.
-4. **Публікація:** перевірити citation metadata, авторство, пакетну назву, dependency notices та відтворюваність перед будь-яким релізом або DOI.
-5. **Підтримуваність:** оновлювати README, архітектуру, roadmap і handoff разом із кодом; не підтримувати паралельні master plans.
-
-## Поза поточним scope
-
-- Переклад змісту, OCR, акаунти, серверний API та база даних.
-- Cantonese/Jyutping, Zhuyin та інші мови.
-- Автоматична акустична сертифікація без перевіреного корпусу записів.
-- PyPI publication до завершення packaging, licensing і metadata gates.
-
-Не починати нові мовні продукти в цьому репозиторії. Для іншої мови використовувати її окремий репозиторій і власний мовний рушій.
+Do not infer linguistic accuracy from passing software tests or agreement between engines.
