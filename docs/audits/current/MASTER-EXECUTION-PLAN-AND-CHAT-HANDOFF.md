@@ -947,3 +947,9 @@ The JavaScript and Python adapter suites now iterate over all 2,336 forms in the
 | Merge/release/deployment | DEFERRED | Reassess only after research, licensing and product acceptance gates pass. |
 
 **Readiness decision:** partial, engineering-verified Cantonese research prototype; not a functioning end-to-end Cantonese text converter and not release-ready. Green CI verifies engineering reproducibility and adapter consistency, not linguistic accuracy, dataset rights or Ukrainian user acceptance.
+
+
+
+## Documentation closeout commit pointer — 2026-12-18
+
+The coordinated master-matrix, chat-handoff and Cantonese adaptation-audit closeout was committed as `cbfd07e777549ab31067dacd695c1fd62a7a6aec`. That commit records the exact-head Quality #155 and G2P smoke #55 successes on its parent audit head `32d27f309900de8ea242f837d6af479febeb3d2a`. The current branch's subsequent commit is verified by the exact-head CI attached to the current PR head; see the final execution report/Actions checks before marking any later SHA verified.
