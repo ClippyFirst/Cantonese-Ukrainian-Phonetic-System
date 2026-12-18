@@ -820,3 +820,12 @@ YUE-001 and YUE-002 are now DONE_VERIFIED. The remaining corpus, data-lineage, p
 - Independent SpiCE annotation, ToJyutping trie lineage, production G2P decision, Ukrainian specialist review and full text-converter integration: unchanged blockers/TODOs.
 
 **Verification:** No local clone is available in this environment. Run and inspect the repository Quality and Cantonese G2P smoke workflows on the exact final PR head before promoting these items to `DONE_VERIFIED`. Previous successful runs predate this correction and are not evidence for it.
+
+
+## Execution update — reject boolean schema versions (2026-12-18)
+
+**Finding:** Python equality treats `True` as equal to `1`; the executable corpus validator therefore accepted `schema_version: true` even though the corpus contract specifies integer version 1.
+
+**Implementation:** The validator now checks the exact Python type (`int`, excluding `bool`) and value. JSON Schema declares both `type: integer` and `const: 1`. Added a regression test. The synthetic corpus-validator suite now has 12 tests.
+
+**Ledger:** Strict schema-version typing and its regression test are `PARTIAL` pending Quality and G2P smoke CI on the exact final head. No gold records or phonetic labels were introduced.
