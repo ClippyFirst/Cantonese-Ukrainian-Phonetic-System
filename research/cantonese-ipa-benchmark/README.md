@@ -58,3 +58,8 @@ Additional candidate: [Naozumi0512/g2p-Cantonese-aggregate](https://huggingface.
 ## Latest runtime and scorer clarification — 2026-12-18
 
 The product runtime is ToJyutping primary/candidate Jyutping → repository-owned Jyutping parser/IPA adapter → Ukrainian proposal. PyCantonese is a differential research baseline, not the production runtime or gold. Six NOT_GOLD fixtures show limited JS/Python ToJyutping parity; the phrase `分數` exposes a primary/candidate disagreement and a different PyCantonese segmented output. The scorer now rejects malformed prediction objects and IPA/tone types explicitly. No real gold records exist, so the benchmark still produces no accuracy score.
+
+
+## Differential smoke evidence — NOT_GOLD only
+
+The six-fixture artifact has 25 character-aligned rows: ToJyutping JS 3.1.1 and Python 3.2.0 agree 25/25; PyCantonese 5.0.0 agrees with ToJyutping on 24/25 after flattening segmented readings. The one difference is `分` in `分數` (`fan1` vs `fan6`). This is a curated differential smoke observation, not an accuracy score, representative benchmark, or gold reference. The gold template remains empty and the scorer must continue refusing accuracy claims without adjudicated records.
