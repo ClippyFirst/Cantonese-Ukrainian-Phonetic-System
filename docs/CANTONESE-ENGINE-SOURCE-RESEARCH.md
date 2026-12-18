@@ -286,7 +286,7 @@ Do not score the examples as gold until the intended Hong Kong reading and conte
 |---|---|---|
 | Final documentation-head Quality workflow | DONE_VERIFIED | Run [50170535587](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50170535587), conclusion `success` on final documentation head `8a313486ba53ab77db94678eced0e3f2e72ea0cc`. |
 | ToJyutping phrase matching and customization behavior | DONE_VERIFIED (behavior inspected) | Upstream README examples; does not validate accuracy or general semantic disambiguation. |
-| ToJyutping trie data origin and separate data license | BLOCKED | Same trie blob is present in Python and JS packages, but no independently attributable source lineage / data license has been established from the inspected project documentation. Obtain maintainer confirmation or a traceable source and rights statement before redistributing it. |
+| ToJyutping trie data origin and separate data license | PARTIAL | The historical pre-trie script traces a Rime CC BY 4.0 input and OpenCC t2s transform; later updates to the current trie lack source snapshots and a generator. Complete current-trie provenance, file-level data terms and byte-reproducible rebuild remain unresolved. |
 | PyCantonese G2P data-source description | DONE_VERIFIED (documented scope) | Official API docs identify HKCanCor + rime-cantonese; exact pinned runtime file-use audit and redistribution notice still required. |
 | Independent contextual G2P benchmark | TODO | Needs reviewed gold, controlled split, pinned engines, raw outputs, environment manifest, metrics and CI artifact. |
 | Production engine choice | TODO | Requires benchmark, source-data rights review and abstention policy. |
@@ -343,7 +343,7 @@ The upstream [CanCLID/ToJyutping repository](https://github.com/CanCLID/ToJyutpi
 
 What remains unresolved is the trie’s underlying data lineage: the inspected README and file listing do not identify a complete source inventory, per-source licenses, transformation history or a reproducible build recipe for the trie. A repository-level BSD notice does not let this project independently establish whether every embedded lexical datum was authored by CanCLID or derived from third-party resources. Therefore:
 - BSD-2-Clause permission for upstream repository material is recorded;
-- exact trie provenance and any upstream third-party data obligations remain **BLOCKED / clarification required**;
+- complete current-trie provenance and any upstream third-party data obligations remain **BLOCKED / clarification required**; the historical pre-trie source path is now partially traced.
 - this project does not copy or redistribute the trie; smoke workflows install pinned packages only in ephemeral CI environments.
 
 Sources: [ToJyutping README and examples](https://github.com/CanCLID/ToJyutping), [ToJyutping LICENSE](https://github.com/CanCLID/ToJyutping/blob/main/LICENSE), [trie.txt path](https://github.com/CanCLID/ToJyutping/blob/main/src/ToJyutping/trie.txt).
@@ -383,7 +383,7 @@ The validator checks provenance and process, not phonetic truth. It cannot detec
 | Item | Status | Evidence / remaining action |
 |---|---|---|
 | ToJyutping repository BSD-2-Clause code license | DONE_VERIFIED (repository notice) | Upstream LICENSE inspected; retain notice and disclaimer if redistributed. |
-| ToJyutping trie source lineage | BLOCKED | Obtain upstream data-source inventory/build provenance or maintainer clarification before bundling. |
+| ToJyutping trie source lineage | PARTIAL | Historical pre-trie Rime/OpenCC inputs are traced; later trie updates lack source snapshots and a generator. Obtain complete current-trie inventory/build provenance and data-rights clarification before bundling. |
 | PyCantonese G2P source boundary | DONE_VERIFIED (documented source statement) | G2P mapping uses HKCanCor + Rime-Cantonese; package contains additional separately licensed datasets. |
 | Independent PyCantonese benchmark use of HKCanCor/Rime | DEFERRED / NOT VALID | These are documented G2P source/training materials; do not treat them as held-out evidence. |
 | Gold-corpus metadata/provenance validator | DONE_VERIFIED only after CI | Empty template and synthetic unit tests are implemented; no gold rows have been admitted. |
@@ -451,7 +451,7 @@ Sources: [MagicData Cantonese TTS Lite](https://magichub.com/datasets/magicdata-
 
 The xjyutping 1.5.0 documentation explicitly says its source pipeline uses the ToJyutping word list to choose among Rime-Cantonese readings and add 512 words. This strengthens the earlier hypothesis that at least part of the ToJyutping word list has a Rime relationship. It does not prove that every entry in the bundled src/ToJyutping/trie.txt is copied from Rime, nor does it provide a complete ToJyutping trie build recipe or per-file rights inventory. Keep the upstream BSD-2-Clause notice and preserve any applicable third-party attribution if data are ever redistributed. Trie redistribution remains BLOCKED pending upstream clarification.
 
-The inspected ToJyutping Python source loads trie.txt directly at runtime; the repository tree inspected here did not expose a source-generation script alongside that file. The BSD license is therefore verified for the repository, while the embedded data lineage remains unresolved.
+The inspected ToJyutping Python source loads trie.txt directly at runtime; the repository tree inspected here did not expose a source-generation script alongside that file. The BSD code license is verified; historical Rime/OpenCC data lineage is partially traced, while the complete current-trie data provenance and applicable terms remain unresolved.
 
 Sources: [xjyutping 1.5.0 data/licence section](https://ftp.fsid.cvut.cz/CTAN/macros/latex/contrib/xjyutping/xjyutping-doc.pdf#page=8), [ToJyutping Trie.py](https://github.com/CanCLID/ToJyutping/blob/main/src/ToJyutping/Trie.py), [ToJyutping LICENSE](https://github.com/CanCLID/ToJyutping/blob/main/LICENSE).
 
