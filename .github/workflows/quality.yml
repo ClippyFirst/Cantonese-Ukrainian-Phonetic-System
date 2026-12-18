@@ -48,7 +48,7 @@ jobs:
           /tmp/zhua-wheel-venv/bin/python -c "from cantonese_ukrainian import transcribe_cantonese_text; c=transcribe_cantonese_text('咁啱'); assert c['jyutping']; assert c['ipa']; print(c['jyutping'], c['ipa'])"
           /tmp/zhua-wheel-venv/bin/cantonese-ukrainian --json "香港人講廣東話。" > /tmp/cantonese-smoke.json
           /tmp/zhua-wheel-venv/bin/python -c "import json; d=json.load(open('/tmp/cantonese-smoke.json')); assert d['source']=='香港人講廣東話。' and d['jyutping'] and d['ipa'] and d['pipeline']=='han-to-jyutping-to-ipa-to-ukrainian-v1'"
-                - name: Verify source distribution contains runnable tests and fixtures
+      - name: Verify source distribution contains runnable tests and fixtures
         run: |
           mkdir -p /tmp/zhua-sdist
           tar -xzf /tmp/zhua-dist/*.tar.gz -C /tmp/zhua-sdist
