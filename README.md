@@ -2,7 +2,7 @@
 
 **Гонконгська кантонська вимова → LSHK Jyutping → IPA → українська практична транскрипція.**
 
-**Статус: experimental Cantonese text converter is implemented; not release-ready.** The original home page remains the inherited Mandarin converter. A separate Cantonese page at [`cantonese.html`](./cantonese.html) now converts text through ToJyutping primary/candidate readings → project IPA adapter → Ukrainian proposal. It is a research prototype with unresolved data reproducibility, IPA gold, segmentation and expert-validation gates.
+**Статус: experimental Cantonese text converter is implemented; not release-ready.** The main home page (`index.html`) is the Cantonese converter. The inherited Mandarin converter is retained separately at [`mandarin.html`](./mandarin.html). The legacy Cantonese URL [`cantonese.html`](./cantonese.html) is retained as a direct-access copy of the Cantonese interface. It converts text through ToJyutping primary/candidate readings → project IPA adapter → Ukrainian proposal. It is a research prototype with unresolved data reproducibility, IPA gold, segmentation and expert-validation gates.
 
 ## Current execution handoff
 
@@ -33,7 +33,7 @@ The Ukrainian proposal explicitly distinguishes /ts/ → ц from [tɕ]/[tʃ] →
 
 ## Current Cantonese converter
 
-Open [`Кантонський конвертер`](./cantonese.html). The browser page keeps the inherited Mandarin converter separate. The Python API is `cantonese_ukrainian.transcribe_cantonese_text()`.
+Open the primary [`Кантонський конвертер`](./index.html). The browser page keeps the inherited Mandarin converter separate. The Python API is `cantonese_ukrainian.transcribe_cantonese_text()`.
 
 - Engine reading selection: ToJyutping (contextual candidate trie; not accepted as gold).
 - IPA: repository-owned Jyutping parser and broad IPA adapter, with lexical tone retained in the IPA output.
@@ -53,7 +53,7 @@ Open [`Кантонський конвертер`](./cantonese.html). The browse
 
 ## Inherited implementation (not Cantonese-capable)
 
-The inherited Mandarin converter remains a separate product path and is not Cantonese-capable. The experimental Cantonese pipeline is separate and has its own browser/Python APIs and dedicated tests. Quality CI now exercises those Cantonese paths, adapters, data validators and browser behavior; a green run establishes engineering integrity, not independent pronunciation accuracy or linguistic acceptance.
+The inherited Mandarin converter remains available at `mandarin.html` and is not Cantonese-capable. It is not the product landing page. The experimental Cantonese pipeline is separate and has its own browser/Python APIs and dedicated tests. Quality CI now exercises those Cantonese paths, adapters, data validators and browser behavior; a green run establishes engineering integrity, not independent pronunciation accuracy or linguistic acceptance.
 
 Do not run a production build and infer that the product is Cantonese-ready. Do not add Cantonese entries to the inherited Mandarin CSV.
 
