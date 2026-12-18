@@ -6,10 +6,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
-test('methodology page is a static, linked, source-aware page', async () => {
+test('Mandarin methodology remains explicitly scoped and source-aware', async () => {
   const html = await fs.readFile(path.join(root, 'methodology.html'), 'utf8');
   assert.match(html, /<html lang="uk">/u);
-  assert.match(html, /href="\.\/index\.html"/u);
+  assert.match(html, /href="\.\/mandarin\.html"/u);
   assert.match(html, /Кірносова—Цісар/u);
   assert.match(html, /АСТКС/u);
   assert.match(html, /zh-in-ua\.csv/u);
@@ -23,28 +23,33 @@ test('methodology page is a static, linked, source-aware page', async () => {
   assert.match(html, /Content-Security-Policy/u);
 });
 
-test('homepage links to methodology and Cantonese; Vite and release checks include all pages', async () => {
+test('Cantonese is the homepage and all five static pages are built and release-checked', async () => {
   const index = await fs.readFile(path.join(root, 'index.html'), 'utf8');
+  const cantonese = await fs.readFile(path.join(root, 'cantonese.html'), 'utf8');
+  const mandarin = await fs.readFile(path.join(root, 'mandarin.html'), 'utf8');
+  const cantoneseMethodology = await fs.readFile(path.join(root, 'cantonese-methodology.html'), 'utf8');
   const vite = await fs.readFile(path.join(root, 'vite.config.js'), 'utf8');
   const releaseCheck = await fs.readFile(path.join(root, 'scripts/release-check.mjs'), 'utf8');
-  assert.match(index, /methodology\.html/u);
-  assert.match(index, /cantonese\.html/u);
-  assert.match(index, /&#x41A;итайський текст, <em>українська передача вимови\.<\/em>/u);
-  assert.match(index, /Тут з’являться результати/u);
-  assert.match(index, /Всі права застережено/u);
-  assert.doesNotMatch(index, /<code>zh-in-ua\.csv<\/code>/u);
-  assert.match(index, /<span>简 Спрощ\.<\/span>/u);
-  assert.match(index, /<span>繁 Трад\.<\/span>/u);
+  assert.match(index, /cantonese-methodology\.html/u);
+  assert.match(index, /mandarin\.html/u);
+  assert.match(index, /Кантонська вимова, <em>через IPA\.<\/em>/u);
+  assert.match(index, /id="cantonese-input"/u);
+  assert.match(index, /src\/cantonese\/text-ui\.js/u);
+  assert.doesNotMatch(index, /Hanyu Pinyin/u);
+  assert.match(cantonese, /КАНТОНСЬКА \/ УКРАЇНСЬКА/u);
+  assert.match(mandarin, /МАНДАРИНСЬКА \/ УКРАЇНСЬКА/u);
+  assert.match(cantoneseMethodology, /Jyutping.*IPA.*україн/u);
   assert.match(vite, /methodology\.html/u);
   assert.match(vite, /cantonese\.html/u);
+  assert.match(vite, /mandarin\.html/u);
+  assert.match(vite, /cantonese-methodology\.html/u);
   assert.match(vite, /index\.html/u);
-  assert.match(releaseCheck, /methodology\.html/u);
-  assert.match(releaseCheck, /sourceFiles\.push\(index, methodology, cantonese\)/u);
-  assert.match(releaseCheck, /methodology\.html', 'cantonese\.html/u);
+  assert.match(releaseCheck, /sourceFiles\.push\(index, methodology, cantonese, mandarin, cantoneseMethodology\)/u);
+  assert.match(releaseCheck, /'index\.html', 'methodology\.html', 'cantonese\.html', 'mandarin\.html', 'cantonese-methodology\.html'/u);
   assert.match(releaseCheck, /src\/cantonese\/text-converter\.js/u);
 });
 
-test('methodology examples match the canonical CSV columns', async () => {
+test('methodology examples match the canonical Mandarin CSV columns', async () => {
   const html = await fs.readFile(path.join(root, 'methodology.html'), 'utf8');
   const csv = await fs.readFile(path.join(root, 'zh-in-ua.csv'), 'utf8');
   for (const row of [
@@ -63,10 +68,10 @@ test('methodology examples match the canonical CSV columns', async () => {
     ['pie', "п'є", "п'є", 'пє'],
   ]) {
     const [pinyin, kirnosova, tsisar, nanu] = row;
-    assert.ok(csv.includes(`${pinyin};${kirnosova};${tsisar};${nanu}`), `CSV row missing for ${pinyin}`);
-    assert.ok(html.includes(pinyin), `HTML example missing for ${pinyin}`);
-    assert.ok(html.includes(kirnosova), `Kirnosova output missing for ${pinyin}`);
-    assert.ok(html.includes(tsisar), `Kirnosova–Tsisar output missing for ${pinyin}`);
-    assert.ok(html.includes(nanu), `NANU output missing for ${pinyin}`);
+    assert.ok(csv.includes(pinyin + ';' + kirnosova + ';' + tsisar + ';' + nanu), 'CSV row missing for ' + pinyin);
+    assert.ok(html.includes(pinyin), 'HTML example missing for ' + pinyin);
+    assert.ok(html.includes(kirnosova), 'Kirnosova output missing for ' + pinyin);
+    assert.ok(html.includes(tsisar), 'Kirnosova–Tsisar output missing for ' + pinyin);
+    assert.ok(html.includes(nanu), 'NANU output missing for ' + pinyin);
   }
 });
