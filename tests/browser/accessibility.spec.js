@@ -8,7 +8,7 @@ test('Cantonese homepage controls, landmarks and dynamic results expose accessib
     const controls = [...document.querySelectorAll('button, a[href], textarea, input:not([type="hidden"]), select')].filter(visible)
       .map((el) => ({ tag: el.tagName, id: el.id, text: el.textContent.trim(), named: named(el) }));
     const dangling = [...document.querySelectorAll('[aria-describedby], [aria-labelledby]')].flatMap((el) =>
-      ['aria-describedby', 'aria-labelledby'].flatMap((attr) => (el.getAttribute(attr) || '').split(/\\s+/u)
+      ['aria-describedby', 'aria-labelledby'].flatMap((attr) => (el.getAttribute(attr) || '').split(/\s+/u)
         .filter(Boolean).filter((id) => !document.getElementById(id)).map((id) => ({ attr, id }))));
     return {
       controls, dangling, mainCount: document.querySelectorAll('main').length,
