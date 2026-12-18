@@ -4,7 +4,7 @@
 
 The primary product is a static, offline Hong Kong Cantonese → Ukrainian transcription tool. The default browser route is `index.html`; its runtime is the Cantonese-specific code under `src/cantonese/`. The deployed Cantonese route does not import the inherited Mandarin/Pinyin conversion pipeline.
 
-The old Mandarin implementation remains isolated for historical compatibility and regression tests at `mandarin.html`, `methodology.html`, `src/app/`, `src/data/`, `src/generated/`, and the `zhua` Python namespace. Those modules and their Pinyin/three-system mappings are not Cantonese engines and must never be imported by Cantonese conversion.
+The old Mandarin implementation remains isolated in repository-only source files `mandarin.html`, `methodology.html`, `src/app/`, `src/data/`, `src/generated/`, and the `zhua` Python namespace. The Mandarin HTML pages are not Vite build entries and are not shipped in the public production site. Those modules and their Pinyin/three-system mappings are not Cantonese engines and must never be imported by Cantonese conversion.
 
 ## Cantonese runtime pipeline
 
