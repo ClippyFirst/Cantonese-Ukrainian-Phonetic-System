@@ -11,6 +11,9 @@ for (const row of rimeProposal.rows) {
   const token = jyutpingSyllableToIpa(row.jyutpingFinal + "1");
   const result = transcribeIpaSyllable({ onsetIpa: token.onsetIpa, rimeIpa: token.rimeIpa, lexicalTone: token.lexicalTone });
   assert.equal(result.output, row.ukrainian, `Ukrainian rime mismatch for ${row.jyutpingFinal}`);
+  const bridged = transcribeJyutpingSyllable(row.jyutpingFinal + "1");
+  assert.equal(bridged.ipa, token.ipa, `Bridge IPA mismatch for ${row.jyutpingFinal}`);
+  assert.equal(bridged.ukrainian.output, row.ukrainian, `Bridge Ukrainian mismatch for ${row.jyutpingFinal}`);
 }
 
 const consonants = [
