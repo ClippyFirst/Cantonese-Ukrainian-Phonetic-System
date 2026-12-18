@@ -61,3 +61,14 @@ The Ukrainian output is a proposal, not a validated standard. Syllable spacing i
 - PR #1 is merged. Its implementation branch is preserved.
 - The two research branches previously reconciled into PR #1 remain preserved; no user branch was deleted.
 - This handoff is maintained on a separate documentation branch and should be merged only after its own checks pass.
+
+
+## Post-merge CI incident and repair — 2026-12-18
+
+The first push to `main` triggered Pages deployment successfully ([run 50377876877](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50377876877)). The same merge commit also triggered Quality checks and Research benchmark runner:
+
+- Quality checks [run 50377876992](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50377876992): failed because GitHub-hosted runners could not connect to `github.com:443` during `actions/checkout@v4` in the main verify job and Python 3.13 matrix job. Python 3.10–3.12 matrix jobs succeeded. This is an infrastructure/network failure; a successful rerun on a reachable runner is still required.
+- Research benchmark runner [run 50377876972](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50377876972): its regression test command ran 95 tests, 93 passed and two JS↔Python tests failed because `No module named zhua`. Inspection found that this workflow installed Node dependencies but did not install the local Python package before running `npm test`. The workflow is amended in follow-up PR #2 to install `python[test]` before the cross-runtime tests. This repair requires its own successful CI run after merge.
+- PR #2 also links this handoff from README. It is open pending checks; no claim of merge is made.
+
+The Pages workflow completed successfully, but the public site has not yet passed a manual visual/mobile smoke inspection. Deployment success is not product or linguistic acceptance.
