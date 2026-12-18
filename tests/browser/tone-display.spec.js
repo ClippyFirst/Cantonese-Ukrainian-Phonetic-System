@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('Pinyin tone control toggles displayed tones without changing Ukrainian outputs', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/mandarin.html');
   const input = page.getByRole('textbox', { name: 'Введіть китайський текст' });
   const toggle = page.getByRole('checkbox', { name: 'Тони Pinyin' });
   const ukrainianToggle = page.getByRole('checkbox', { name: 'Тони в українському записі' });
@@ -39,7 +39,7 @@ test('Pinyin tone control toggles displayed tones without changing Ukrainian out
 });
 
 test('tone control is available and checked by default', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/mandarin.html');
   const toggle = page.getByRole('checkbox', { name: 'Тони Pinyin' });
   const ukrainianToggle = page.getByRole('checkbox', { name: 'Тони в українському записі' });
   await expect(toggle).toBeChecked();
@@ -48,7 +48,7 @@ test('tone control is available and checked by default', async ({ page }) => {
 
 
 test('segmented script controls stay synchronized with the converter', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/mandarin.html');
   const input = page.getByRole('textbox', { name: 'Введіть китайський текст' });
   await input.fill('你好');
   const traditional = page.getByRole('radio', { name: /繁 Трад./u });
