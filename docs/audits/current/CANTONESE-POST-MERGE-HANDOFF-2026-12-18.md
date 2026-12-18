@@ -106,3 +106,8 @@ A dedicated branch now makes the Cantonese experience the default:
 - Browser tests are retargeted to the explicit Mandarin route and expanded to assert that the root route is Cantonese and the legacy Mandarin route remains separately available.
 
 Status at branch creation: implementation committed on `fix/cantonese-first-product-interface-2026-12-18`; automated CI and browser regression evidence pending. This corrects product entry-point identity, not the linguistic acceptance blockers listed above. It does not imply that Ukrainian Cantonese mappings or pronunciation accuracy are validated.
+
+
+## Cantonese-only product and engine alignment — 2026-12-19
+
+The product entry point is Cantonese. The browser route uses only src/cantonese/ and does not import the inherited Pinyin conversion pipeline. Added cantonese-methodology.html and wired it into Vite and release checks. Rewrote current architecture, product requirements and user guide around Hong Kong Cantonese. Made cantonese_ukrainian the primary Python API, renamed the Python distribution to cantonese-ukrainian-transcription, and added a cantonese-ukrainian CLI with Ukrainian-only, intermediate and JSON modes plus regression tests. The old zhua / chuktrans interface remains isolated compatibility code for Mandarin research and is not used by the Cantonese UI, API or CLI. This is scope alignment, not linguistic validation; full JS/Python engine parity and independent gold remain open.
