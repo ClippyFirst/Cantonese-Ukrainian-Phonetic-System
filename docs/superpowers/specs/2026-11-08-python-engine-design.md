@@ -1,3 +1,5 @@
+> **Historical design specification (Mandarin Python engine, 2026-11-08):** this specification concerns the inherited Pinyin/zhua package, not the active Cantonese Python engine. See [current Python package guide](../../../python/README.md), [Cantonese architecture](../../ARCHITECTURE.md) and [phonological token contract](../../CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md).
+
 # Python transcription engine — design specification
 
 **Date:** 2026-11-08  
