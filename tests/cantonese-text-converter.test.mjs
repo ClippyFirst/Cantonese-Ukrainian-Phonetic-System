@@ -42,7 +42,7 @@ test("empty input is a stable empty result", () => {
   assert.equal(result.ukrainian, "");
 });
 import { readFile } from "node:fs/promises";
-const shared = JSON.parse(await readFile(new URL("./fixtures/cantonese-common-jyutping.json", import.meta.url), "utf8"));
+const shared = JSON.parse(await readFile(new URL("../python/tests/fixtures/cantonese-common-jyutping.json", import.meta.url), "utf8"));
 test("matches the shared cross-runtime ToJyutping smoke fixture", () => {
   const result = transcribeCantoneseText(shared.text);
   assert.deepEqual(result.tokens.map((token) => token.jyutping[0]), shared.jyutping);

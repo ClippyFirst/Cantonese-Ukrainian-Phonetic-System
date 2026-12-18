@@ -35,7 +35,7 @@ from cantonese_ukrainian import transcribe_cantonese_text
 
 
 def test_shared_cross_runtime_tojyutping_smoke_fixture():
-    fixture_path = Path(__file__).parents[2] / "tests/fixtures/cantonese-common-jyutping.json"
+    fixture_path = Path(__file__).parent / "fixtures/cantonese-common-jyutping.json"
     fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
     result = transcribe_cantonese_text(fixture["text"])
     assert [token["jyutping"][0] for token in result["tokens"]] == fixture["jyutping"]

@@ -52,7 +52,7 @@ jobs:
           tar -xzf /tmp/zhua-dist/*.tar.gz -C /tmp/zhua-sdist
           SDIST_DIR="$(find /tmp/zhua-sdist -mindepth 1 -maxdepth 1 -type d | head -n 1)"
           test -f "$SDIST_DIR/tests/test_engine.py"
-          test -f "$SDIST_DIR/python/tests/test_cantonese_text.py"
+          test -f "$SDIST_DIR/tests/test_cantonese_text.py"
           test -f "$SDIST_DIR/tests/fixtures/cross_runtime_golden.json"
           test -f "$SDIST_DIR/tests/fixtures/script_detection.json"
           python -m venv /tmp/zhua-sdist-venv
