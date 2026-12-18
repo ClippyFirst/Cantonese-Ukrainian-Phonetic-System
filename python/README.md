@@ -40,9 +40,9 @@ The default output is the Ukrainian practical proposal. Use `--show-intermediate
 
 Unsupported IPA remains explicit; Ukrainian outputs are proposals, not validated orthography. See `docs/CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md`, `docs/CANTONESE-ADAPTATION-AUDIT.md` and `docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md`.
 
-## Isolated legacy Mandarin compatibility package
+## Archived legacy Mandarin source
 
-The `zhua` import and `chuktrans` command are retained solely for compatibility with the repository's inherited Mandarin research/tests. They are **not used by the Cantonese browser route, Cantonese Python API or Cantonese CLI**. They implement Putonghua/Pinyin and three Mandarin-specific Ukrainian transcription systems; do not use them for Cantonese. Their dependency `pypinyin` is an optional extra: run `python -m pip install '.[legacy-mandarin]'` from this directory only when you explicitly need the legacy API. The default installation contains only the Cantonese runtime dependency.
+The old `python/src/zhua/` code and its tests are preserved in the repository only for historical reference. They are excluded from the Cantonese wheel, source distribution and active test suite; the distribution exposes no Mandarin CLI. Do not import or use this code for Cantonese. Archived tests and fixtures live under `python/legacy_tests/` and can be run manually only after separately installing `pypinyin`.
 
 ## Data, licensing and provenance
 
