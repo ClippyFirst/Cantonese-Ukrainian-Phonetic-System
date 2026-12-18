@@ -51,5 +51,3 @@ Therefore:
 - No claim is made that every current trie entry has been independently traced to a particular source snapshot.
 
 The project's own source code remains governed by the repository's root `LICENSE`. These notices do not relicense third-party materials or provide legal advice.
-
-<!-- This public copy is included in the Vite output; keep it synchronized with the repository-root THIRD_PARTY_NOTICES.md. -->
