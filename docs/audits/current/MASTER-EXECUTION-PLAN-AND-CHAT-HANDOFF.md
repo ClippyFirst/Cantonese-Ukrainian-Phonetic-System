@@ -791,3 +791,15 @@ This repository is a Cantonese research branch derived from the Chinese-for-Ukra
 | YUE-007 | Validate Ukrainian practical adaptation | BLOCKED on specialist/user evidence | Obtain independent Cantonese phonetics and Ukrainian orthography review plus native-reader usability evaluation. Existing tables remain proposals. |
 
 Do not promote YUE-003 through YUE-007 based on green CI. No merge, release, deployment, third-party dictionary copy, or gold pronunciation assertion is authorized by these engineering checks.
+
+
+### Final exact-head verification — 2026-12-18
+
+The Cantonese continuation above is now verified on branch HEAD dbd5961f00fca641cf5b5e273d1fc37e35ff64ec (base main at afb3501b9a07be1418713617a8c8b1a1512a37ee; 158 commits ahead, 0 behind; PR #1 remains open Draft).
+
+- Quality workflow [50245307132](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50245307132): **success, 5/5 jobs** on the exact branch HEAD.
+- Cantonese G2P smoke workflow [50245307056](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50245307056): **success** on the exact branch HEAD.
+- The Quality verify job passed Python package tests, the strengthened Cantonese corpus gate, JS unit/integration tests, Cantonese Jyutping/IPA adapters, 60-rime reference checks, Ukrainian IPA-first proposal tests, benchmark/acoustic validators, production build, generated-data determinism, conversion benchmark, release constraints, and browser regressions. Python matrix jobs passed on 3.10, 3.11, 3.12 and 3.13.
+- The earlier Quality run 50245071263 on parent code commit 76e8 was cancelled by the newer push; it is not counted as a pass. The exact final-head run 50245307132 is the verification evidence.
+
+YUE-001 and YUE-002 are now DONE_VERIFIED. The remaining corpus, data-lineage, production-engine, Ukrainian expert-review and runtime-integration tasks retain their TODO/BLOCKED statuses. Green CI proves engineering checks, not linguistic accuracy or data rights.

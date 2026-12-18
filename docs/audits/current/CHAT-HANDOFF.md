@@ -465,3 +465,18 @@ Current code head at handoff update: 76e8a66481a37b13e197c650b9839e24b65fa3b0 (1
 5. Runtime: full contextual Han-to-Jyutping and browser/Python converter integration remain unimplemented.
 
 Keep PR #1 Draft. Do not merge or publish a release.
+
+
+## Final exact-head verification — 2026-12-18
+
+- Current PR branch: chore/mirror-chinese-base-2026-12-17
+- Current HEAD: dbd5961f00fca641cf5b5e273d1fc37e35ff64ec
+- PR #1: open, Draft, base main; no merge or release.
+- Branch comparison: 158 commits ahead, 0 behind main.
+- Quality workflow 50245307132: success, all 5 jobs, on exact HEAD.
+- Cantonese G2P smoke workflow 50245307056: success on exact HEAD.
+- The new corpus process gate passed with required anonymized leakage groups and strict unknown-field rejection. Ten synthetic tests; zero gold Cantonese records.
+
+The preceding Quality run 50245071263 was cancelled by the subsequent documentation push and is not counted. Use 50245307132 as the authoritative exact-HEAD evidence.
+
+The remaining blockers are real: independent SpiCE re-annotation/adjudication; complete ToJyutping trie data lineage; independent contextual G2P benchmark and production engine decision; specialist/native-reader validation of Ukrainian output; and full Cantonese browser/Python conversion integration. The mirrored application remains Mandarin-specific.

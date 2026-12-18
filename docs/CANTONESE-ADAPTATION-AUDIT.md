@@ -293,3 +293,10 @@ The local git clone remained blocked by DNS resolution of github.com; no local c
 The Cantonese corpus validator now checks not only repeated source_id values but also required anonymized source.leakage_groups for participant, session, source-document and derivative relationships. A group cannot appear in more than one split. Unknown keys are rejected to keep the executable validator aligned with the schema's closed-record intent. See [gold-corpus gate hardening](./CANTONESE-GOLD-CORPUS-GATE-2026-12-18.md).
 
 This is a metadata/process control, not a linguistic or legal verifier. The curator must supply complete relationship groups; the code cannot discover omitted links or semantic duplicates. No SpiCE records were added. The 10 synthetic tests are not pronunciation evidence.
+
+
+## Final verification closeout — 2026-12-18
+
+The current PR branch HEAD is dbd5961f00fca641cf5b5e273d1fc37e35ff64ec. Exact-head Quality workflow [50245307132](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50245307132) passed all 5 jobs; exact-head non-gold smoke workflow [50245307056](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50245307056) passed. This verifies the updated validator, Python package matrix, JS/Python tests, Cantonese adapters and matrix checks, production build, generated-data determinism, release constraints and browser regressions.
+
+The gold-corpus process gate is DONE_VERIFIED as engineering. It still contains zero Cantonese gold records and makes no linguistic judgments. The repository remains a partial research prototype, not release-ready and not a functioning end-to-end Cantonese converter. The ToJyutping trie lineage and expert review remain blocked; the independent corpus and contextual benchmark remain TODO.
