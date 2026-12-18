@@ -424,3 +424,32 @@ The JavaScript and Python adapter test suites now iterate over every one of the 
 | Merge, release and deployment | DEFERRED | Keep PR #1 Draft until data-rights, linguistic, product-integration and review gates are met. |
 
 **Readiness decision:** engineering-verified partial research prototype only. The successful CI establishes reproducible package/build/test integrity and adapter consistency; it does not establish contextual Cantonese text conversion, pronunciation accuracy, independent gold, redistribution rights for the trie, or acceptance of the Ukrainian orthography. No audio/corpus data were imported, no third-party trie was redistributed, and no merge, release or deployment was performed.
+
+
+
+## Final exact-head verification closeout — 2026-12-18
+
+- Audited branch head: `32d27f309900de8ea242f837d6af479febeb3d2a`; default branch `main` is `afb3501b9a07be1418713617a8c8b1a1512a37ee`. Compare: **202 commits ahead, 0 behind**, 183 changed files.
+- [Quality workflow #155](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50268695600): **success, 5/5 jobs** on exact SHA `32d27f309900de8ea242f837d6af479febeb3d2a`. The main `verify` job completed the clean Python wheel install, sdist tests/fixtures check, Python tests, corpus protocol, JavaScript unit/integration tests, Cantonese Jyutping/IPA adapter tests, complete LSHK rime/IPA matrix, IPA-first Ukrainian bridge tests, benchmark/acoustic guards, production build, deterministic generated data, conversion benchmark, release constraints, browser installation and browser regression tests. Python package matrix passed on 3.10, 3.11, 3.12 and 3.13.
+- [Cantonese G2P smoke #55](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50268695625): **success** on the same exact SHA. This remains a six-fixture NOT_GOLD smoke/parity test, not an accuracy benchmark.
+- Quality artifacts include the built Python distributions and browser visual-QA evidence. They are CI artifacts, not a public release.
+- YUE-010 — structural parser coverage of all 2,336 LSHK-attested forms in both JS and Python — is `DONE_VERIFIED`; Quality #151 passed on code HEAD `88616c1685e93b530eef0a07e60b3c3f447a3e65`, and the latest exact-head run #155 also passed.
+- PR #1 remains **open Draft**, mergeable and unmerged; it contains 202 commits and 183 changed files. The preserved `research/gold-corpus-leakage-groups-2026-12-18` branch is an ancestor of the PR branch (PR branch 45 commits ahead, 0 behind); it was not deleted or rewritten. No review threads or additional PRs were found.
+- No merge, release, deployment, external corpus import, audio import, third-party trie redistribution or license change was performed. Local tests are not claimed; the earlier local clone attempt was blocked by DNS, so GitHub Actions is the authoritative verification.
+
+### Final ledger and readiness
+
+| Work item | Status | Acceptance still outstanding |
+|---|---|---|
+| Corpus schema, strict typing, closed fields, leakage-group controls and synthetic tests | DONE_VERIFIED (process gate only) | Independent real gold records. |
+| Six-fixture ToJyutping/PyCantonese smoke and JS/Python parity | DONE_VERIFIED (NOT_GOLD scope only) | Independent accuracy evaluation. |
+| Jyutping → IPA → Ukrainian syllable bridge and 60-rime integration | DONE_VERIFIED (syllable-level proposal) | Independent linguistic validation. |
+| All 2,336 LSHK inventory forms structurally parsed in JS/Python | DONE_VERIFIED | Does not establish independent phonetic truth. |
+| Independent SpiCE-derived gold subset | TODO | Rights/ethics-safe subset, two independent qualified annotations, adjudication and leakage-safe splits. |
+| Complete ToJyutping trie data lineage | BLOCKED | Upstream file-level source inventory, reproducible build recipe and third-party data terms. |
+| Contextual G2P benchmark and production engine selection | TODO | Independent held-out gold and segmentation, tone/coda, candidate, coverage, abstention and latency metrics. |
+| Full browser/Python Cantonese text converter | TODO | Contextual Han-to-Jyutping, segmentation, source spans, sentence-level IPA-first conversion and cross-runtime/browser parity. Inherited application remains Mandarin-specific. |
+| Ukrainian practical spelling validation | BLOCKED | Independent Cantonese phonetics/Ukrainian orthography review and native-reader evaluation. |
+| Merge/release/deployment | DEFERRED | Reassess only after research, licensing and product acceptance gates pass. |
+
+**Readiness decision:** partial, engineering-verified Cantonese research prototype; not a functioning end-to-end Cantonese text converter and not release-ready. Green CI verifies engineering reproducibility and adapter consistency, not linguistic accuracy, dataset rights or Ukrainian user acceptance.
