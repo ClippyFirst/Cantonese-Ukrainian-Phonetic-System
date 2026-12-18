@@ -2,7 +2,7 @@
 
 **Гонконгська кантонська вимова → LSHK Jyutping → IPA → українська практична транскрипція.**
 
-**Статус: Cantonese is the default product and home page; not release-ready.** The root route [`index.html`](./index.html) and [`cantonese.html`](./cantonese.html) open the Hong Kong Cantonese converter. The inherited Mandarin implementation is isolated at [`mandarin.html`](./mandarin.html) for compatibility only; it is not part of the Cantonese engine or workflow. The Cantonese route converts text through ToJyutping primary/candidate readings → project IPA adapter → Ukrainian proposal. It is a research prototype with unresolved data reproducibility, IPA gold, segmentation and expert-validation gates.
+**Статус: Cantonese is the default product and home page; not release-ready.** The root route [`index.html`](./index.html) and [`cantonese.html`](./cantonese.html) open the Hong Kong Cantonese converter. The inherited Mandarin implementation is isolated at [`mandarin.html`](./mandarin.html) as repository-only historical source; it is excluded from the production build and not linked from the Cantonese UI. The Cantonese route converts text through ToJyutping primary/candidate readings → project IPA adapter → Ukrainian proposal. It is a research prototype with unresolved data reproducibility, IPA gold, segmentation and expert-validation gates.
 
 ## Current execution handoff
 
