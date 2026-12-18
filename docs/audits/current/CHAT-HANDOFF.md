@@ -561,3 +561,16 @@ The repository remains a partial research prototype, not a release-ready or full
 - No dataset/audio was imported, no third-party dictionary was redistributed, and no merge, release or deployment was performed.
 
 The documentation update itself changes the branch SHA. Re-run and inspect Quality plus G2P smoke on the resulting final documentation HEAD before treating that new SHA as fully verified.
+
+
+## 60-rime end-to-end IPA-first bridge regression — 2026-12-18
+
+The JavaScript and Python integration suites now exercise every row in the existing 60-rime reference matrix through the combined Jyutping → IPA → Ukrainian syllable bridge, rather than validating the IPA and Ukrainian mapping layers only in separate tests. For each existing row, the regression asserts that the bridge's IPA equals the existing Jyutping→IPA adapter output and that its Ukrainian proposal equals the matrix's current proposal. This adds integration coverage only; it does not add or alter phonetic reference data, establish gold labels, or validate Ukrainian spelling with independent readers.
+
+- Task YUE-009 — 60-rime cross-runtime bridge integration coverage: **DONE_VERIFIED**.
+- [Quality workflow #149](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50254367785): **success, 5/5 jobs**, exact tested code HEAD `d064e504de8005e1ec7b9235c35e6b93e362452f`. Python package tests passed on 3.10, 3.11, 3.12 and 3.13. The main verify job passed generated-data determinism, clean wheel/sdist checks, Python and JavaScript suites, corpus protocol, Jyutping/IPA adapters, full 60-rime matrix, IPA-first bridge, benchmark/acoustic validators, production build, conversion benchmark, release constraints and browser regression tests.
+- [Cantonese G2P smoke #52](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50254367835): **success**.
+- The branch remains `chore/mirror-chinese-base-2026-12-17`; PR #1 remains open Draft and unmerged. No merge, release, deployment, corpus import or licensing change was made.
+- Existing blockers are unchanged: no independently annotated Cantonese gold corpus; contextual Han-text G2P, segmentation and source-span pipeline remain unimplemented; full ToJyutping trie provenance remains unresolved; Ukrainian proposal still requires expert/native-reader validation. The 60-rime integration suite verifies adapter consistency, not those linguistic acceptance criteria.
+
+The above exact-head CI evidence applies to code HEAD `d064e504...`; any subsequent documentation-only commit must receive its own exact-HEAD CI verification before that new SHA is called fully verified.
