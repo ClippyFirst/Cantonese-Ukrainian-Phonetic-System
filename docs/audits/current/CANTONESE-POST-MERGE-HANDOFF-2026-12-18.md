@@ -91,3 +91,18 @@ This section supersedes the earlier interim statements above that PR #2 was stil
 ### Final status
 
 The engineering implementation, CI repair, benchmark workflow execution, documentation handoff and automated Pages deployment are merged and verified on the recorded main commit. The project remains an **engineering-verified research prototype, not a validated release**. Outstanding acceptance is evidence-limited: independent rights-cleared IPA gold with two qualified annotators and adjudication; specialist/native-reader approval of Ukrainian adaptation; complete current-trie provenance and byte-identical reproducibility; broader full-dictionary JS/Python parity; lexical segmentation/prosody validation; and manual desktop/mobile site QA. These cannot responsibly be marked complete without the required external data, qualified reviewers, and inspection evidence.
+
+
+## Cantonese-first product interface correction — 2026-12-18
+
+The default product entry point previously opened the inherited Mandarin/Pinyin converter, while the Cantonese text converter was only available at a secondary `cantonese.html` route. This was a product-positioning defect: a Cantonese project presented a generic Chinese/Mandarin-first interface even though the Cantonese engine and research were separate.
+
+A dedicated branch now makes the Cantonese experience the default:
+- `index.html` is now the Hong Kong Cantonese → Jyutping → IPA → Ukrainian proposal interface.
+- `cantonese.html` remains an equivalent compatibility route.
+- The inherited Mandarin/Pinyin UI is preserved at `mandarin.html`, clearly labelled as Mandarin/Putonghua and removed from the default route.
+- Cantonese navigation points to Cantonese adaptation research and the separate Mandarin page; Mandarin methodology is explicitly labelled Mandarin-only.
+- Package identity/description and Vite build entries now identify the Cantonese product and include the retained Mandarin page.
+- Browser tests are retargeted to the explicit Mandarin route and expanded to assert that the root route is Cantonese and the legacy Mandarin route remains separately available.
+
+Status at branch creation: implementation committed on `fix/cantonese-first-product-interface-2026-12-18`; automated CI and browser regression evidence pending. This corrects product entry-point identity, not the linguistic acceptance blockers listed above. It does not imply that Ukrainian Cantonese mappings or pronunciation accuracy are validated.
