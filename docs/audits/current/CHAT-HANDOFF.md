@@ -480,3 +480,12 @@ Keep PR #1 Draft. Do not merge or publish a release.
 The preceding Quality run 50245071263 was cancelled by the subsequent documentation push and is not counted. Use 50245307132 as the authoritative exact-HEAD evidence.
 
 The remaining blockers are real: independent SpiCE re-annotation/adjudication; complete ToJyutping trie data lineage; independent contextual G2P benchmark and production engine decision; specialist/native-reader validation of Ukrainian output; and full Cantonese browser/Python conversion integration. The mirrored application remains Mandarin-specific.
+
+
+## Continuation — corpus schema envelope correction (2026-12-18)
+
+- Found and fixed a contract mismatch: the JSON Schema previously described one record at the root, but the template and Python validator consume a corpus document with `schema_version`, `corpus_id`, and `records`.
+- The schema now describes that document envelope and defines record items under `$defs/record`; README and corpus-gate/audit notes were updated.
+- Added a regression test for the schema envelope and record reference. Expected synthetic corpus-validator test count is now 11; no real Cantonese gold records or phonetic labels were added.
+- Exact-head Quality and G2P smoke workflows must be checked after the final docs/code push. Do not count prior runs as verification of this correction.
+- Scope remains research-only; production G2P, independent annotation, Ukrainian expert review and end-to-end text conversion remain open.
