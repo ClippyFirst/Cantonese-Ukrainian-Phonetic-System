@@ -9,7 +9,7 @@
 - [x] Cantonese browser runtime is isolated from Mandarin/Pinyin modules.
 - [x] Production Vite entries are Cantonese only; release check rejects legacy Mandarin pages in dist/.
 - [x] Pinyin packages are development-only and are not production runtime dependencies.
-- [x] Python distribution/API/CLI identify Cantonese as the primary engine; The Pinyin Python namespace is source-only and excluded from the wheel/sdist.
+- [x] Python distribution/API/CLI identify Cantonese as the primary engine; The Pinyin Python namespace and its CLI are source-only and excluded from the wheel/sdist and active test suite.
 - [ ] Manual production visual QA on the exact deployed SHA.
 
 ## Engineering gates
