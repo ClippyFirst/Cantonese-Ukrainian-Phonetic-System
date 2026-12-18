@@ -142,9 +142,9 @@ Core technical decisions:
 - preserve the IPA-first adapter contract and port the existing broad-IPA function with parity tests;
 - keep root `zh-in-ua.csv` canonical and generate a package-data copy for the wheel;
 - do not add OpenCC to the first core dependency set; evaluate `opencc-py` only as an optional extra if a tested use case requires explicit script conversion;
-- no Python transcription package, CLI, wheel or PyPI release has been created yet.
+- an offline Python package and wheel now exist; the experimental `cantonese_ukrainian` namespace provides contextual Cantonese text conversion. No PyPI publication has been attempted.
 
-### Next work
+### Next work (historical 2026-11-08 plan; superseded by the 2026-12-18 closeout below)
 
 1. Implement the package and tests from the plan in a Python-enabled local workspace.
 2. Generate and verify the package CSV copy; build and inspect sdist/wheel; test clean installation and CLI outside the checkout.
@@ -162,7 +162,7 @@ Do not mark this project release-ready because the documentation has been comple
 - GitHub Pages deployment [42462895229](https://github.com/ClippyFirst/chinese-for-ukrainians/actions/runs/42462895229) passed on the same SHA.
 - Internal Markdown links: 48/48 resolved across README and docs index.
 - Local clone and local commands remain unavailable because this runtime cannot resolve `github.com`; do not claim local pytest/npm runs.
-- The Python engine is designed and documented but not implemented. The next task is the test-first package implementation in `python/`, followed by a clean wheel install and Python CI. No PyPI publication was attempted.
+- Historical status as of 2026-11-08: the Python engine was designed but not implemented. This was superseded by the later Python package, clean wheel/sdist tests and Python 3.10–3.13 CI; no PyPI publication was attempted.
 
 The current implementation snapshot remains public beta / research preview. Successful CI verifies the existing browser product and repository gates; it does not close linguistic source rights, manual assistive-technology QA, or Python package release readiness.
 
@@ -613,7 +613,7 @@ The JavaScript and Python adapter suites now iterate over all 2,336 forms in the
 | Ukrainian practical spelling validation | BLOCKED | Independent Cantonese phonetics/Ukrainian orthography review and native-reader evaluation. |
 | Merge/release/deployment | DEFERRED | Reassess only after research, licensing and product acceptance gates pass. |
 
-**Readiness decision:** partial, engineering-verified Cantonese research prototype; not a functioning end-to-end Cantonese text converter and not release-ready. Green CI verifies engineering reproducibility and adapter consistency, not linguistic accuracy, dataset rights or Ukrainian user acceptance.
+**Readiness decision:** partial, engineering-verified Cantonese research prototype with an experimental end-to-end text path; not release-ready. Green CI verifies engineering reproducibility and adapter consistency, not linguistic accuracy, dataset rights or Ukrainian user acceptance.
 
 ## Cantonese end-to-end and IPA benchmark closeout — 2026-12-18
 

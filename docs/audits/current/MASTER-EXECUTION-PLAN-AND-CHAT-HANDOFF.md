@@ -785,9 +785,9 @@ This repository is a Cantonese research branch derived from the Chinese-for-Ukra
 | YUE-001 | Preserve current research baseline and verify exact PR head | DONE_VERIFIED | PR #1 remains open Draft; branch head 76e8a66481a37b13e197c650b9839e24b65fa3b0, based on f11498a. Smoke workflow 50245071236 passed. Exact-head Quality run 50245071263 was still in progress at this register update; recheck before completion. |
 | YUE-002 | Strengthen gold-corpus process gate against participant/session leakage | PARTIAL pending exact-head CI | Added required anonymized source.leakage_groups, cross-split group isolation, strict unknown-field rejection, documentation and synthetic regressions. Corpus protocol step passed in Quality run 50245071263; final all-job conclusion must still be checked on the eventual documentation HEAD. |
 | YUE-003 | Acquire and independently annotate a SpiCE subset | TODO | CC BY 4.0 reuse terms and source citation are documented; still requires selection of a rights/ethics-compliant subset, two qualified independent annotations, third-person adjudication, and participant/session-grouped splits. No corpus rows or audio are admitted yet. |
-| YUE-004 | Establish complete ToJyutping trie data lineage | BLOCKED | BSD-2-Clause repository notice is verified. xjyutping provides partial downstream evidence that ToJyutping's word list selects among Rime readings and adds 512 words; it does not provide a complete file-level lineage/build recipe for the entire trie. Obtain upstream maintainer/source inventory before redistribution. |
+| YUE-004 | Establish complete ToJyutping trie data lineage | PARTIAL | Pre-trie `preprocess.py` and Rime dictionary commit `5b6d334a878af8cdb180bb48408fae7cf839da1c` are traced; Rime CC BY 4.0 and OpenCC t2s are recorded. Exact trie encoder and historical OpenCC version remain unavailable, so byte-reproducible rebuild is not verified. |
 | YUE-005 | Select production contextual G2P | TODO | Independent held-out gold and metrics for segmentation, Jyutping, tone, coda, abstention, IPA agreement and latency are absent. Six smoke fixtures remain NOT_GOLD. |
-| YUE-006 | Complete Cantonese text converter/runtime integration | TODO | Contextual Han-to-Jyutping, source-span preservation, browser/Python integration and parity are not implemented. The copied app remains Mandarin-specific. |
+| YUE-006 | Complete Cantonese text converter/runtime integration | DONE_VERIFIED (experimental scope) | Separate `cantonese.html` and Python `transcribe_cantonese_text()` now run contextual ToJyutping → IPA → Ukrainian proposal with source spans, candidates, tone and abstentions. Word segmentation and full JS/Python parity remain open. |
 | YUE-007 | Validate Ukrainian practical adaptation | BLOCKED on specialist/user evidence | Obtain independent Cantonese phonetics and Ukrainian orthography review plus native-reader usability evaluation. Existing tables remain proposals. |
 
 Do not promote YUE-003 through YUE-007 based on green CI. No merge, release, deployment, third-party dictionary copy, or gold pronunciation assertion is authorized by these engineering checks.
@@ -946,7 +946,7 @@ The JavaScript and Python adapter suites now iterate over all 2,336 forms in the
 | Ukrainian practical spelling validation | BLOCKED | Independent Cantonese phonetics/Ukrainian orthography review and native-reader evaluation. |
 | Merge/release/deployment | DEFERRED | Reassess only after research, licensing and product acceptance gates pass. |
 
-**Readiness decision:** partial, engineering-verified Cantonese research prototype; not a functioning end-to-end Cantonese text converter and not release-ready. Green CI verifies engineering reproducibility and adapter consistency, not linguistic accuracy, dataset rights or Ukrainian user acceptance.
+**Readiness decision:** partial, engineering-verified Cantonese research prototype with an experimental end-to-end text path; not release-ready. Green CI verifies engineering reproducibility and adapter consistency, not linguistic accuracy, dataset rights or Ukrainian user acceptance.
 
 
 

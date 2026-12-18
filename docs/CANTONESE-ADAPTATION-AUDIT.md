@@ -114,10 +114,10 @@ Implementation implications:
 |---|---|---|
 | Mirror source repository | DONE_VERIFIED | Target mirror commit `6005d29...`; exact root tree SHA `4c31978...`. |
 | Inspect inherited JS and Python architecture | DONE_VERIFIED | Source modules and package metadata inspected; flow documented above. |
-| Identify stale/conflicting source documentation | DONE_VERIFIED | `docs/ARCHITECTURE.md` contains an obsolete claim that Python is not implemented; reconcile during adaptation. |
+| Identify stale/conflicting source documentation | DONE_VERIFIED | The obsolete Python-not-implemented claim in `docs/ARCHITECTURE.md` was reconciled in the 2026-12-18 full-text integration update. |
 | Establish Cantonese reference baseline | DONE_VERIFIED | Official LSHK scheme, CC BY 4.0 character table and core inventory inspected; maintainer confirmed Hong Kong Cantonese + LSHK Jyutping. Per-source lineage register remains PARTIAL. |
 | Decide initial Cantonese variety and output contract | DONE_VERIFIED / PARTIAL | Hong Kong Cantonese + LSHK Jyutping confirmed by maintainer on 2026-12-17. IPA convention and phonetic realization policy remain TODO/BLOCKED on expert review. |
-| Select phrase-level pronunciation source/engine | PARTIAL | ToJyutping 3.2.0 (Python) / 3.1.1 (JS) and PyCantonese 5.0.0 source paths inspected. Neither selected; phrase/context limitations and package data lineage require benchmark evidence. |
+| Select phrase-level pronunciation source/engine | PARTIAL | ToJyutping 3.2.0 (Python) / 3.1.1 (JS) is integrated as the contextual baseline; PyCantonese 5.x remains a differential baseline. Production selection is not validated because full parity and independent held-out benchmark evidence are absent. |
 | Define Cantonese phonological adapter boundary | DONE_VERIFIED (spec) | `docs/CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md` defines typed Jyutping, IPA, lexical tone, coda, checkedness, candidates, provenance and abstention. Implementation and expert IPA convention remain TODO. |
 | Build Cantonese Ukrainian mapping datasets | TODO | New source-backed rows, separate systems, row-level provenance and blank/missing policy; no Mandarin data reuse as Cantonese evidence. |
 | Port browser and Python runtimes | TODO | Both must use the same declared Cantonese contract and pass cross-runtime fixtures. |
@@ -299,7 +299,7 @@ This is a metadata/process control, not a linguistic or legal verifier. The cura
 
 The validator/code implementation commit is dbd5961f00fca641cf5b5e273d1fc37e35ff64ec; this audit closeout is a subsequent documentation-only update. The exact current PR head is recorded in the final GitHub PR state. Exact-head Quality workflow [50245307132](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50245307132) passed all 5 jobs; exact-head non-gold smoke workflow [50245307056](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50245307056) passed. This verifies the updated validator, Python package matrix, JS/Python tests, Cantonese adapters and matrix checks, production build, generated-data determinism, release constraints and browser regressions.
 
-The gold-corpus process gate is DONE_VERIFIED as engineering. It still contains zero Cantonese gold records and makes no linguistic judgments. The repository remains a partial research prototype, not release-ready and not a functioning end-to-end Cantonese converter. The ToJyutping trie lineage and expert review remain blocked; the independent corpus and contextual benchmark remain TODO.
+The gold-corpus process gate is DONE_VERIFIED as engineering. It still contains zero Cantonese gold records and makes no linguistic judgments. The repository remains a partial research prototype, not release-ready. An experimental end-to-end text path is now implemented; ToJyutping byte-reproducibility is PARTIAL, while independent IPA gold and expert review remain blocked.
 
 
 ## Gold-corpus schema contract correction — 2026-12-18
@@ -446,13 +446,13 @@ The JavaScript and Python adapter test suites now iterate over every one of the 
 | Jyutping → IPA → Ukrainian syllable bridge and 60-rime integration | DONE_VERIFIED (syllable-level proposal) | Independent linguistic validation. |
 | All 2,336 LSHK inventory forms structurally parsed in JS/Python | DONE_VERIFIED | Does not establish independent phonetic truth. |
 | Independent SpiCE-derived gold subset | TODO | Rights/ethics-safe subset, two independent qualified annotations, adjudication and leakage-safe splits. |
-| Complete ToJyutping trie data lineage | BLOCKED | Upstream file-level source inventory, reproducible build recipe and third-party data terms. |
+| Complete ToJyutping trie data lineage | PARTIAL | Rime source file, commit, CC BY 4.0 terms, frequency selection and OpenCC conversion are traced; exact trie serializer and OpenCC version remain unavailable. |
 | Contextual G2P benchmark and production engine selection | TODO | Independent held-out gold and segmentation, tone/coda, candidate, coverage, abstention and latency metrics. |
-| Full browser/Python Cantonese text converter | TODO | Contextual Han-to-Jyutping, segmentation, source spans, sentence-level IPA-first conversion and cross-runtime/browser parity. Inherited application remains Mandarin-specific. |
+| Full browser/Python Cantonese text converter | DONE_VERIFIED (experimental scope) | Contextual Han-to-Jyutping, per-code-point spans, candidate readings, IPA-first Ukrainian proposal and browser/Python APIs are implemented. Lexical word segmentation and complete cross-runtime parity remain TODO/PARTIAL. |
 | Ukrainian practical spelling validation | BLOCKED | Independent Cantonese phonetics/Ukrainian orthography review and native-reader evaluation. |
 | Merge/release/deployment | DEFERRED | Reassess only after research, licensing and product acceptance gates pass. |
 
-**Readiness decision:** partial, engineering-verified Cantonese research prototype; not a functioning end-to-end Cantonese text converter and not release-ready. Green CI verifies engineering reproducibility and adapter consistency, not linguistic accuracy, dataset rights or Ukrainian user acceptance.
+**Readiness decision:** partial, engineering-verified Cantonese research prototype with an experimental end-to-end text path; not release-ready. Green CI verifies engineering reproducibility and adapter consistency, not linguistic accuracy, dataset rights or Ukrainian user acceptance.
 
 
 ## Text-converter integration pass — 2026-12-18
