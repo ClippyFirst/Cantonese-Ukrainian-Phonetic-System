@@ -8,6 +8,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
+        mandarin: 'mandarin.html',
         methodology: 'methodology.html',
         cantonese: 'cantonese.html',
       },
