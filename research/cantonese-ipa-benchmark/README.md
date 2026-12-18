@@ -8,7 +8,7 @@
 2. **Jyutping → IPA (phonological adapter):** segmental phoneme error rate (PER), exact syllable accuracy, tone accuracy and unsupported-form coverage. Input Jyutping must itself be source-backed.
 3. **Han → IPA (end-to-end):** segmental PER, tone accuracy, exact syllable accuracy, character/syllable coverage and abstention rate. This combines G2P and IPA adapter and must not be conflated with task 2.
 
-Use one declared IPA convention per benchmark slice. The current runtime convention is broad Matthews & Yip (2011: 461–463), implemented after PyCantonese. Do not score against ToJyutping's different phonetic/narrow IPA output as though the strings were interchangeable. Preserve lexical tone as a separate feature. The scorer groups tie-bar affricates and combining diacritics as single IPA segments and treats vowel length as a diacritic attached to its segment.
+Use one declared IPA convention per benchmark slice. The repository's current runtime uses ToJyutping only to obtain candidate Jyutping readings (JavaScript 3.1.1; Python 3.2.0), then applies its own Jyutping parser and IPA adapter under the broad Matthews & Yip (2011: 461–463) convention. PyCantonese 5.x is a separate differential baseline, not a runtime dependency or gold source. Do not score against ToJyutping's own IPA output or PyCantonese output as though either were adjudicated reference labels. Preserve lexical tone as a separate feature. The scorer groups tie-bar affricates and combining diacritics as single IPA segments and treats vowel length as a diacritic attached to its segment.
 
 ## Available benchmark and corpus candidates
 
@@ -27,7 +27,9 @@ Use one declared IPA convention per benchmark slice. The current runtime convent
 
 ## Baseline comparison protocol
 
-Run the local engine and PyCantonese 5.x `g2p()` on identical source strings. Align word/syllable outputs, report Jyutping disagreements separately from IPA-adapter disagreements, and preserve abstentions. A shared output is a consensus signal only, not an adjudicated reference. Evaluate final claims against HKCAC/CUSYL/CJKI-derived rights-cleared gold, not against PyCantonese alone.
+Run the repository's ToJyutping-backed text path and PyCantonese 5.x `characters_to_jyutping()` / `g2p()` on identical source strings. PyCantonese's raw-string API performs word segmentation and returns word spans when its segmenter is called with offsets; its mapping is based on HKCanCor and Rime-Cantonese, so those sources are not independent held-out gold for that baseline. Align word/syllable outputs, report Jyutping disagreements separately from IPA-adapter disagreements, and preserve abstentions. A shared output is a consensus signal only, not an adjudicated reference. Evaluate final claims against HKCAC/CUSYL/CJKI-derived rights-cleared gold, not against PyCantonese alone.
+
+The current ToJyutping browser/Python adapters return character-level reading rows and candidate alternatives; they do not expose lexical word boundaries. PyCantonese's segmenter is a viable research comparator, but its model is trained using HKCanCor, Rime-Cantonese, Common Voice Cantonese and the Cantonese-Traditional Chinese Parallel Corpus, whose source terms are not a single permissive license. Do not port its model or bundle its training data until file-level data rights and a dual-runtime-compatible implementation are resolved. Until then, the product must label its output as syllable-spaced and must not imply validated lexical segmentation or sentence-level prosody.
 
 The separate [yue-g2p-benchmark](https://github.com/hon9kon9ize/yue-g2p-benchmark) repository supplies contextual Jyutping samples from word.hk, Dufu-Analysis and colloquial examples; it reports character accuracy and onset/nucleus/coda/tone component error rather than IPA PER. Its README warns about a model artifact with a reported backdoor; do not execute the model. Audit all inherited source rights before reuse.
 
