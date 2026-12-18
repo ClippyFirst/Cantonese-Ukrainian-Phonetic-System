@@ -11,15 +11,15 @@ function splitReadings(value) {
 }
 
 /**
- * Context-aware Han-text → Jyutping → typed IPA → Ukrainian proposal.
- * ToJyutping is used only for contextual reading selection. The project's own
- * Jyutping parser and IPA-first Ukrainian adapter own all downstream stages.
+ * Han-text → ToJyutping primary/candidate readings → typed IPA → Ukrainian proposal.
+ * The primary reading is an engine selection, not independently adjudicated gold;
+ * candidate alternatives remain available to downstream review.
  */
 export function transcribeCantoneseText(source) {
   if (typeof source !== "string") throw new TypeError("Cantonese input must be a string");
   const chars = Array.from(source);
   if (!source.length) {
-    return { source, jyutping: "", ipa: "", ukrainian: "", tokens: [], issues: [], engine: "to-jyutping@3.1.1", pipeline: "han-to-jyutping-to-ipa-to-ukrainian-v1", selectionPolicy: "ToJyutping primary reading; alternatives are engine candidates, not adjudicated gold" };
+    return { source, jyutping: "", ipa: "", ukrainian: "", tokens: [], issues: [], engine: "to-jyutping@3.1.1", pipeline: "han-to-jyutping-to-ipa-to-ukrainian-v1", selectionPolicy: "ToJyutping primary reading; alternatives are engine candidates, not adjudicated gold", segmentation: "syllable-spaced; lexical word boundaries are not asserted" };
   }
 
   const readings = ToJyutping.getJyutpingList(source);
