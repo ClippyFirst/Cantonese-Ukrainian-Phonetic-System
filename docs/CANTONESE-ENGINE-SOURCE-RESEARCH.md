@@ -518,3 +518,8 @@ A captured six-fixture NOT_GOLD smoke run demonstrates why this distinction matt
 PyCantonese documents word segmentation for raw strings and optional character offsets; its segmenter is a DAG+HMM hybrid trained from HKCanCor, Rime-Cantonese, Common Voice Cantonese and the Cantonese-Traditional Chinese Parallel Corpus. Its mapping path also uses HKCanCor and Rime-Cantonese. It is therefore a useful differential research baseline, but not gold and not a clean data dependency without file-level license review. The browser/Python product runtime does not currently include this segmenter.
 
 Sources: [PyCantonese character-to-Jyutping](https://docs.pycantonese.org/stable/generated/pycantonese.characters_to_jyutping.html), [word segmentation and offsets](https://docs.pycantonese.org/stable/word_segmentation.html), [G2P composition](https://docs.pycantonese.org/stable/g2p.html).
+
+
+## Six-fixture differential smoke observation — 2026-12-18
+
+The latest captured NOT_GOLD artifact contains 25 character-aligned reading rows across six curated strings. ToJyutping JavaScript 3.1.1 and Python 3.2.0 agree on all 25 rows. Flattening PyCantonese 5.0.0's word-segmented readings to the same character sequence gives 24/25 reading agreement with ToJyutping; the sole difference is `分` in `上堂終於講到分數` (`fan1` selected by ToJyutping, `fan6` returned by PyCantonese). This is a tiny curated differential smoke sample, not a representative test set, not independent gold, and not an accuracy estimate. The discrepancy is retained as an ambiguity probe rather than resolved by choosing one engine.
