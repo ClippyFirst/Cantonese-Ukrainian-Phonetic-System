@@ -10,7 +10,8 @@ test('separate Cantonese page converts text through Jyutping, IPA and Ukrainian'
   await expect(page.locator('#cantonese-jyutping')).toContainText('gam3');
   await expect(page.locator('#cantonese-ipa')).not.toHaveText('');
   await expect(page.locator('#cantonese-ukrainian')).not.toHaveText('');
-  await expect(page.locator('#cantonese-policy')).toContainText('not adjudicated gold');
+  await expect(page.locator('#cantonese-policy')).toContainText('Основне читання ToJyutping');
+  await expect(page.locator('#cantonese-policy')).toContainText('не визначає лексичні межі слів');
   await expect(page.locator('#cantonese-token-rows tr')).toHaveCount(Array.from('咁啱老世要求佢等陣要開會。').length);
 });
 
