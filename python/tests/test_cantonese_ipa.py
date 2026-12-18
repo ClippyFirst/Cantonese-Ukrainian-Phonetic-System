@@ -44,3 +44,17 @@ def test_all_official_lshk_rimes_match_reference():
 def test_rejects_invalid_jyutping(value):
     with pytest.raises(ValueError):
         parse_jyutping_syllable(value)
+
+
+def test_every_lshk_character_table_form_parses_to_typed_ipa():
+    path = Path(__file__).parents[1] / "src/cantonese_ukrainian/data/lshk-attested-jyutping-syllables.json"
+    inventory = json.loads(path.read_text(encoding="utf-8"))
+    assert inventory["count"] == 2336
+    assert len(inventory["syllables"]) == inventory["count"]
+    for syllable in inventory["syllables"]:
+        token = jyutping_syllable_to_ipa(syllable)
+        assert token["jyutping"] == syllable, syllable
+        assert token["inventoryStatus"] == "attested-in-lshk-character-table", syllable
+        assert token["toneContour"] in {"55", "25", "33", "21", "23", "22"}
+        assert token["segmentalIpa"], syllable
+        assert token["ipa"] == token["segmentalIpa"] + token["toneContour"], syllable
