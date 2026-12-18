@@ -29,3 +29,8 @@ A consistency review found that the original JSON Schema described a single reco
 Corrected `gold-corpus.schema.json` to define the corpus envelope (`schema_version`, `corpus_id`, optional `purpose`, and `records`) and place the existing record contract under `$defs/record`. Updated the harness README to distinguish structural JSON Schema validation from semantic/cross-record checks performed by the Python validator. Added a regression test asserting that the schema root and record item reference match the template/validator contract.
 
 This correction adds no corpus records, pronunciations, licenses or benchmark claims. Cross-record leakage and distinct-person constraints remain enforced by the executable validator because they are not expressible as portable basic JSON Schema constraints. Exact-head CI is required before marking this change verified.
+
+
+## Schema version type guard — 2026-12-18
+
+Python treats `True == 1`, so the previous validator accidentally accepted JSON `true` as `schema_version: 1`, while the schema intended the integer version literal. Tightened the executable gate to require `type(schema_version) is int` and value `1`; the JSON Schema now explicitly declares `type: integer` alongside `const: 1`. Added a synthetic regression test. The test suite now contains 12 tests. No corpus data or phonetic annotations were added; exact-head CI is pending.
