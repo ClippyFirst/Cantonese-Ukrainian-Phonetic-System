@@ -23,7 +23,7 @@ A standalone experimental LSHK Jyutping syllable parser and broad IPA adapter no
 
 ## User interface and Python quick start
 
-The dedicated [Cantonese methodology](./cantonese-methodology.html) explains the Jyutping → IPA → Ukrainian pipeline. For offline Python use, install `python/` and run `cantonese-ukrainian "香港人講廣東話。"`; `--show-intermediates` displays Jyutping and IPA, while `--json` returns token/source-span details. The old `zhua` / `chuktrans` surface is isolated legacy Mandarin compatibility, never used by the Cantonese API, CLI or browser route.
+The dedicated [Cantonese methodology](./cantonese-methodology.html) explains the Jyutping → IPA → Ukrainian pipeline. For offline Python use, install `python/` and run `cantonese-ukrainian "香港人講廣東話。"`; `--show-intermediates` displays Jyutping and IPA, while `--json` returns token/source-span details. The inherited `zhua` source is archived under `python/src/zhua/` and excluded from the Cantonese wheel/sdist; no Mandarin CLI is shipped.
 
 ## Current research and specifications
 
