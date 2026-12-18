@@ -66,3 +66,15 @@ class BenchmarkTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_score_rejects_non_object_prediction_with_clear_error(self):
+        row = base_record()
+        gold = {"schema_version": 1, "ipa_convention": "broad-v1", "records": [row]}
+        with self.assertRaisesRegex(ValueError, "prediction for rec-1 must be an object"):
+            score(gold, {"rec-1": "not-an-object"}, "test")
+
+    def test_score_rejects_non_string_ipa_prediction_with_clear_error(self):
+        row = base_record()
+        gold = {"schema_version": 1, "ipa_convention": "broad-v1", "records": [row]}
+        with self.assertRaisesRegex(ValueError, "ipa_segmental must be a string"):
+            score(gold, {"rec-1": {"ipa_segmental": ["h", "œ", "ŋ"], "tone": "55"}}, "test")
