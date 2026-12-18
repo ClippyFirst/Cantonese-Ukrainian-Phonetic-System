@@ -489,3 +489,10 @@ The remaining blockers are real: independent SpiCE re-annotation/adjudication; c
 - Added a regression test for the schema envelope and record reference. Expected synthetic corpus-validator test count is now 11; no real Cantonese gold records or phonetic labels were added.
 - Exact-head Quality and G2P smoke workflows must be checked after the final docs/code push. Do not count prior runs as verification of this correction.
 - Scope remains research-only; production G2P, independent annotation, Ukrainian expert review and end-to-end text conversion remain open.
+
+
+## Continuation — schema version strict typing (2026-12-18)
+
+- Found a Python edge case: `True == 1`, so boolean `schema_version: true` passed the prior executable gate despite the intended integer version contract.
+- Validator now requires an actual integer equal to 1; JSON Schema explicitly declares `type: integer` and `const: 1`.
+- Added a regression test rejecting boolean schema versions. Synthetic validator suite count: 12. Exact-head CI pending.
