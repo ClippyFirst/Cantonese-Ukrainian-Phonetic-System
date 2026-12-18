@@ -93,7 +93,9 @@ This section supersedes the earlier interim statements above that PR #2 was stil
 The engineering implementation, CI repair, benchmark workflow execution, documentation handoff and automated Pages deployment are merged and verified on the recorded main commit. The project remains an **engineering-verified research prototype, not a validated release**. Outstanding acceptance is evidence-limited: independent rights-cleared IPA gold with two qualified annotators and adjudication; specialist/native-reader approval of Ukrainian adaptation; complete current-trie provenance and byte-identical reproducibility; broader full-dictionary JS/Python parity; lexical segmentation/prosody validation; and manual desktop/mobile site QA. These cannot responsibly be marked complete without the required external data, qualified reviewers, and inspection evidence.
 
 
-## Cantonese-first product interface correction — 2026-12-18
+## Initial Cantonese-first product interface correction — 2026-12-18
+
+> Historical branch-creation notes follow. Their initial route/build decisions were superseded by the final Cantonese-only product boundary recorded in the 2026-12-19 section below.
 
 The default product entry point previously opened the inherited Mandarin/Pinyin converter, while the Cantonese text converter was only available at a secondary `cantonese.html` route. This was a product-positioning defect: a Cantonese project presented a generic Chinese/Mandarin-first interface even though the Cantonese engine and research were separate.
 
@@ -127,7 +129,7 @@ The active Playwright directory now contains Cantonese-only browser coverage (ro
 
 ### Git state and PR reconciliation
 
-- Starting `main` before the Cantonese product-alignment work: `1e13…` (the base recorded by PR #5 at creation).
+- Starting `main` before the Cantonese product-alignment work: `1e13d638e4a2fbe979cef5b798ba9803a03c1596` (the base recorded by PR #5 at creation).
 - Dedicated implementation branch: `fix/cantonese-first-product-interface-2026-12-18`; final branch head before merge: `582bcbcaa6fb74ce6da9295c980408d7032ec6bd`.
 - PR #5 [Make the shipped product and engines Cantonese-first](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/pull/5) merged by squash as `a1bf77d1e243b5c194d1cf3a6a0bf7637fd560c7`.
 - One standalone commit `59ae8f628d7b2a6370586373cad8eba23e12cabc` added the Cantonese methodology HTML to `main` while synchronizing the feature branch. The same file content was synchronized into PR #5 before merge; the resulting merge is clean and the full feature branch passed CI. No history rewrite or force-push was used.
