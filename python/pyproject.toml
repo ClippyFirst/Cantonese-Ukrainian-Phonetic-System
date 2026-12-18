@@ -9,7 +9,7 @@ description = "Offline Hong Kong Cantonese to Ukrainian transcription with a Jyu
 readme = "README.md"
 requires-python = ">=3.10"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
-dependencies = ["pypinyin==0.55.0", "ToJyutping==3.2.0"]
+dependencies = ["ToJyutping==3.2.0"]
 
 [project.scripts]
 cantonese-ukrainian = "cantonese_ukrainian.cli:main"
@@ -17,6 +17,7 @@ chuktrans = "zhua:main"
 
 [project.optional-dependencies]
 test = ["pytest>=8", "build>=1.2", "twine>=5"]
+legacy-mandarin = ["pypinyin==0.55.0"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
