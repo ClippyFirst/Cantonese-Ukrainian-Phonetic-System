@@ -55,6 +55,7 @@ jobs:
           SDIST_DIR="$(find /tmp/cantonese-sdist -mindepth 1 -maxdepth 1 -type d | head -n 1)"
           test -f "$SDIST_DIR/tests/test_cantonese_text.py"
           test -f "$SDIST_DIR/tests/test_cantonese_cli.py"
+          test ! -d "$SDIST_DIR/src/zhua"
           test -f "$SDIST_DIR/tests/fixtures/cantonese-common-jyutping.json"
           python -m venv /tmp/cantonese-sdist-venv
           /tmp/cantonese-sdist-venv/bin/python -m pip install "$SDIST_DIR[test]"
