@@ -2,7 +2,7 @@
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-for name in ("cantonese-ukrainian-transcription", "chinese-ukrainian-transcription", "chuktrans"):
+for name in ("cantonese-ukrainian-transcription",):
     url = f"https://pypi.org/pypi/{name}/json"
     request = Request(url, headers={"User-Agent": "cantonese-for-ukrainians-name-probe/1.0"})
     try:
