@@ -1108,3 +1108,29 @@ YUE-016 is therefore **PARTIAL**, not DONE_VERIFIED. Its remaining acceptance is
 | YUE-018 — Merge/release/deployment | DEFERRED | PR remains Draft; linguistic, corpus, provenance and product acceptance gates are not met. |
 
 **Final readiness:** partial, engineering-verified research prototype; **not release-ready**. Green CI proves software/build integrity and limited smoke parity, not independent pronunciation accuracy, complete current-trie provenance, lexical segmentation/prosody, expert-validated Ukrainian spelling or complete third-party data clearance.
+
+## Deployment decision and exact-head continuation — 2026-12-18
+
+- Rechecked repository default branch: `main` remains at `afb3501b9a07be1418713617a8c8b1a1512a37ee`. The implementation branch before this handoff update was `40a946549b0ac940089a3b4e2ed9eb241a073b13`, 247 commits ahead and 0 behind `main`.
+- PR [#1](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/pull/1) is still open, Draft, mergeable, and unmerged. No PR reviews were present. The benchmark and leakage-group research branches remain preserved.
+- Exact implementation-head Quality CI [run #185](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50294822701) completed successfully: all 5 jobs, including the main verification job and Python 3.10–3.13 matrix. The verification job completed generated-data determinism, clean wheel/sdist build and install, Python and JavaScript tests, Cantonese corpus/IPA/rime/Ukrainian/text checks, benchmark/acoustic guards, production build, release checks, and browser regressions.
+- Exact implementation-head Cantonese G2P smoke [run #88](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50294822785) completed successfully. It remains six fixed NOT_GOLD fixtures / 25 aligned character rows: smoke parity only, not an accuracy benchmark.
+- The implementation branch contains `.github/workflows/pages.yml`, `index.html`, and `cantonese.html`. The Pages workflow deploys only after a push to `main` (or manual dispatch). The current `main` does not contain `index.html`, `cantonese.html`, or that workflow; those paths return 404. No successful Pages deployment for this Cantonese implementation was found or verified.
+- **Merge/deployment remains BLOCKED, not merely awaiting a button press.** The browser text converter imports `to-jyutping@3.1.1`; the shipped upstream trie has later data updates for which source snapshots and the generator are missing. The project has explicitly documented that current-trie provenance and file-level data rights are unresolved and that the trie must not be redistributed. A public Pages build would ship the browser dependency bundle, so deploying it before resolving that data-rights gate would be unsafe. This is separate from the green engineering CI.
+- Other non-deploy blockers remain: no independent IPA gold corpus or pronunciation accuracy score; no independent specialist/native-reader approval of Ukrainian mappings; no full dictionary/corpus parity; no validated lexical segmentation or sentence prosody/tone-sandhi implementation.
+- Therefore PR #1 remains Draft and unmerged, and no release or Pages deployment was triggered. This is intentional scope protection, not a failed build. The correct readiness label remains **engineering-verified partial research prototype; not release-ready**.
+
+### Reconciled task ledger at implementation HEAD
+
+| ID | Status | Evidence / remaining acceptance |
+|---|---|---|
+| YUE-011 — Current ToJyutping trie provenance and rights | BLOCKED for public redistribution (historical lineage PARTIAL) | Pre-trie Rime/OpenCC path traced; later trie snapshots and generator absent. Need source inventory, exact build recipe, byte-identical rebuild, and file-level rights review. Do not ship the current trie until cleared. |
+| YUE-012 — Experimental Han → Jyutping candidates → IPA → Ukrainian path | DONE_VERIFIED (experimental scope) | Browser/Python APIs, source spans, alternatives, IPA-first adapter, uncertainty and abstention; covered by exact-head CI. Not a validated G2P gold result. |
+| YUE-013 — IPA benchmark protocol/scorer | DONE_VERIFIED (protocol only) | Schema, validator, leakage/adjudication gates, metrics and malformed-input tests pass. Gold corpus remains empty. |
+| YUE-014 — Ukrainian practical spelling | PARTIAL | Executable IPA-first proposal exists; independent Cantonese phonetic/Ukrainian orthographic review and native-reader evaluation are outstanding. |
+| YUE-015 — JS/Python ToJyutping parity | DONE_VERIFIED (six NOT_GOLD fixtures only) | 25 aligned smoke rows agree; full dictionary/corpus parity remains unverified. |
+| YUE-016 — Lexical segmentation and sentence prosody | PARTIAL | Candidate PyCantonese/Rustling integration not shipped; payload/network/CSP, licensing, browser/Python offsets and prosody evidence remain outstanding. |
+| YUE-017 — Independent IPA gold | BLOCKED | Requires rights-cleared audio/text, two qualified independent annotators, adjudication, explicit IPA convention and leakage-safe splits. |
+| YUE-018 — Merge/release/Pages deployment | BLOCKED | Public deployment is held until YUE-011 data-rights clearance; linguistic and product acceptance gates also remain open. |
+
+No local tests are claimed. The two named GitHub Actions runs above are the available exact-head verification evidence. This handoff update changes documentation only; it does not alter runtime code, dependency behavior, data, licenses, CSP, or deployment settings.
