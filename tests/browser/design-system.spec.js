@@ -67,8 +67,9 @@ test('Cantonese result panels remain readable and fit supported mobile widths', 
 });
 
 test('shared redesign tokens load on the methodology page without changing its content contract', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 320, height: 844 });
   await page.goto('/cantonese-methodology.html');
+  await expect(page.getByRole('link', { name: /мандаринська/iu })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /Від Jyutping/u })).toBeVisible();
 
   const styles = await page.evaluate(() => ({
