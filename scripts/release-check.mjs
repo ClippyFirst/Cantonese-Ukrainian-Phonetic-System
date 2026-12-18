@@ -4,6 +4,11 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const srcRoot = path.join(root, 'src');
+const packageJson = JSON.parse(await fs.readFile(path.join(root, 'package.json'), 'utf8'));
+if (!packageJson.dependencies?.['to-jyutping']) throw new Error('Release check failed: Cantonese ToJyutping runtime dependency is missing.');
+for (const legacyDependency of ['pinyin-pro', '@pinyin-pro/data']) {
+  if (packageJson.dependencies?.[legacyDependency]) throw new Error(`Release check failed: legacy Mandarin dependency ${legacyDependency} must not be a production dependency.`);
+}
 const index = await fs.readFile(path.join(root, 'index.html'), 'utf8');
 const methodology = await fs.readFile(path.join(root, 'methodology.html'), 'utf8');
 const cantonese = await fs.readFile(path.join(root, 'cantonese.html'), 'utf8');
@@ -31,6 +36,7 @@ for (const required of ['src/cantonese/text-converter.js', 'src/cantonese/text-u
 
 const dist = path.join(root, 'dist');
 let totalBytes = 0;
+const productionText = [];
 await fs.access(dist);
 for (const page of ['index.html', 'cantonese.html', 'cantonese-methodology.html']) {
   await fs.access(path.join(dist, page));
@@ -47,11 +53,16 @@ async function sizeDir(dir) {
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) await sizeDir(full);
-    else totalBytes += (await fs.stat(full)).size;
+    else {
+      totalBytes += (await fs.stat(full)).size;
+      if (/\\.(html|js|css)$/u.test(entry.name)) productionText.push(await fs.readFile(full, 'utf8'));
+    }
   }
 }
 await sizeDir(dist);
 if (totalBytes === 0) throw new Error('Release check failed: dist/ exists but is empty.');
 if (totalBytes > 2_000_000) throw new Error(`Static bundle exceeds 2 MB: ${totalBytes} bytes.`);
+const legacyRuntime = /pinyin-pro|pypinyin|Hanyu Pinyin|\\bzhua\\b|Кірносова|Кірносова—Цісар|НАНУ/u;
+if (legacyRuntime.test(productionText.join('\\n'))) throw new Error('Release check failed: production bundle contains inherited Mandarin/Pinyin runtime or mapping content.');
 
 console.log(JSON.stringify({ security: 'pass', requiredFiles: 'pass', htmlEntries: ['index.html', 'cantonese.html', 'cantonese-methodology.html'], distBytes: totalBytes }, null, 2));
