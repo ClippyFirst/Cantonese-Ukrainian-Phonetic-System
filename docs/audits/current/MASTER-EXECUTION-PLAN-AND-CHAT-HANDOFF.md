@@ -1025,3 +1025,33 @@ Starting code HEAD: `1cc0e59b5e87e3ce9c3ccd8df0461a4424ecc0bc`. Implementation r
 | YUE-018 | Merge/release/deployment | DEFERRED | PR #1 remains Draft; linguistic, data-rights and product acceptance gates are not met. |
 
 **Readiness:** partial, engineering-verified research prototype; not release-ready. CI proves software/build integrity and narrow smoke parity, not independent pronunciation accuracy, full segmentation, licensing clearance or Ukrainian orthographic acceptance.
+
+
+## Final Cantonese verification pointer — 2026-12-18
+
+Final tested implementation HEAD: `02695075516ba57c08efcc5350a885a642b2c9a7`. Quality CI #178 passed all five jobs and G2P smoke #81 passed on that exact SHA. The final reconciled Cantonese ledger and remaining evidence blockers are in `docs/CANTONESE-ADAPTATION-AUDIT.md` and `docs/audits/current/CHAT-HANDOFF.md`. PR #1 remains Draft/unmerged; readiness remains a partial research prototype, not release-ready.
+
+
+## Final exact-head closeout after localized uncertainty disclosure — 2026-12-18
+
+- Final implementation HEAD before this documentation update: `02695075516ba57c08efcc5350a885a642b2c9a7`.
+- Quality CI [run #178](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50288860657): **success, all 5 jobs**, exact HEAD above. This includes Python 3.10–3.13, wheel/sdist reproducibility, package tests, JavaScript integration, Cantonese IPA scorer/validator, generated-data determinism, production build/release checks and browser regression tests. Browser regression now asserts that the selection/segmentation caveat is visible in Ukrainian.
+- G2P smoke [run #81](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50288860674): **success**, same exact HEAD. Six fixtures remain NOT_GOLD.
+- On the six-fixture artifact (25 aligned character rows), ToJyutping JS/Python agree 25/25; PyCantonese/ToJyutping agree 24/25 after character alignment. The single difference is `分: fan1/fan6` in `分數`. This is differential smoke agreement only, not an accuracy score or adjudication.
+- The API now returns `selectionPolicy` and `segmentation`; the browser renders a Ukrainian disclosure that the primary ToJyutping reading is not an independent gold label and word boundaries are not asserted.
+- The scorer rejects malformed prediction objects and non-string IPA/scalar tone types with clear errors. Its synthetic tests pass; the adjudicated IPA gold template remains empty.
+
+### Final task ledger
+
+| ID | Work item | Status | Acceptance still outstanding |
+|---|---|---|---|
+| YUE-011 | ToJyutping data/source lineage | PARTIAL | Rime source and CC BY 4.0 lineage plus historical frequency/OpenCC transform traced; exact original encoder/build recipe and historical OpenCC version not byte-reproduced. |
+| YUE-012 | Experimental browser/Python text path | DONE_VERIFIED (experimental scope) | Executable ToJyutping primary/candidates → local Jyutping parser → typed IPA → Ukrainian proposal; source spans, unknowns, alternatives and uncertainty are preserved. It is not a validated lexical segmenter or adjudicated G2P. |
+| YUE-013 | IPA benchmark protocol and scorer | DONE_VERIFIED (protocol only) | Validation, adjudication/leakage gates, segmental PER, exact syllable accuracy, tone accuracy, coverage and malformed-input tests pass. No gold records and no IPA accuracy result. |
+| YUE-014 | Ukrainian practical adaptation | PARTIAL | IPA-first runtime exists; independent phonetic/orthographic expert review and native-reader evaluation remain required. |
+| YUE-015 | JS/Python engine parity | DONE_VERIFIED (six NOT_GOLD smoke fixtures only) | Full dictionary/corpus parity is unverified; versions remain JS 3.1.1 and Python 3.2.0. |
+| YUE-016 | Lexical word segmentation and sentence prosody | BLOCKED | Requires a rights-cleared, dual-runtime-compatible segmenter with source spans and separate tone-sandhi/prosody evidence. PyCantonese is a comparison baseline, not yet a licensed product dependency. |
+| YUE-017 | Independent IPA gold and accuracy benchmark | BLOCKED | Requires rights-cleared speech/text, two qualified independent annotators, adjudication, explicit convention and leakage-safe splits. |
+| YUE-018 | Merge/release/deployment | DEFERRED | PR #1 remains Draft; linguistic, licensing and product acceptance gates are not satisfied. |
+
+**Final readiness:** partial, engineering-verified research prototype; not release-ready. No accuracy, independent gold, full word segmentation, expert-validated Ukrainian spelling, or complete trie rebuild is claimed. No merge, release, deployment, corpus import or third-party trie redistribution occurred.
