@@ -37,7 +37,7 @@ The Cantonese UI does not import `src/main.js`, `src/app/pinyin-pro-adapter.js`,
 
 ## Python engines
 
-The primary import API is `cantonese_ukrainian.transcribe_cantonese_text()`; the primary CLI is `cantonese-ukrainian`. Python uses pinned `ToJyutping==3.2.0`, then the same typed project IPA and Ukrainian adapter contract. The distribution retains `zhua` and `chuktrans` only as isolated legacy Mandarin compatibility surfaces. They are not called by the Cantonese API or CLI. The two ToJyutping package versions differ, so parity evidence remains limited to the explicitly recorded smoke fixtures.
+The primary import API is `cantonese_ukrainian.transcribe_cantonese_text()`; the primary CLI is `cantonese-ukrainian`. Python uses pinned `ToJyutping==3.2.0`, then the same typed project IPA and Ukrainian adapter contract. The repository-only `zhua` namespace is excluded from the Cantonese wheel and source distribution; no Mandarin CLI is packaged. The archived code is not called by the Cantonese API or CLI. The two ToJyutping package versions differ, so parity evidence remains limited to the explicitly recorded smoke fixtures.
 
 ## Research and acceptance boundaries
 
