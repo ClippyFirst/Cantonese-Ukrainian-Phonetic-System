@@ -1,105 +1,46 @@
 # Repository structure and documentation policy
 
-This document defines where code, canonical data, generated artifacts, research evidence and operational records belong. It is a navigation contract, not a request to move files merely for visual neatness.
+This repository's active product is Hong Kong Cantonese → Jyutping → IPA → Ukrainian. This document distinguishes active Cantonese runtime from quarantined Mandarin legacy code and research-only evidence.
 
-## Current repository shape
+## Current runtime
 
-```text
-/
-├── .github/workflows/       # CI, Pages deployment and isolated research benchmark
-├── docs/
-│   ├── audits/current/      # one current master register, handoff and active audit snapshots
-│   ├── superpowers/
-│   │   ├── decisions/       # durable technical decisions
-│   │   ├── plans/           # executable implementation plans
-│   │   └── specs/           # design specifications
-│   └── *.md, *.csv          # canonical product, data, release and research documentation
-├── research/
-│   └── ipa-acoustic/        # acoustic measurement protocol and research-only scripts
-├── scripts/                 # generators, validators, release checks and benchmark tools
-├── src/
-│   ├── app/                 # browser application and conversion orchestration
-│   ├── data/                # source CSV loading and IPA-keyed adapters
-│   ├── generated/           # generated mapping artifacts; do not hand-edit
-│   └── styles/              # browser styles
-├── tests/
-│   ├── browser/             # Playwright end-to-end/browser regressions
-│   ├── data/                # CSV and adapter invariants
-│   └── fixtures/            # reviewed test/reference data with evidence labels
-├── zh-in-ua.csv             # canonical editable Ukrainian mapping source
-├── index.html               # converter entry
-├── methodology.html         # methodology entry
-├── package.json / package-lock.json
-└── README.md
-```
+Browser: index.html / cantonese.html → src/cantonese/text-ui.js → src/cantonese/text-converter.js → to-jyutping@3.1.1 → project Jyutping parser → typed IPA → IPA-keyed Ukrainian proposal.
 
-## Target extension for the Python distribution
+Python: cantonese_ukrainian.transcribe_cantonese_text() → ToJyutping==3.2.0 → Python Jyutping / IPA / Ukrainian adapters → cantonese-ukrainian CLI.
 
-The Python package belongs in a separate `python/` project subtree, not mixed into the browser runtime:
+## Key locations
 
-```text
-python/
-├── pyproject.toml
-├── README.md
-├── src/zhua/                # importable package
-│   ├── api.py
-│   ├── models.py
-│   ├── scanner.py
-│   ├── pinyin.py
-│   ├── ipa.py
-│   ├── mappings.py
-│   ├── tones.py
-│   ├── cli.py
-│   └── data/zh-in-ua.csv    # generated package-data copy
-└── tests/
-```
+- src/cantonese/ — active browser Cantonese engine and UI.
+- src/styles/cantonese.css — Cantonese-specific layout and visual rules.
+- cantonese-methodology.html — active user-facing Cantonese methodology.
+- python/src/cantonese_ukrainian/ — active Python Cantonese API, adapters and CLI.
+- python/src/cantonese_ukrainian/data/ — Cantonese reference and proposal datasets.
+- tests/cantonese-*.test.mjs, tests/browser/cantonese.spec.js and python/tests/test_cantonese_*.py — Cantonese regression tests.
+- research/ and docs/ — source provenance, benchmark protocols and acceptance registers.
+- scripts/ — generators, validators, release checks and benchmarks.
 
-This subtree does not yet exist. Add it only with the Python implementation batch, tests and CI—not as empty directories or placeholder files.
+## Quarantined legacy Mandarin implementation
 
-## Source-of-truth hierarchy
+- mandarin.html and methodology.html — explicit legacy Mandarin pages.
+- src/app/, src/data/, src/generated/ and src/main.js — inherited Pinyin and Mandarin transcription runtime.
+- zh-in-ua.csv and python/src/zhua/ — inherited Mandarin mappings and Python compatibility package.
+- Mandarin-specific tests remain isolated and are not evidence for Cantonese behavior.
 
-| Artifact | Authority | Editing rule |
-|---|---|---|
-| `zh-in-ua.csv` | Canonical Ukrainian-system values | Human-reviewed source edits only; cite/provenance each changed value |
-| `src/generated/transcription-map.js` | Browser-generated mapping | Never edit manually; regenerate and verify no drift |
-| `python/src/zhua/data/zh-in-ua.csv` | Future wheel package-data copy | Generated from root CSV; byte-for-byte drift check |
-| `src/app/ipa.js` | Current broad-IPA JS behavior | Port to Python with explicit parity tests; no independent linguistic reinterpretation |
-| Research CSVs and source ledger | Evidence and scope of claims | Preserve provenance, evidence class and unresolved states |
-| `docs/audits/current/MASTER-EXECUTION-PLAN-AND-CHAT-HANDOFF.md` | Canonical task/status register | Update in place with exact evidence and blockers |
-| `docs/audits/current/CHAT-HANDOFF.md` | Current continuation context | Update in place; link to master register |
-| `docs/INDEX.md` | Canonical documentation navigation | Every maintained public document must be linked or deliberately classified as internal/historical |
+Never import legacy Pinyin modules, Mandarin mappings or the three inherited Ukrainian systems into src/cantonese/ or cantonese_ukrainian. Never use Mandarin fixtures as Cantonese gold.
+
+## Source-of-truth and generated files
+
+- Cantonese phonological token contract and source ledgers define the typed adapter boundary.
+- Cantonese LSHK reference/proposal JSON files are source-attested or generated assets; regenerate through documented scripts and verify drift.
+- The legacy zh-in-ua.csv is not a Cantonese mapping source.
+- Do not hand-edit generated artifacts or invent source evidence.
+- Keep source-code licensing distinct from dataset licenses and attribution.
 
 ## Documentation layers
 
-1. **README** — short project identity, user-facing scope, quick start, status and links.
-2. **User guide** — how to operate the existing website; do not duplicate it in the README.
-3. **Product requirements** — externally visible behavior and non-goals.
-4. **Architecture** — actual runtime flow and module ownership; distinguish shipped behavior from planned extensions.
-5. **Data specification and provenance** — canonical files, schemas, licenses, missing values and evidence boundaries.
-6. **Research records** — dated source audits and decisions; retain them as historical evidence.
-7. **Master register** — only place for current task status and acceptance evidence.
-8. **Handoff** — concise latest state, commands, exact SHA, and next blocker.
-9. **Implementation plans** — task-by-task tests and commands; do not create competing roadmaps.
-
-## Rules for changes
-
-- Do not move or rename files just to make the tree look cleaner. First update all imports, scripts, workflows, links and generators in the same atomic change.
-- Do not duplicate canonical CSVs as hand-maintained sources. Package copies are generated artifacts with deterministic drift checks.
-- Do not put raw research evidence in runtime modules or runtime dependencies in research-only folders.
-- Do not mark a test as passed because it exists. Record the exact command or exact-head CI run.
-- Distinguish current, planned, experimental, unsupported and deferred features in every public architecture description.
-- Keep the browser app static and private-by-default; the Python package is an offline library/CLI, not a backend.
-- Do not claim linguistic certification from code parity or structural coverage tests.
-- Keep dated audits immutable unless a correction is needed; record supersession explicitly instead of silently rewriting the historical finding.
-
-## External engineering references reviewed
-
-These repositories are references for workflow and structure, not code to copy:
-
-- [Leonxlnx/unlazy](https://github.com/Leonxlnx/unlazy): acceptance ledgers, runnable gates, evidence re-verification and honest handoff of unmet gates.
-- [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): separation of source-of-truth assets from generated/synchronized assets and verification steps.
-- [obra/superpowers](https://github.com/obra/superpowers): explicit design → plan → test-first implementation → verification workflow.
-- [mattpocock/skills](https://github.com/mattpocock/skills): focused reusable engineering workflows with clear triggers and scope.
-- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail): proportionate tests and explicit reporting of work not checked.
-
-No source files, skill code or third-party assets from these projects are copied into this repository.
+1. README — current product identity, quick start and blockers.
+2. User guide and Cantonese methodology — user-facing workflow and limits.
+3. Product requirements and architecture — current Cantonese behavior only.
+4. Source research, phonological contract and adaptation audit — evidence and linguistic scope.
+5. Canonical handoff — task ledger, current CI evidence, blockers and branch status.
+6. Dated Mandarin plans/audits — historical records only, not active product requirements.
