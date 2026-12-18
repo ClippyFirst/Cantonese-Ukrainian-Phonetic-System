@@ -504,3 +504,17 @@ No Words.hk, WenetSpeech-Yue, CantoMap, CC-Canto or unlicensed dictionary files 
 At pre-trie parent `2e6544cbe387c91f6badfc05a095354d06058bfe`, the ToJyutping repository's own `LICENSE` was CC BY 4.0. Trie replacement commit `ed3630e9c1f62bd19f6bb38bdb52e9d92d3fadc1` changed the repository license to BSD-2-Clause while replacing the readable dictionary with generated trie data and deleting the preprocessing script. This does not erase the pinned Rime source dictionary's CC BY 4.0 terms. The historical preprocessor also invokes `OpenCC('t2s')`; OpenCC is Apache-2.0, but the exact historical Python distribution/version was not pinned. Preserve Rime/OpenCC attribution and keep data licensing separate from code licensing.
 
 The current Python and JavaScript upstream source trees expose the same trie blob `2f72975ced950786bf97e5edaea5f6f49379fefb`; the exact encoder needed to regenerate it is absent. The project pins the browser npm tarball integrity and Python package version but does not redistribute or modify the trie. This is a traced source lineage, not a byte-reproducible source build.
+
+
+## Candidate-selection and segmentation evidence — 2026-12-18
+
+The browser and Python text APIs now expose a top-level `selectionPolicy` stating that ToJyutping's first reading is an engine-primary candidate, while alternatives are engine candidates rather than adjudicated gold. The Cantonese UI labels this as a primary reading plus alternatives; it no longer calls the output a fully context-resolved reading. The IPA card now identifies the project's own Matthews & Yip-based adapter rather than implying that PyCantonese is the runtime implementation.
+
+A captured six-fixture NOT_GOLD smoke run demonstrates why this distinction matters:
+- ToJyutping JavaScript 3.1.1 and Python 3.2.0 returned identical Jyutping rows and candidate lists on all six fixed fixtures in the smoke run. This verifies only those fixtures, not full dictionary/corpus parity.
+- On `上堂終於講到分數`, ToJyutping's primary result selected `fan1` for `分`, while its candidate list also included `fan6`. PyCantonese 5.0.0 segmented the phrase as `分數` and returned `fan6 sou3`. This is an engine disagreement on a NOT_GOLD example, not evidence that either output is correct.
+- The artifact is a smoke capture only. No accuracy score, gold label, or engine winner is inferred.
+
+PyCantonese documents word segmentation for raw strings and optional character offsets; its segmenter is a DAG+HMM hybrid trained from HKCanCor, Rime-Cantonese, Common Voice Cantonese and the Cantonese-Traditional Chinese Parallel Corpus. Its mapping path also uses HKCanCor and Rime-Cantonese. It is therefore a useful differential research baseline, but not gold and not a clean data dependency without file-level license review. The browser/Python product runtime does not currently include this segmenter.
+
+Sources: [PyCantonese character-to-Jyutping](https://docs.pycantonese.org/stable/generated/pycantonese.characters_to_jyutping.html), [word segmentation and offsets](https://docs.pycantonese.org/stable/word_segmentation.html), [G2P composition](https://docs.pycantonese.org/stable/g2p.html).
