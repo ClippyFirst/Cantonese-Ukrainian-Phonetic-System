@@ -4,11 +4,13 @@
 
 ## Користувачам
 - [Посібник користувача](./USER-GUIDE.md)
-- [Методологія](https://clippyfirst.github.io/chinese-for-ukrainians/methodology.html)
+- [Методика кантонського конвеєра](../cantonese-methodology.html)
+- [Посібник користувача](./USER-GUIDE.md)
 
 ## Продукт і розробка
 - [Структура репозиторію та правила документації](./REPOSITORY-STRUCTURE.md)
-- [Архітектура Python-рушія](./PYTHON-ENGINE-ARCHITECTURE.md) · [Python package usage](../python/README.md)
+- [Кантонський Python-рушій і CLI](../python/README.md)
+- [Legacy Mandarin Python architecture (historical only)](./PYTHON-ENGINE-ARCHITECTURE.md)
 - [Вимоги](./PRODUCT-REQUIREMENTS.md)
 - [Архітектура](./ARCHITECTURE.md)
 - [Специфікація даних](./DATA-SPEC.md)
@@ -45,7 +47,7 @@
 Не видаляйте датовані матеріали лише через їхній вік або відсутність імпорту в runtime: спершу перевіряйте посилання з тестів, генераторів і реєстрів доказів.
 
 
-## Current Mandarin benchmarking
+## Historical Mandarin research (not product requirements)
 - [Mandarin benchmark source audit and dataset/license triage](./audits/current/MANDARIN-BENCHMARK-SOURCE-AUDIT-2026-11-08.md)
 - [Cross-engine benchmark protocol and execution ledger](./audits/current/CROSS-ENGINE-BENCHMARK-2026-10-24.md)
 
