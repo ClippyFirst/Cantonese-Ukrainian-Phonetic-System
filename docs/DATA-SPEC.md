@@ -1,3 +1,5 @@
+> **Historical scope notice (2026-12-19):** this specification describes the inherited Mandarin Pinyin CSV and three Mandarin-specific Ukrainian systems. It is not the Cantonese data contract. The active Cantonese contract is documented in [the phonological token contract](./CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md), [engine/source research](./CANTONESE-ENGINE-SOURCE-RESEARCH.md) and [adaptation audit](./CANTONESE-ADAPTATION-AUDIT.md).
+
 # Chinese for Ukrainians — Data Specification
 
 ## Source
