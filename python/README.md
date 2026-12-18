@@ -23,3 +23,14 @@ The root `zh-in-ua.csv` is canonical. The package-data copy and `traditional-to-
 ## Data and licensing
 
 The root `zh-in-ua.csv` is the repository owner's original work and is included in this package with the owner's authorization. The repository MIT license covers project code; it does not automatically apply to the CSV, whose rights remain with its author unless a separate data license is chosen. The generated script-variant dictionary is derived from `@pinyin-pro/data` 1.3.1 and its ISC notice is included in `THIRD_PARTY_NOTICES.md`. See [the license and provenance note](../docs/LICENSE-AND-DATA-PROVENANCE.md).
+
+
+## Experimental Cantonese syllable bridge
+
+The separate experimental `cantonese_ukrainian` package exposes:
+
+- `parse_jyutping_syllable(value)` and `jyutping_syllable_to_ipa(value)` for structural Jyutping parsing and the documented broad IPA adapter.
+- `transcribe_ipa_syllable(onset_ipa=..., rime_ipa=..., lexical_tone=...)` for the IPA-first Ukrainian proposal.
+- `transcribe_jyutping_syllable(value)` to connect those adapters for one syllable. It returns the inspectable IPA token plus a nested `ukrainian` result. Unsupported IPA stays explicit; outputs remain proposals, not validated orthography.
+
+This is not contextual Han-text G2P or a complete Cantonese converter. See `docs/CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md` and `docs/CANTONESE-ADAPTATION-AUDIT.md` for scope and evidence gates.
