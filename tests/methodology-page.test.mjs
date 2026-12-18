@@ -32,10 +32,12 @@ test('Cantonese root, browser runtime, Vite and release checks are aligned', asy
   const vite = await fs.readFile(path.join(root, 'vite.config.js'), 'utf8');
   const releaseCheck = await fs.readFile(path.join(root, 'scripts/release-check.mjs'), 'utf8');
   const pythonProject = await fs.readFile(path.join(root, 'python/pyproject.toml'), 'utf8');
+  const packageJson = JSON.parse(await fs.readFile(path.join(root, 'package.json'), 'utf8'));
   assert.match(index, /КАНТОНСЬКА \/ УКРАЇНСЬКА/u);
   assert.match(index, /Jyutping/u);
   assert.match(index, /src\/cantonese\/text-ui\.js/u);
   assert.doesNotMatch(index, /Hanyu Pinyin|pinyin-pro|Кірносова/u);
+  assert.deepEqual(packageJson.dependencies, { 'to-jyutping': '3.1.1' });
   assert.match(vite, /cantoneseMethodology: 'cantonese-methodology\.html'/u);
   assert.match(releaseCheck, /cantonese-methodology\.html/u);
   assert.match(releaseCheck, /src\/cantonese\/text-converter\.js/u);
