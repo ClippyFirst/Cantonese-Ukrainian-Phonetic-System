@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test';
 
 test('loads the current interface with exactly one initial state', async ({ page }) => {
   await page.goto('/mandarin.html');
-  await expect(page).toHaveTitle('中文 / УКРАЇНСЬКА');
-  await expect(page.getByRole('textbox', { name: 'Введіть китайський текст' })).toBeVisible();
+  await expect(page).toHaveTitle('Мандаринська → українська');
+  await expect(page.getByRole('textbox', { name: 'Введіть текст путунхуа' })).toBeVisible();
   await expect(page.getByText('Тут з’являться результати.')).toBeVisible();
   await expect(page.locator('#empty-state')).toBeVisible();
   await expect(page.locator('#results')).toBeHidden();
@@ -123,7 +123,7 @@ test('reduced-motion preference is respected', async ({ page }) => {
 
 test('methodology page loads, links back to converter, and keeps comparison tables within the viewport', async ({ page }) => {
   await page.goto('/methodology.html');
-  await expect(page).toHaveTitle('Методики транскрипції — 中文 / УКРАЇНСЬКА');
+  await expect(page).toHaveTitle('Методики мандаринської транскрипції — Мандаринська / УКРАЇНСЬКА');
   await expect(page.getByRole('heading', { name: /Три системи\./u })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Методики в контексті' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Відкрити конвертер/u })).toHaveAttribute('href', './mandarin.html');
@@ -172,7 +172,7 @@ test('Auto, Simplified and Traditional script selector segments have equal width
 test('methodology page stays within the viewport across mobile and desktop widths', async ({ page }, testInfo) => {
   await page.goto('/methodology.html');
   await expect(page.getByRole('heading', { name: /Різні розв'язки/u })).toBeVisible();
-  await expect(page.locator('.site-nav').getByRole('link', { name: /Конвертер/u })).toBeVisible();
+  await expect(page.locator('.site-nav').getByRole('link', { name: 'Мандаринська' })).toBeVisible();
   await expect(page.locator('.site-nav').getByRole('link', { name: 'Методики' })).toBeVisible();
 
   const widths = testInfo.project.name === 'mobile'
