@@ -30,7 +30,7 @@ export function mountCantoneseConverter(root = document) {
       setText("cantonese-ipa", converted.ipa);
       setText("cantonese-ukrainian", converted.ukrainian);
       setText("cantonese-engine", `Рушій: ${converted.engine} · ${converted.pipeline}`);
-      setText("cantonese-policy", converted.segmentation);
+      setText("cantonese-policy", `${converted.selectionPolicy} · ${converted.segmentation}`);
       issueList.replaceChildren();
       for (const issue of converted.issues) {
         const item = document.createElement("li");
