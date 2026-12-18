@@ -33,7 +33,7 @@ The separate experimental `cantonese_ukrainian` package exposes:
 - `transcribe_ipa_syllable(onset_ipa=..., rime_ipa=..., lexical_tone=...)` for the IPA-first Ukrainian proposal.
 - `transcribe_jyutping_syllable(value)` to connect those adapters for one syllable. It returns the inspectable IPA token plus a nested `ukrainian` result. Unsupported IPA stays explicit; outputs remain proposals, not validated orthography.
 
-This is not contextual Han-text G2P or a complete Cantonese converter. See `docs/CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md` and `docs/CANTONESE-ADAPTATION-AUDIT.md` for scope and evidence gates.
+This is the syllable-level adapter. The separate full-text API below adds contextual Han-to-Jyutping resolution before calling it. See `docs/CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md` and `docs/CANTONESE-ADAPTATION-AUDIT.md` for scope and evidence gates.
 
 
 ## Experimental Cantonese full-text API

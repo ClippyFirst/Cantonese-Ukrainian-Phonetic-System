@@ -51,5 +51,18 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(result["coverage"], 1)
 
 
+    def test_malformed_annotation_objects_fail_validation_without_crashing(self):
+        row = base_record()
+        row["annotations"] = ["not-an-object", {}]
+        gold = {"schema_version": 1, "ipa_convention": "broad-v1", "records": [row]}
+        self.assertTrue(any("annotations must be objects" in error for error in validate(gold)))
+
+    def test_non_string_split_fails_validation_without_hash_error(self):
+        row = base_record()
+        row["split"] = []
+        gold = {"schema_version": 1, "ipa_convention": "broad-v1", "records": [row]}
+        self.assertTrue(any(".split must be one of" in error for error in validate(gold)))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -166,3 +166,9 @@ The separate experimental browser page is `cantonese.html`; its implementation i
 The first implementation is deliberately conservative: it preserves unknown Han characters, punctuation and non-Han text; retains multiple syllables for a single character; rejects engine/source alignment mismatch; and does not invent a Ukrainian output for unsupported IPA. Its display uses syllable spacing because ToJyutping's character-level API does not expose validated lexical word boundaries. Do not call that output natural orthographic word segmentation.
 
 The IPA-first mapping remains a proposal. The new full-text runtime does not upgrade any Ukrainian mapping row to VERIFIED. Native-reader evaluation of aspiration notation, velar nasal, front-rounded vowels, glide spelling, and tone display is still required.
+
+
+
+## Full-text IPA-first integration status — 2026-12-18
+
+The browser and Python text APIs now route contextual ToJyutping readings through the repository-owned Jyutping parser and IPA adapter before Ukrainian adaptation. Per-character source spans, multiple syllables per character, candidate readings, segmental IPA and lexical tone/contour are preserved. The Ukrainian table remains a practical proposal: unsupported forms abstain, REVIEW_REQUIRED rows remain visibly uncertain, and no expert/native-reader validation is claimed.

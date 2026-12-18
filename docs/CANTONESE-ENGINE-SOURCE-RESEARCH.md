@@ -496,3 +496,11 @@ No Words.hk, WenetSpeech-Yue, CantoMap, CC-Canto or unlicensed dictionary files 
 - [CJKI Yue Phonetic Database](https://www.cjk.org/data/chinese/nlp/yue-phonetic-database/) reports 300,000 compound entries and ~80,000 readings/variants for ~13,000 Traditional characters, with accurate IPA/SAMPA transcription available and specialist proofreading. It is a high-value licensed reference lexicon, not an open corpus; seek an evaluation license before use.
 - [PyCantonese 5.x `g2p()`](https://docs.pycantonese.org/stable/g2p.html) is a direct Han→IPA baseline with internal segmentation. Compare it as an independent implementation, but do not call it gold: it has its own lexicon and segmentation errors and shares the same broad IPA convention lineage.
 - [HKCAC] (Leung & Law, 2001; see the [thesis description](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu1143227948&disposition=attachment#page=112)) is described as eight hours of spontaneous radio speech, ~170,000 syllables and 56 Excel files with orthographic and IPA phonetic transcription. The historical HKU download page no longer establishes current availability; rights and data access remain blocked.
+
+
+
+## Historical license transition and reproducibility caveat — 2026-12-18
+
+At pre-trie parent `2e6544cbe387c91f6badfc05a095354d06058bfe`, the ToJyutping repository's own `LICENSE` was CC BY 4.0. Trie replacement commit `ed3630e9c1f62bd19f6bb38bdb52e9d92d3fadc1` changed the repository license to BSD-2-Clause while replacing the readable dictionary with generated trie data and deleting the preprocessing script. This does not erase the pinned Rime source dictionary's CC BY 4.0 terms. The historical preprocessor also invokes `OpenCC('t2s')`; OpenCC is Apache-2.0, but the exact historical Python distribution/version was not pinned. Preserve Rime/OpenCC attribution and keep data licensing separate from code licensing.
+
+The current Python and JavaScript upstream source trees expose the same trie blob `2f72975ced950786bf97e5edaea5f6f49379fefb`; the exact encoder needed to regenerate it is absent. The project pins the browser npm tarball integrity and Python package version but does not redistribute or modify the trie. This is a traced source lineage, not a byte-reproducible source build.

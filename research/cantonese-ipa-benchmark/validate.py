@@ -37,7 +37,7 @@ def validate(document: dict) -> list[str]:
             errors.append(f"{where}.text must be a non-empty string")
         if not isinstance(row.get("context"), str) or not row.get("context"):
             errors.append(f"{where}.context must be a non-empty string")
-        if row.get("split") not in SPLITS:
+        if not isinstance(row.get("split"), str) or row.get("split") not in SPLITS:
             errors.append(f"{where}.split must be one of {sorted(SPLITS)}")
         if row.get("ipa_convention") != document.get("ipa_convention"):
             errors.append(f"{where}.ipa_convention differs from corpus convention")
@@ -71,7 +71,7 @@ def validate(document: dict) -> list[str]:
         adjudication = row.get("adjudication", {})
         if not isinstance(adjudication, dict) or not all(adjudication.get(key) for key in ("adjudicator_id", "ipa_segmental", "tone", "rationale")):
             errors.append(f"{where}.adjudication requires adjudicator_id, ipa_segmental, tone and rationale")
-        elif adjudication.get("adjudicator_id") in [a.get("annotator_id") for a in annotations]:
+        elif isinstance(annotations, list) and all(isinstance(a, dict) for a in annotations) and adjudication.get("adjudicator_id") in [a.get("annotator_id") for a in annotations]:
             errors.append(f"{where} adjudicator must be distinct from annotators")
         if row.get("gold_status") != "ADJUDICATED":
             errors.append(f"{where}.gold_status must be ADJUDICATED")

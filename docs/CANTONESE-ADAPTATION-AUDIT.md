@@ -139,7 +139,7 @@ Next research/engineering gate: run a pinned, reproducible JS/Python spike compa
 - Research documents: `docs/CANTONESE-ENGINE-SOURCE-RESEARCH.md` and `docs/CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md`.
 - Next executable task: build a pinned cross-runtime engine spike with ToJyutping Python/JS and PyCantonese, using the LSHK table as a character-level baseline. Keep candidate rankings separate from adjudicated gold.
 - Target CI run 50155094069: SUCCESS, all 5 jobs. Source Mandarin quality run 42496058168 also succeeded previously. Neither result constitutes Cantonese validation.
-- Current state remains an architecture/research baseline, not release-ready and not yet a Cantonese prototype.
+- Current state: an experimental full-text Cantonese prototype now exists in browser and Python; it is not release-ready or linguistically validated. See the 2026-12-18 end-to-end and benchmark closeout below.
 
 
 ## Additional implementation details from direct module inspection
@@ -464,3 +464,34 @@ The JavaScript and Python adapter test suites now iterate over every one of the 
 - The output is syllable-spaced and does not assert word segmentation. JS and Python ToJyutping package versions differ; cross-runtime engine-output parity must be checked and version alignment remains open.
 - ToJyutping trie lineage now traced to Rime Cantonese dictionary commit `5b6d334a878af8cdb180bb48408fae7cf839da1c` (CC BY 4.0) and OpenCC traditional/simplified conversion, but the exact trie encoder/OpenCC version are not recoverable from current upstream source. Mark provenance `PARTIAL`, not complete.
 - Added an IPA-specific benchmark protocol with an empty gold template, leakage/independent-annotation validator, segmental PER, exact syllable accuracy, tone accuracy and coverage scorer. It correctly refuses accuracy scoring when there are no adjudicated IPA gold records.
+
+## Cantonese end-to-end and IPA benchmark closeout — 2026-12-18
+
+Code head verified before this documentation update: `76af9bf0a6132aa440dcf9cf61d3e790ac6bcc43`.
+- Quality CI [run 50275014145](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50275014145): **success, 5/5 jobs**, exact head above. Python 3.10, 3.11, 3.12 and 3.13 all pass. Clean wheel install, sdist install/tests, JS unit/integration, Python package tests, corpus/benchmark validators, Cantonese Jyutping/IPA adapter tests, full LSHK rime/IPA matrix, IPA-first Ukrainian adapter, full-text converter tests, build, browser regressions, visual-QA upload and release constraints all passed.
+- Browser regression suite: **67 passed, 1 skipped**. The new Cantonese page conversion, clear/punctuation behavior and 320px no-overflow check passed. The single skip is an existing intentionally skipped visual test.
+- G2P smoke [run 50275014114](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50275014114): **success** on the same head. It remains a six-fixture NOT_GOLD smoke/parity test, not an accuracy benchmark.
+- Release check: security and required-file checks passed; production `dist` was **912,402 bytes** against the 2,000,000-byte limit. Production source maps are disabled to keep deployable output below the existing budget; source remains versioned in Git.
+- This commit documents the completed work; run CI again on the resulting documentation/validator commit before treating that later SHA as exact-head verified.
+
+### Task ledger
+
+| ID | Work item | Status | Evidence / remaining acceptance |
+|---|---|---|---|
+| YUE-011 | ToJyutping source-data lineage and license audit | PARTIAL | Historical pre-trie `preprocess.py` is recovered; Rime dictionary source commit and CC BY 4.0 license are pinned; frequency selection and OpenCC t2s transform are documented. The exact trie encoder and historical OpenCC package version are absent, so byte-for-byte trie reproduction is not yet verified. |
+| YUE-012 | Contextual Cantonese text → Jyutping → IPA → Ukrainian proposal | DONE_VERIFIED (experimental scope) | Separate browser page and Python API; source code-point/UTF-16 spans, candidate readings, multi-syllable character readings, punctuation, unknown-character preservation, typed segmental IPA and lexical-tone arrays, Ukrainian statuses/abstention. Quality # run above. |
+| YUE-013 | Independent Cantonese → IPA benchmark research and scoring protocol | DONE_VERIFIED (protocol only) | Source comparison, empty gold template, two-annotator/adjudication/leakage validator, segmental PER, exact syllable accuracy, tone accuracy and coverage scorer. No gold records have been admitted; no engine accuracy is claimed. |
+| YUE-014 | Ukrainian practical transcription mapping | PARTIAL | IPA-first adapter is wired into the text runtime. Mapping rows remain PROPOSED/REVIEW_REQUIRED; independent Cantonese phonetics/Ukrainian orthography review and native-reader evaluation are still required. |
+| YUE-015 | Browser/Python ToJyutping parity | PARTIAL | Shared smoke fixture `咁啱 → gam3 ngaam1` passes. Browser pins JS 3.1.1; Python pins 3.2.0. Full dictionary/corpus parity is not established. |
+| YUE-016 | Lexical word segmentation and sentence-level prosody | TODO | Current output is syllable-spaced; no validated lexical word boundaries, tone-sandhi model or phrase prosody are asserted. |
+| YUE-017 | Independent IPA gold acquisition and accuracy benchmark | BLOCKED | HKCAC access/rights are unresolved; CJKI requires paid licensing; CUSYL is paid and its IPA label format is unverified; SpiCE's existing phone tier is not independent gold. Requires rights-cleared material plus two qualified annotators and adjudication. |
+| YUE-018 | Production release / merge / deployment | DEFERRED | Prototype is engineering-verified but not linguistically validated or product-approved. PR #1 remains Draft; no merge, release or deployment was performed. |
+
+### Benchmark findings
+
+- `xjyutping 1.5.2` reports 95.6% character accuracy on held-out HKCanCor (97.9% excluding sentence-final particles/interjections), 97.5% on CantoMap particles, and 95.3% human judgments on disagreement cases in fresh speech sentences; its ToJyutping 3.2.0 baseline is reported at 92.6%/96.1%, 83.0% and 60.7% respectively. These are maintainer-reported Jyutping results, not IPA accuracy and not independently reproduced here.
+- `yue-g2p-benchmark` provides contextual Jyutping component scoring (onset/nucleus/coda/tone), not IPA gold. Its README warns about a model artifact with a reported backdoor; the model was not downloaded or executed.
+- Direct IPA candidates: HKCAC (~170k syllables, historical orthographic + IPA transcription, access/copyright constraints); CJKI Yue Phonetic Database (large licensed IPA/SAMPA-capable lexicon); CUSYL (~1,800 pitch-marked syllables/7,200 tokens, paid, IPA labels not confirmed).
+- PyCantonese `g2p()` is an independent implementation baseline, not ground truth. SpiCE CC BY 4.0 audio is useful for reannotation, but its existing Cantonese phone tier was force-aligned from PyCantonese-derived pronunciations and not manually corrected.
+
+**Readiness:** partial engineering-verified Cantonese research prototype. The text path is now executable end-to-end, but full ToJyutping build reproducibility, word segmentation, independent IPA gold, Ukrainian expert review and product licensing remain unresolved. Not release-ready.

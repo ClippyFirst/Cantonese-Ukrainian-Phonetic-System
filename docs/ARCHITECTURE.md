@@ -83,8 +83,25 @@ The UI renders user-controlled result strings as text, not HTML. The application
 The docs/audits files, source ledger, UW differential and research/ipa-acoustic scripts are not runtime dependencies, but they are active research provenance, validation or reproducibility assets. Do not delete them merely because the application does not import them.
 
 
-## Python distribution — planned, not implemented
+## Python distribution
 
-The current product remains a static browser application. There is no Python transcription package, CLI or PyPI distribution in the current runtime. The existing `research/ipa-acoustic/` directory contains research measurement tools only.
+The `python/` project is an offline library/CLI and is not published to PyPI. It includes the inherited Mandarin `zhua` package and the separate experimental `cantonese_ukrainian` namespace. The latter exposes syllable adapters and a contextual full-text function using `ToJyutping==3.2.0`; it does not become a web backend. See [Python engine architecture](./PYTHON-ENGINE-ARCHITECTURE.md) for the Mandarin package contract and the Cantonese token contract for the experimental path.
 
-The planned `python/` project will be an offline library/CLI using pypinyin as a Python pronunciation adapter, the same canonical CSV (packaged as a generated copy), and a parity-tested port of the current segmental IPA adapter. It will not become a web backend. See [Python engine architecture](./PYTHON-ENGINE-ARCHITECTURE.md) for the contract, limitations and target layout.
+
+
+## Experimental Cantonese text architecture
+
+The Cantonese implementation is separate from the inherited Mandarin `convert()` pipeline:
+
+~~~text
+Cantonese Han text
+→ ToJyutping candidate trie (browser 3.1.1 / Python 3.2.0)
+→ Unicode code-point alignment and source spans
+→ per-character Jyutping reading(s)
+→ project Jyutping parser
+→ typed broad IPA (segmental form + lexical tone/contour)
+→ IPA-keyed Ukrainian proposal adapter
+→ issue/candidate/status reporting
+~~~
+
+Browser entry: `cantonese.html`; runtime: `src/cantonese/text-converter.js` and `src/cantonese/text-ui.js`. Python entry: `cantonese_ukrainian.transcribe_cantonese_text()`. The UI preserves unknown Han characters and punctuation, displays candidate readings, and marks unresolved/unsupported syllables. Current rendering uses syllable spacing; validated lexical word segmentation is not yet implemented. The two ToJyutping runtime versions are pinned separately and only shared smoke-fixture parity is currently established.

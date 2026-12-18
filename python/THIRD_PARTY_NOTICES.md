@@ -24,3 +24,7 @@ The JSON file is generated from the pinned npm dependency by `npm run generate:d
 - The historical dictionary preprocessor and source commit are recoverable, but the exact trie serialization/build script and a pinned OpenCC version are not present in the current upstream tree. Source lineage is materially traced, but byte-for-byte reproducibility is not verified. This project consumes the pinned upstream package and does not copy or modify its trie.
 
 Attribution: CanCLID, *ToJyutping*, https://github.com/CanCLID/ToJyutping; Rime Cantonese, `jyut6ping3.dict.yaml`, commit `5b6d334a878af8cdb180bb48408fae7cf839da1c`, https://github.com/rime/rime-cantonese; Linguistic Society of Hong Kong Jyutping scheme. The selected Jyutping is passed through this project's own parser, IPA adapter and IPA-keyed Ukrainian proposal tables.
+
+
+
+Historical licensing clarification: ToJyutping's pre-trie parent repository used CC BY 4.0; the trie-replacement commit changed its repository license to BSD-2-Clause. The underlying Rime Cantonese dictionary is CC BY 4.0, and the old preprocessor invokes OpenCC (Apache-2.0) without pinning the exact package version. See https://creativecommons.org/licenses/by/4.0/ and https://github.com/BYVoid/OpenCC. Preserve data-layer attribution separately from code licensing.

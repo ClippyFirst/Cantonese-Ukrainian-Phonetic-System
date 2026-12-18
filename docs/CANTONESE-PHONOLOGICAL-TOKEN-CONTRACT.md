@@ -106,7 +106,7 @@ The character-table set contains 2,336 distinct Jyutping forms from the pinned L
 
 The IPA adapter uses the broad Matthews & Yip (2011: 461–463) convention documented by PyCantonese 5.0.0. It preserves aspirated/unaspirated stop contrasts, the /ts/–/tsʰ/ contrast, unreleased checked stops, contextual vowel realizations, syllabic nasals and separate tone metadata. Exact source revisions and attribution are recorded in `data/cantonese/README.md`.
 
-This is not yet a complete Cantonese G2P runtime: no contextual Han-to-Jyutping engine is integrated, and the adapter is not connected to the inherited Mandarin UI or Python package.
+This paragraph records the original syllable-adapter scope. A separate contextual Han-text pipeline has since been implemented; see the dated section below.
 
 
 ## Complete scheme-listed rime reference
@@ -129,7 +129,7 @@ The same experimental syllable parser and IPA contract now has two isolated impl
 
 Both use the same pinned canonical JSON data, synchronized by scripts/generate-mappings.mjs. The Python implementation is packaged separately as cantonese_ukrainian and is not inserted into the inherited Mandarin zhua namespace. Tests cover shared examples and all 60 scheme-listed rimes.
 
-Parity acceptance is limited to the Jyutping syllable → broad IPA stage. Contextual Han-to-Jyutping resolution, word segmentation, source spans and final Ukrainian transcription are not yet cross-runtime implemented.
+The original parity gate was limited to Jyutping syllable → broad IPA. The text-level pipeline now exists in both JS and Python, but the ToJyutping versions differ (JS 3.1.1 vs Python 3.2.0); parity is demonstrated only on a shared smoke fixture, not the complete dictionary or contextual segmentation.
 
 
 The adapters now report both statuses independently. For example:
@@ -162,4 +162,14 @@ The experimental JS and Python packages now expose a small, explicit per-syllabl
 
 The bridge calls the Jyutping parser/IPA adapter first, then passes only `onsetIpa`, `rimeIpa` and separate `lexicalTone` metadata to the Ukrainian adapter. It returns the inspectable IPA record and a nested Ukrainian proposal result. Unsupported IPA rimes remain explicit `UNSUPPORTED` results (for example the held-out `oei` table outlier); no fallback spelling is guessed. The result remains PROPOSED/REVIEW_REQUIRED according to the existing mapping table.
 
-This closes the previously missing executable **syllable-level adapter connection**. It is not Han-text G2P, word segmentation, source-span preservation, a validated orthography, or a production converter. No engine selection or linguistic gold claim follows from this bridge.
+This closes the previously missing executable **syllable-level adapter connection**. The separate text-level pipeline is documented below. Neither bridge establishes validated Ukrainian orthography or a production-ready converter. No linguistic gold claim follows from adapter consistency.
+
+
+
+## Contextual full-text path — 2026-12-18
+
+The experimental browser page `cantonese.html` and Python API `cantonese_ukrainian.transcribe_cantonese_text()` implement:
+
+`Han text → ToJyutping contextual candidate trie → per-syllable Jyutping parse → typed broad IPA (segmental IPA + lexical tone/contour) → IPA-keyed Ukrainian proposal`.
+
+The text layer preserves Unicode code-point and UTF-16 source spans, candidate lists, multiple syllables assigned to one character, punctuation and unknown source characters. Unsupported Jyutping/IPA is surfaced rather than guessed. Tone is carried separately (`lexicalTones`, `toneContours`) and remains in IPA output; the Ukrainian proposal omits tone from orthographic output. Current rendering spaces syllables; it does not claim lexical word segmentation. Browser and Python engine package versions differ; shared fixture parity is not complete corpus parity.
