@@ -984,3 +984,44 @@ Code head verified before this documentation update: `ac22d716f52e8eb66737fb8eef
 - PyCantonese `g2p()` is an independent implementation baseline, not ground truth. SpiCE CC BY 4.0 audio is useful for reannotation, but its existing Cantonese phone tier was force-aligned from PyCantonese-derived pronunciations and not manually corrected.
 
 **Readiness:** partial engineering-verified Cantonese research prototype. The text path is now executable end-to-end, but full ToJyutping build reproducibility, word segmentation, independent IPA gold, Ukrainian expert review and product licensing remain unresolved. Not release-ready.
+
+
+## Cantonese continuation ledger — 2026-12-18
+
+The latest Cantonese-specific continuation is recorded in `docs/CANTONESE-ADAPTATION-AUDIT.md` and `docs/audits/current/CHAT-HANDOFF.md`. It adds explicit engine-primary-versus-gold semantics, regression coverage for the `分數` candidate disagreement, benchmark scorer input guards, and the six-fixture NOT_GOLD JS/Python parity evidence. Latest tested implementation HEAD before this documentation refresh: `04093c3db3b2aca65bc263b87f41d68b812eb787`; Quality #173 and G2P smoke #76 succeeded. The reconciled Cantonese ledger keeps YUE-011 and YUE-014 PARTIAL, YUE-016 and YUE-017 BLOCKED, and YUE-018 DEFERRED. No merge, release or deployment.
+
+
+## Continuation closeout — candidate selection and benchmark hardening (2026-12-18)
+
+Starting code HEAD: `1cc0e59b5e87e3ce9c3ccd8df0461a4424ecc0bc`. Implementation remained on the existing PR #1 branch `chore/mirror-chinese-base-2026-12-17`; no default-branch changes, merge, release or deployment were made.
+
+### Verified changes
+
+- Added `selectionPolicy` to both JS and Python text API results (including empty input), explicitly distinguishing ToJyutping's primary engine candidate from adjudicated pronunciation. Added the corresponding UI disclosure and removed misleading "context-selected" phrasing.
+- Updated the IPA result label to describe the project's own Matthews & Yip-based IPA adapter, not PyCantonese as the runtime implementation.
+- Added cross-runtime regression coverage for `上堂終於講到分數`: the engine-primary reading for `分` is `fan1`, while `fan6` remains visible as an alternative. This fixture is NOT_GOLD and asserts engine behavior only.
+- Inspected the actual six-fixture smoke artifact: JS 3.1.1 and Python 3.2.0 ToJyutping readings/candidate lists agree on all six fixed fixtures. This upgrades the narrow smoke-parity evidence, not full dictionary parity or pronunciation accuracy.
+- Hardened the IPA benchmark scorer so malformed prediction rows and non-string IPA/tone fields fail with clear `ValueError` messages rather than raw `AttributeError`/`TypeError`. Regression tests first reproduced the malformed-input failures, then passed after the fix.
+- Corrected benchmark documentation to state that ToJyutping supplies primary/candidate Jyutping, the repository owns the downstream IPA adapter, and PyCantonese is an external comparison baseline.
+
+### Exact-head verification
+
+- Quality CI [run #170](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50286603266): success, all five jobs, exact HEAD `c78948e2ea2b89fc0ae7b5837029d9f31b745d7d`. This includes Python 3.10–3.13, wheel/sdist checks, JS/Python tests, benchmark validator/scorer tests, build/release checks and browser tests.
+- G2P smoke [run #73](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50286603261): success on `c78948e2...`; its six fixtures remain NOT_GOLD.
+- Quality CI [run #173](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50287527743): success, all five jobs, exact HEAD `04093c3db3b2aca65bc263b87f41d68b812eb787`, including the new JS/Python phrase-candidate regression tests and browser suite.
+- G2P smoke [run #76](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50287527852): success on `04093c3d...`.
+
+### Reconciled task ledger
+
+| ID | Work item | Status | Remaining acceptance |
+|---|---|---|---|
+| YUE-011 | ToJyutping source-data lineage | PARTIAL | Rime source commit/blob, CC BY 4.0, historical frequency selection and OpenCC t2s step are traced. Exact serializer/build recipe and historical OpenCC version still lack byte-for-byte reproduction. |
+| YUE-012 | Browser/Python Han → Jyutping candidates → IPA → Ukrainian proposal | DONE_VERIFIED (experimental scope) | API/UI preserve per-character spans, candidates, multi-syllable characters, IPA-first adaptation, uncertainty and unsupported states. Primary reading is explicitly not adjudicated; lexical word segmentation remains outside scope. |
+| YUE-013 | IPA benchmark protocol/scorer | DONE_VERIFIED (protocol only) | Validator, adjudication/leakage gates, segmental PER, exact syllable accuracy, tone accuracy, coverage and malformed-prediction guards are tested. Gold corpus remains empty; no IPA accuracy score exists. |
+| YUE-014 | Ukrainian practical spelling | PARTIAL | IPA-first bridge is executable; mapping remains PROPOSED/REVIEW_REQUIRED pending independent Cantonese phonetic, Ukrainian orthographic and native-reader validation. |
+| YUE-015 | JS/Python ToJyutping parity | DONE_VERIFIED (six NOT_GOLD smoke fixtures only) | Full dictionary/corpus parity remains unverified; JS 3.1.1 and Python 3.2.0 are different package releases. |
+| YUE-016 | Lexical segmentation and sentence prosody | BLOCKED | No rights-cleared, dual-runtime-compatible segmenter has been selected; PyCantonese is a research comparator with mixed-source training data. Acceptance requires licensed model/data, word offsets, JS/Python parity, and separately evidenced tone-sandhi/prosody behavior. |
+| YUE-017 | Independent IPA gold and accuracy benchmark | BLOCKED | Requires rights-cleared audio/transcripts, two qualified independent annotators, adjudication, explicit convention and leakage-safe splits. |
+| YUE-018 | Merge/release/deployment | DEFERRED | PR #1 remains Draft; linguistic, data-rights and product acceptance gates are not met. |
+
+**Readiness:** partial, engineering-verified research prototype; not release-ready. CI proves software/build integrity and narrow smoke parity, not independent pronunciation accuracy, full segmentation, licensing clearance or Ukrainian orthographic acceptance.
