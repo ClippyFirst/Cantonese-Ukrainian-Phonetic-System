@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 test('methodology page is a static, linked, source-aware page', async () => {
   const html = await fs.readFile(path.join(root, 'methodology.html'), 'utf8');
   assert.match(html, /<html lang="uk">/u);
-  assert.match(html, /href="\.\/index\.html"/u);
+  assert.match(html, /href="\.\/mandarin\.html"/u);
   assert.match(html, /Кірносова—Цісар/u);
   assert.match(html, /АСТКС/u);
   assert.match(html, /zh-in-ua\.csv/u);
@@ -23,13 +23,14 @@ test('methodology page is a static, linked, source-aware page', async () => {
   assert.match(html, /Content-Security-Policy/u);
 });
 
-test('homepage links to methodology and Cantonese; Vite and release checks include all pages', async () => {
+test('Cantonese homepage and explicit Mandarin route are included in Vite and release checks', async () => {
   const index = await fs.readFile(path.join(root, 'index.html'), 'utf8');
   const vite = await fs.readFile(path.join(root, 'vite.config.js'), 'utf8');
   const releaseCheck = await fs.readFile(path.join(root, 'scripts/release-check.mjs'), 'utf8');
-  assert.match(index, /methodology\.html/u);
-  assert.match(index, /cantonese\.html/u);
-  assert.match(index, /&#x41A;итайський текст, <em>українська передача вимови\.<\/em>/u);
+  assert.match(index, /Кантонська вимова, <em>через IPA\.<\/em>/u);
+  assert.match(index, /Jyutping/u);
+  assert.match(index, /docs\/CANTONESE-ADAPTATION-AUDIT\.md/u);
+  assert.match(index, /mandarin\.html/u);
   assert.match(index, /Тут з’являться результати/u);
   assert.match(index, /Всі права застережено/u);
   assert.doesNotMatch(index, /<code>zh-in-ua\.csv<\/code>/u);
@@ -37,10 +38,11 @@ test('homepage links to methodology and Cantonese; Vite and release checks inclu
   assert.match(index, /<span>繁 Трад\.<\/span>/u);
   assert.match(vite, /methodology\.html/u);
   assert.match(vite, /cantonese\.html/u);
+  assert.match(vite, /mandarin\.html/u);
   assert.match(vite, /index\.html/u);
   assert.match(releaseCheck, /methodology\.html/u);
-  assert.match(releaseCheck, /sourceFiles\.push\(index, methodology, cantonese\)/u);
-  assert.match(releaseCheck, /methodology\.html', 'cantonese\.html/u);
+  assert.match(releaseCheck, /sourceFiles\.push\(index, methodology, cantonese, mandarin\)/u);
+  assert.match(releaseCheck, /methodology\.html', 'cantonese\.html', 'mandarin\.html/u);
   assert.match(releaseCheck, /src\/cantonese\/text-converter\.js/u);
 });
 
