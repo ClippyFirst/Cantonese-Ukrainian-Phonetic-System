@@ -548,3 +548,16 @@ Regression examples include `zi1 → tsi55 → ці` and explicit `UNSUPPORTED` 
 - PR #1 remains open Draft and unmerged. No release, deployment, dataset import or license change.
 
 The repository remains a partial research prototype, not a release-ready or full end-to-end Cantonese converter. Independent gold annotation, complete ToJyutping trie lineage, engine selection and Ukrainian expert/native-reader review remain open.
+
+
+## Exact-head verification closeout — 2026-12-18 (documentation HEAD 84d844e)
+
+- Branch: `chore/mirror-chinese-base-2026-12-17`; PR #1 remains open Draft, mergeable and intentionally unmerged.
+- The implementation plus prior documentation HEAD `84d844ef559da092c21f502ae02cf0982a9e5703` compares to `main` at `afb3501b9a07be1418713617a8c8b1a1512a37ee` as **188 commits ahead, 0 behind**.
+- [Quality workflow #145](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50252080762): **success, 5/5 jobs**, on exact SHA `84d844ef559da092c21f502ae02cf0982a9e5703`. The verify job completed package wheel/sdist checks, Python tests, corpus protocol validation, JS tests, Jyutping/IPA and 60-rime checks, IPA-first proposal tests, benchmark/acoustic validators, production build, generated-data determinism, conversion benchmark, release constraints, browser installation and browser regression tests. Python matrix jobs passed on 3.10, 3.11, 3.12 and 3.13.
+- [Cantonese G2P smoke #48](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50252080885): **success** on the same SHA.
+- This closeout records engineering verification only. Six smoke fixtures remain `NOT_GOLD`; the gold corpus has zero real Cantonese gold records. The syllable bridge is not contextual Han-text G2P and does not validate the proposed Ukrainian spellings.
+- Current task ledger remains: corpus process/schema gate and syllable-level Jyutping→IPA→Ukrainian bridge `DONE_VERIFIED`; independent SpiCE annotation and contextual G2P benchmark `TODO`; complete ToJyutping trie lineage and Ukrainian expert/native-reader validation `BLOCKED`; full contextual browser/Python text converter `TODO`; merge/release/deployment `DEFERRED`.
+- No dataset/audio was imported, no third-party dictionary was redistributed, and no merge, release or deployment was performed.
+
+The documentation update itself changes the branch SHA. Re-run and inspect Quality plus G2P smoke on the resulting final documentation HEAD before treating that new SHA as fully verified.
