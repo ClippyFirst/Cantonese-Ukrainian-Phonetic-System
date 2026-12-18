@@ -1,107 +1,50 @@
-# Chinese for Ukrainians — Architecture
+# Cantonese for Ukrainians — architecture
 
-## Runtime
+## Product boundary
 
-The product is a static Vite site using HTML, CSS and browser JavaScript. It has no application server, runtime database, authentication, analytics, or conversion API. Normal conversion runs in the browser.
+The primary product is a static, offline Hong Kong Cantonese → Ukrainian transcription tool. The default browser route is `index.html`; its runtime is the Cantonese-specific code under `src/cantonese/`. The deployed Cantonese route does not import the inherited Mandarin/Pinyin conversion pipeline.
 
-## Actual conversion pipeline
+The old Mandarin implementation remains isolated for historical compatibility and regression tests at `mandarin.html`, `methodology.html`, `src/app/`, `src/data/`, `src/generated/`, and the `zhua` Python namespace. Those modules and their Pinyin/three-system mappings are not Cantonese engines and must never be imported by Cantonese conversion.
 
-~~~text
-Chinese input
-→ Unicode-safe source-span scanner
-→ script detector (Auto / Simplified / Traditional)
-→ pronunciation resolver and pinned pinyin-pro adapter
-→ canonical Pinyin pronunciation tokens
-   ├─→ Pinyin renderer (tone marks optional)
-   ├─→ broad IPA renderer
-   └─→ segmental IPA key
-        └─→ three independent IPA-keyed Ukrainian adapters
-             ├─→ Kirnosova
-             ├─→ Kirnosova–Tsisar
-             └─→ NANU
-→ ConversionResult
-→ DOM UI / copy / speech controls
-~~~
+## Cantonese runtime pipeline
 
-**IPA adapter boundary:** each resolved token carries a segmental IPA key, and Ukrainian renderers consume that key through collision-checked maps derived from the canonical CSV. Tone remains separate metadata. The four unsupported IPA forms remain unresolved; there is no Pinyin fallback.
-
-## Main files
-
-- index.html — converter entry point.
-- methodology.html — methods and limitations page.
-- src/main.js — browser application entry.
-- src/app/scanner.js — source spans and preservation of non-Han text.
-- src/app/detector.js — script evidence and Auto detection.
-- src/app/pinyin-pro-adapter.js — pinned external pronunciation engine adapter and Traditional dictionary access.
-- src/app/pronunciation.js — phrase/context pronunciation resolution and token metadata.
-- src/app/pinyin.js — Pinyin normalization/display.
-- src/app/ipa.js — broad IPA representation.
-- src/app/transcribe.js — per-system IPA-keyed Ukrainian rendering and optional tone marks.
-- src/data/ipa-transcription.js — IPA-keyed maps with source-row and Pinyin provenance.
-- src/data/transcription.js — CSV parsing/validation and mapping access.
-- src/generated/transcription-map.js — generated mapping artifact; never hand-edit.
-- src/app/convert.js — orchestration and ConversionResult.
-- src/app/ui.js — DOM rendering and user interactions.
-- src/app/clipboard.js — clipboard behavior.
-- src/app/speech.js — browser speech-synthesis integration.
-- src/styles/main.css, src/styles/methodology.css, src/styles/redesign.css — base, methodology-specific, and shared visual refinement layers.
-- zh-in-ua.csv — canonical editable source for the three Ukrainian systems.
-
-## Data layers
-
-### Source CSV
-zh-in-ua.csv is the editable source. The validator checks the required header, row shape, normalized key uniqueness, aliases and allowed blank mappings. Blank values are meaningful coverage gaps, not permission to borrow from another system.
-
-### Generated map
-scripts/generate-mappings.mjs creates src/generated/transcription-map.js, including source-row metadata and an explicit missing marker. The build regenerates this file. Review generated drift after build and never edit the generated file manually.
-
-### Pronunciation engine
-pinyin-pro-adapter.js isolates pinyin-pro and its pinned data package. Phrase/context pronunciation and polyphonic metadata are carried into canonical tokens, but names and ambiguous cases may still need review.
-
-## Script detection
-
-Auto detection uses exclusive characters derived from the Traditional dictionary:
-- a Traditional dictionary key is evidence for Traditional;
-- a mapped value that is not itself a Traditional key is evidence for Simplified-only;
-- both signals produce Mixed;
-- neither signal produces Undetermined.
-
-Shared-only text is not guessed. Manual script selection affects pronunciation options and never rewrites source text.
-
-## Result and uncertainty policy
-
-- A resolved Ukrainian key uses the selected system's own mapping.
-- A blank source cell remains missing.
-- An absent key remains unresolved.
-- Pronunciation failure preserves the original Chinese source and surfaces an issue.
-- No Ukrainian system borrows values from another.
-
-The UI renders user-controlled result strings as text, not HTML. The application source is checked for disallowed dynamic evaluation, unsafe HTML and runtime network primitives. The production Content Security Policy restricts connections and assets to the static-site requirements.
-
-## Research versus runtime
-
-The docs/audits files, source ledger, UW differential and research/ipa-acoustic scripts are not runtime dependencies, but they are active research provenance, validation or reproducibility assets. Do not delete them merely because the application does not import them.
-
-
-## Python distribution
-
-The `python/` project is an offline library/CLI and is not published to PyPI. It includes the inherited Mandarin `zhua` package and the separate experimental `cantonese_ukrainian` namespace. The latter exposes syllable adapters and a contextual full-text function using `ToJyutping==3.2.0`; it does not become a web backend. See [Python engine architecture](./PYTHON-ENGINE-ARCHITECTURE.md) for the Mandarin package contract and the Cantonese token contract for the experimental path.
-
-
-
-## Experimental Cantonese text architecture
-
-The Cantonese implementation is separate from the inherited Mandarin `convert()` pipeline:
-
-~~~text
-Cantonese Han text
-→ ToJyutping candidate trie (browser 3.1.1 / Python 3.2.0)
-→ Unicode code-point alignment and source spans
-→ per-character Jyutping reading(s)
-→ project Jyutping parser
+```text
+Hong Kong Cantonese Han text
+→ ToJyutping candidate trie (browser to-jyutping@3.1.1)
+→ Unicode code-point alignment + source spans
+→ primary Jyutping reading(s) + alternatives
+→ project Jyutping structural parser
 → typed broad IPA (segmental form + lexical tone/contour)
-→ IPA-keyed Ukrainian proposal adapter
-→ issue/candidate/status reporting
-~~~
+→ IPA-keyed Ukrainian practical proposal adapter
+→ issue / candidate / uncertainty states
+→ Cantonese DOM UI
+```
 
-Browser entry: `cantonese.html`; runtime: `src/cantonese/text-converter.js` and `src/cantonese/text-ui.js`. Python entry: `cantonese_ukrainian.transcribe_cantonese_text()`. The UI preserves unknown Han characters and punctuation, displays candidate readings, and marks unresolved/unsupported syllables. Current rendering uses syllable spacing; validated lexical word segmentation is not yet implemented. The two ToJyutping runtime versions are pinned separately and only shared smoke-fixture parity is currently established.
+**Hard boundary:** Ukrainian output is derived from the project's IPA adapter result, not independently from source Han characters or Jyutping graphemes. Unsupported IPA remains unresolved; review-required mappings remain labelled. The selected ToJyutping primary candidate is an engine decision, not adjudicated gold.
+
+## Browser modules
+
+- `index.html` — Cantonese product entry point.
+- `cantonese.html` — compatibility entry point for the same Cantonese interface.
+- `cantonese-methodology.html` — Cantonese-specific method and limitation page.
+- `src/cantonese/text-ui.js` — Cantonese browser UI and controls.
+- `src/cantonese/text-converter.js` — Han text, Jyutping candidates, spans and full-text orchestration.
+- `src/cantonese/jyutping-ipa.js` — typed Jyutping parser and broad IPA adapter.
+- `src/cantonese/ukrainian-practical.js` — IPA-keyed Ukrainian proposal.
+- `src/styles/cantonese.css` — Cantonese-specific layout and visual rules.
+
+The Cantonese UI does not import `src/main.js`, `src/app/pinyin-pro-adapter.js`, or the Mandarin CSV maps.
+
+## Python engines
+
+The primary import API is `cantonese_ukrainian.transcribe_cantonese_text()`; the primary CLI is `cantonese-ukrainian`. Python uses pinned `ToJyutping==3.2.0`, then the same typed project IPA and Ukrainian adapter contract. The distribution retains `zhua` and `chuktrans` only as isolated legacy Mandarin compatibility surfaces. They are not called by the Cantonese API or CLI. The two ToJyutping package versions differ, so parity evidence remains limited to the explicitly recorded smoke fixtures.
+
+## Research and acceptance boundaries
+
+The project currently establishes engineering behavior, not independent phonetic accuracy. The following remain open: complete current-trie provenance and byte-identical rebuild; broader JS/Python parity; independently annotated, rights-cleared IPA gold; qualified specialist and native-reader review of Ukrainian proposals; validated lexical segmentation; sentence prosody and tone sandhi; manual production UI inspection.
+
+Research and source-ledger files are not runtime dependencies. Preserve their provenance and do not convert research comparators into production dependencies without a license and data-scope audit.
+
+## Legacy Mandarin boundary
+
+The inherited Mandarin pipeline uses Pinyin, pinyin-pro/pypinyin and three Mandarin-specific Ukrainian mapping systems. Its product requirements and historical methodology are not applicable to Cantonese. Keep legacy changes isolated and never use its data, IPA maps, output conventions or test fixtures as Cantonese evidence.
