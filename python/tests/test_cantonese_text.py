@@ -41,3 +41,13 @@ def test_shared_cross_runtime_tojyutping_smoke_fixture():
     fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
     result = transcribe_cantonese_text(fixture["text"])
     assert [token["jyutping"][0] for token in result["tokens"]] == fixture["jyutping"]
+
+
+def test_phrase_candidates_are_preserved_without_claiming_adjudication():
+    result = transcribe_cantonese_text("上堂終於講到分數")
+    token = next(row for row in result["tokens"] if row["source"] == "分")
+    assert token["jyutping"] == ["fan1"]
+    assert "fan6" in token["candidates"]
+    assert result["selectionPolicy"] == (
+        "ToJyutping primary reading; alternatives are engine candidates, not adjudicated gold"
+    )
