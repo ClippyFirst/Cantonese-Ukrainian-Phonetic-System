@@ -91,3 +91,8 @@ This section supersedes the earlier interim statements above that PR #2 was stil
 ### Final status
 
 The engineering implementation, CI repair, benchmark workflow execution, documentation handoff and automated Pages deployment are merged and verified on the recorded main commit. The project remains an **engineering-verified research prototype, not a validated release**. Outstanding acceptance is evidence-limited: independent rights-cleared IPA gold with two qualified annotators and adjudication; specialist/native-reader approval of Ukrainian adaptation; complete current-trie provenance and byte-identical reproducibility; broader full-dictionary JS/Python parity; lexical segmentation/prosody validation; and manual desktop/mobile site QA. These cannot responsibly be marked complete without the required external data, qualified reviewers, and inspection evidence.
+
+
+## Product identity and entry-point correction — 2026-12-18
+
+The prior `index.html` incorrectly exposed the inherited Putonghua/Mandarin converter as the product homepage, despite this repository's Cantonese scope. The homepage is now the Hong Kong Cantonese interface (`index.html`), with Cantonese as the primary navigation and brand. The inherited Mandarin interface is preserved at `mandarin.html` and explicitly labelled Mandarin/Putonghua. The existing `cantonese.html` route remains available for compatibility. This is a product-identity and navigation correction; it does not change the experimental phonetic pipeline or resolve the independent linguistic acceptance gates.
