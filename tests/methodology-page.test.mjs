@@ -24,7 +24,7 @@ test('legacy Mandarin methodology remains explicitly scoped', async () => {
   assert.match(html, /href="\.\/mandarin\.html"/u);
   assert.match(html, /Кірносова—Цісар/u);
   assert.match(html, /zh-in-ua\.csv/u);
-  assert.match(html, /путунхуа/u);
+  assert.match(html, /мандаринськ/u);
 });
 
 test('Cantonese root, browser runtime, Vite and release checks are aligned', async () => {
