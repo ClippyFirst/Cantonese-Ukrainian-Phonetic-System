@@ -22,7 +22,8 @@
     "test:cantonese-ipa": "node tests/cantonese-ipa.test.mjs",
     "test:cantonese-rimes": "node tests/cantonese-rime-reference.test.mjs",
     "test:cantonese-ukrainian": "node tests/cantonese-ukrainian-practical.test.mjs",
-    "test:cantonese-text": "node --test tests/cantonese-text-converter.test.mjs"
+    "test:cantonese-text": "node --test tests/cantonese-text-converter.test.mjs",
+    "validate:third-party-notices": "node scripts/validate-third-party-notices.mjs"
   },
   "dependencies": {
     "@pinyin-pro/data": "1.3.1",
