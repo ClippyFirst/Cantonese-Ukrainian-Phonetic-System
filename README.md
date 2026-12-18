@@ -2,7 +2,7 @@
 
 **Гонконгська кантонська вимова → LSHK Jyutping → IPA → українська практична транскрипція.**
 
-**Статус: experimental Cantonese text converter is implemented; not release-ready.** The original home page remains the inherited Mandarin converter. A separate Cantonese page at [`cantonese.html`](./cantonese.html) now converts text through ToJyutping primary/candidate readings → project IPA adapter → Ukrainian proposal. It is a research prototype with unresolved data reproducibility, IPA gold, segmentation and expert-validation gates.
+**Статус: Cantonese is the default product and home page; not release-ready.** The root route [`index.html`](./index.html) and [`cantonese.html`](./cantonese.html) open the Hong Kong Cantonese converter. The inherited Mandarin converter is retained separately at [`mandarin.html`](./mandarin.html) and is not the product's default experience. The Cantonese route converts text through ToJyutping primary/candidate readings → project IPA adapter → Ukrainian proposal. It is a research prototype with unresolved data reproducibility, IPA gold, segmentation and expert-validation gates.
 
 ## Current execution handoff
 
@@ -33,7 +33,7 @@ The Ukrainian proposal explicitly distinguishes /ts/ → ц from [tɕ]/[tʃ] →
 
 ## Current Cantonese converter
 
-Open [`Кантонський конвертер`](./cantonese.html). The browser page keeps the inherited Mandarin converter separate. The Python API is `cantonese_ukrainian.transcribe_cantonese_text()`.
+Open the main [`Кантонський конвертер`](./index.html). The default browser page is Cantonese; the inherited Mandarin converter is retained separately at [`mandarin.html`](./mandarin.html). The Python API is `cantonese_ukrainian.transcribe_cantonese_text()`.
 
 - Engine reading selection: ToJyutping (contextual candidate trie; not accepted as gold).
 - IPA: repository-owned Jyutping parser and broad IPA adapter, with lexical tone retained in the IPA output.
