@@ -49,3 +49,13 @@ test("matches the shared cross-runtime ToJyutping smoke fixture", () => {
   const result = transcribeCantoneseText(shared.text);
   assert.deepEqual(result.tokens.map((token) => token.jyutping[0]), shared.jyutping);
 });
+
+
+test("preserves phrase alternatives without presenting the engine primary as adjudicated", () => {
+  const result = transcribeCantoneseText("上堂終於講到分數");
+  const token = result.tokens.find((row) => row.source === "分");
+  assert.ok(token);
+  assert.deepEqual(token.jyutping, ["fan1"]);
+  assert.ok(token.candidates.includes("fan6"));
+  assert.equal(result.selectionPolicy, "ToJyutping primary reading; alternatives are engine candidates, not adjudicated gold");
+});
