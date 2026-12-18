@@ -795,7 +795,7 @@ Do not promote YUE-003 through YUE-007 based on green CI. No merge, release, dep
 
 ### Final exact-head verification — 2026-12-18
 
-The Cantonese continuation above is now verified on branch HEAD dbd5961f00fca641cf5b5e273d1fc37e35ff64ec (base main at afb3501b9a07be1418713617a8c8b1a1512a37ee; 158 commits ahead, 0 behind; PR #1 remains open Draft).
+The Cantonese validator/code implementation commit is dbd5961f00fca641cf5b5e273d1fc37e35ff64ec. This register was then updated in a documentation-only closeout commit; use the current PR head for the exact final SHA. (base main at afb3501b9a07be1418713617a8c8b1a1512a37ee; 158 commits ahead, 0 behind; PR #1 remains open Draft).
 
 - Quality workflow [50245307132](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50245307132): **success, 5/5 jobs** on the exact branch HEAD.
 - Cantonese G2P smoke workflow [50245307056](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50245307056): **success** on the exact branch HEAD.

@@ -470,7 +470,7 @@ Keep PR #1 Draft. Do not merge or publish a release.
 ## Final exact-head verification — 2026-12-18
 
 - Current PR branch: chore/mirror-chinese-base-2026-12-17
-- Current HEAD: dbd5961f00fca641cf5b5e273d1fc37e35ff64ec
+- Validator/code implementation commit: dbd5961f00fca641cf5b5e273d1fc37e35ff64ec; a subsequent documentation-only closeout commit updates this handoff. Use the current PR head for the exact final SHA.
 - PR #1: open, Draft, base main; no merge or release.
 - Branch comparison: 158 commits ahead, 0 behind main.
 - Quality workflow 50245307132: success, all 5 jobs, on exact HEAD.
