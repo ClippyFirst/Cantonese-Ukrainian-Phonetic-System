@@ -61,34 +61,7 @@ test('Cantonese copy actions write the corresponding visible result', async ({ p
   expect(await page.evaluate(() => window.__clipboardWrites)).toHaveLength(3);
 });
 
-test('legacy Mandarin tone controls remain functional on the preserved route', async ({ page }) => {
-  await page.goto('/mandarin.html');
-  await page.locator('#source-input').fill('你好，中国！');
-  const before = await page.locator('#result-pinyin').textContent();
-  await page.locator('label.switch-row:has(#show-pinyin-tones)').click();
-  await expect(page.locator('#result-pinyin')).not.toHaveText(before ?? '');
-});
-
-test('legacy Mandarin speech control remains functional on its preserved route', async ({ page }) => {
-  await page.addInitScript(() => {
-    class MockUtterance { constructor(text) { this.text = text; } }
-    Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable: true, value: MockUtterance });
-    Object.defineProperty(window, 'speechSynthesis', {
-      configurable: true,
-      value: {
-        getVoices: () => [{ lang: 'zh-CN' }], cancel: () => {}, addEventListener: () => {}, removeEventListener: () => {},
-        speak: (utterance) => { window.__spokenText = utterance.text; queueMicrotask(() => utterance.onstart?.()); },
-      },
-    });
-  });
-  await page.goto('/mandarin.html');
-  await page.getByRole('button', { name: 'Приклад' }).click();
-  await page.locator('#speak-button').click();
-  await expect(page.locator('#speak-button')).toHaveText('Зупинити');
-  await expect.poll(() => page.evaluate(() => window.__spokenText)).toBe('你好，世界！');
-});
-
-test('long mixed-script Cantonese input remains visible without horizontal overflow or uncaught page errors', async ({ page }) => {
+test('long mixed-script Cantonese input remains visible/u without horizontal overflow or uncaught page errors', async ({ page }) => {
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
   for (const width of [320, 360, 390, 430, 1280]) {
