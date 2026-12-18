@@ -46,6 +46,8 @@ def score(gold: dict, predictions: dict, split: str) -> dict:
     errors = validate(gold)
     if errors:
         raise ValueError("Gold corpus failed validation: " + "; ".join(errors))
+    if not isinstance(predictions, dict):
+        raise ValueError("Predictions must be an object keyed by gold record id.")
     rows = {row["id"]: row for row in gold["records"] if row["split"] == split}
     if not rows:
         raise ValueError(f"No ADJUDICATED gold records in split {split!r}; refusing to report accuracy.")
@@ -54,15 +56,23 @@ def score(gold: dict, predictions: dict, split: str) -> dict:
     total_distance = total_segments = exact = tone_correct = covered = 0
     for record_id, gold_row in rows.items():
         prediction = predictions[record_id]
-        if prediction.get("status") == "UNSUPPORTED" or not prediction.get("ipa_segmental"):
+        if not isinstance(prediction, dict):
+            raise ValueError(f"Prediction for {record_id} must be an object.")
+        ipa_value = prediction.get("ipa_segmental")
+        if ipa_value is not None and not isinstance(ipa_value, str):
+            raise ValueError(f"Prediction for {record_id}: ipa_segmental must be a string.")
+        tone_value = prediction.get("tone")
+        if tone_value is not None and (not isinstance(tone_value, (str, int)) or isinstance(tone_value, bool)):
+            raise ValueError(f"Prediction for {record_id}: tone must be a string or integer.")
+        if prediction.get("status") == "UNSUPPORTED" or not ipa_value:
             continue
         covered += 1
         reference = ipa_segments(gold_row["adjudication"]["ipa_segmental"])
-        hypothesis = ipa_segments(prediction["ipa_segmental"])
+        hypothesis = ipa_segments(ipa_value)
         total_distance += edit_distance(reference, hypothesis)
         total_segments += len(reference)
         exact += reference == hypothesis
-        tone_correct += str(prediction.get("tone")) == str(gold_row["adjudication"]["tone"])
+        tone_correct += str(tone_value) == str(gold_row["adjudication"]["tone"])
     count = len(rows)
     return {
         "split": split,
