@@ -1,6 +1,6 @@
 # Cantonese release checklist
 
-**Current classification: engineering-verified research prototype; not a validated transcription release.**
+**Current classification: engineering-verified and deployed Cantonese research prototype; not a validated transcription release.**
 
 ## Product identity and packaging
 
@@ -14,14 +14,14 @@
 
 ## Engineering gates
 
-- [ ] npm ci and Python clean wheel/sdist install on exact candidate SHA.
-- [ ] Third-party notice/license validator.
-- [ ] Deterministic generated-data checks.
-- [ ] JavaScript unit/integration and Cantonese-specific adapter tests.
-- [ ] Python Cantonese tests and cross-runtime parity tests.
-- [ ] Browser regression, keyboard/accessibility, responsive and large-text checks.
-- [ ] Production build, bundle-content check and release security check.
-- [ ] Benchmark execution and artifact review.
+- [x] npm ci and Python clean wheel/sdist install on exact candidate SHA.
+- [x] Third-party notice/license validator.
+- [x] Deterministic generated-data checks.
+- [x] JavaScript unit/integration and Cantonese-specific adapter tests.
+- [x] Python Cantonese tests and cross-runtime parity tests.
+- [x] Browser regression, keyboard/accessibility, responsive and large-text checks (31 Playwright tests passed).
+- [x] Production build, bundle-content check and release security check.
+- [x] Benchmark execution and artifact review (protocol/smoke only; no accuracy score).
 
 Mark these checked only when the exact current commit has successful workflow evidence; see the handoff.
 
