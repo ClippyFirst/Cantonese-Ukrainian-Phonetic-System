@@ -30,8 +30,8 @@ def validate(data: dict) -> list[str]:
     if not isinstance(data, dict):
         return ["corpus document must be an object"]
     errors: list[str] = _unknown_keys(data, TOP_LEVEL_KEYS, "corpus document")
-    if data.get("schema_version") != 1:
-        errors.append("schema_version must equal 1")
+    if type(data.get("schema_version")) is not int or data["schema_version"] != 1:
+        errors.append("schema_version must be the integer 1")
     if not isinstance(data.get("corpus_id"), str) or not data["corpus_id"].strip():
         errors.append("corpus_id must be a non-empty string")
     purpose = data.get("purpose")
