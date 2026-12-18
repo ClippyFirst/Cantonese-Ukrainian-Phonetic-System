@@ -151,3 +151,15 @@ The proposal data are:
 The output is segmental Ukrainian practical spelling. Lexical tone remains in the token metadata and is omitted from default spelling; it is not converted to Ukrainian stress. Unsupported IPA values abstain. Proposal/review status and neutralized contrasts are returned with each result.
 
 The vowel choices are based on the six-vowel Ukrainian inventory /i ɪ ɛ a ɔ u/ and non-contrastive vowel length in the JIPA Ukrainian illustration. Mappings for front-rounded Cantonese vowels, aspiration digraphs, /ŋ/ as нг, glide rendering and syllabic nasals remain REVIEW_REQUIRED. This is an experimental system proposal, not an independently validated standard.
+
+
+## Executable per-syllable bridge — 2026-12-18
+
+The experimental JS and Python packages now expose a small, explicit per-syllable bridge:
+
+- JavaScript: `transcribeJyutpingSyllable()` from `src/cantonese/ukrainian-practical.js`.
+- Python: `transcribe_jyutping_syllable()` from `cantonese_ukrainian`.
+
+The bridge calls the Jyutping parser/IPA adapter first, then passes only `onsetIpa`, `rimeIpa` and separate `lexicalTone` metadata to the Ukrainian adapter. It returns the inspectable IPA record and a nested Ukrainian proposal result. Unsupported IPA rimes remain explicit `UNSUPPORTED` results (for example the held-out `oei` table outlier); no fallback spelling is guessed. The result remains PROPOSED/REVIEW_REQUIRED according to the existing mapping table.
+
+This closes the previously missing executable **syllable-level adapter connection**. It is not Han-text G2P, word segmentation, source-span preservation, a validated orthography, or a production converter. No engine selection or linguistic gold claim follows from this bridge.
