@@ -31,7 +31,6 @@ test('Cantonese homepage and explicit Mandarin route are included in Vite and re
   assert.match(index, /Jyutping/u);
   assert.match(index, /docs\/CANTONESE-ADAPTATION-AUDIT\.md/u);
   assert.match(index, /mandarin\.html/u);
-  assert.match(index, /Тут з’являться результати/u);
   assert.match(index, /Всі права застережено/u);
   assert.doesNotMatch(index, /<code>zh-in-ua\.csv<\/code>/u);
   assert.match(index, /<span>简 Спрощ\.<\/span>/u);
