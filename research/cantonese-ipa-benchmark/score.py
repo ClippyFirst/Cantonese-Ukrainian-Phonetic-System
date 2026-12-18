@@ -57,7 +57,7 @@ def score(gold: dict, predictions: dict, split: str) -> dict:
     for record_id, gold_row in rows.items():
         prediction = predictions[record_id]
         if not isinstance(prediction, dict):
-            raise ValueError(f"Prediction for {record_id} must be an object.")
+            raise ValueError(f"prediction for {record_id} must be an object")
         ipa_value = prediction.get("ipa_segmental")
         if ipa_value is not None and not isinstance(ipa_value, str):
             raise ValueError(f"Prediction for {record_id}: ipa_segmental must be a string.")
