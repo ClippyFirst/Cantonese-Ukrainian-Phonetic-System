@@ -32,3 +32,20 @@ test('Cantonese page has no horizontal overflow at 320px', async ({ page }) => {
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(320);
 });
+
+
+test('root homepage is the Cantonese converter, not the inherited Mandarin page', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle('Кантонська → IPA → українська');
+  await expect(page.getByRole('textbox', { name: 'Введіть текст гонконгською кантонською' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Кантонська вимова, через IPA.' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Мандаринська' })).toHaveAttribute('href', './mandarin.html');
+  await expect(page.getByRole('link', { name: 'Кантонська' })).toHaveAttribute('href', './index.html');
+});
+
+test('legacy Mandarin converter is explicitly named and separate', async ({ page }) => {
+  await page.goto('/mandarin.html');
+  await expect(page).toHaveTitle('Мандаринська → українська');
+  await expect(page.getByRole('textbox', { name: 'Введіть текст путунхуа' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Кантонська' })).toHaveAttribute('href', './index.html');
+});
