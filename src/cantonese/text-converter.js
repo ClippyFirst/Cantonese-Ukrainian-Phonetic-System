@@ -19,7 +19,7 @@ export function transcribeCantoneseText(source) {
   if (typeof source !== "string") throw new TypeError("Cantonese input must be a string");
   const chars = Array.from(source);
   if (!source.length) {
-    return { source, jyutping: "", ipa: "", ukrainian: "", tokens: [], issues: [], engine: "to-jyutping@3.1.1", pipeline: "han-to-jyutping-to-ipa-to-ukrainian-v1" };
+    return { source, jyutping: "", ipa: "", ukrainian: "", tokens: [], issues: [], engine: "to-jyutping@3.1.1", pipeline: "han-to-jyutping-to-ipa-to-ukrainian-v1", selectionPolicy: "ToJyutping primary reading; alternatives are engine candidates, not adjudicated gold" };
   }
 
   const readings = ToJyutping.getJyutpingList(source);
@@ -114,6 +114,7 @@ export function transcribeCantoneseText(source) {
     issues,
     engine: "to-jyutping@3.1.1",
     pipeline: "han-to-jyutping-to-ipa-to-ukrainian-v1",
+    selectionPolicy: "ToJyutping primary reading; alternatives are engine candidates, not adjudicated gold",
     segmentation: "syllable-spaced; lexical word boundaries are not asserted",
     tonePolicy: "lexical tone retained in Jyutping and IPA; omitted from Ukrainian spelling"
   };
