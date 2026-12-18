@@ -1,3 +1,13 @@
+
+test('root route is the Hong Kong Cantonese converter, not the Mandarin Pinyin converter', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle('Кантонська → IPA → українська | Головна');
+  await expect(page.getByRole('heading', { name: /Кантонська вимова/u })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Введіть текст гонконгською кантонською' })).toBeVisible();
+  await expect(page.locator('#cantonese-input')).toBeVisible();
+  await expect(page.locator('#source-input')).toHaveCount(0);
+});
+
 import { test, expect } from '@playwright/test';
 
 test('loads the current interface with exactly one initial state', async ({ page }) => {
