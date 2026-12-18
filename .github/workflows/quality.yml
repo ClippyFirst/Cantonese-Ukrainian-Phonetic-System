@@ -99,6 +99,8 @@ jobs:
         run: python research/ipa-acoustic/test_measure_formants.py
       - name: Build production bundle
         run: npm run build
+      - name: Verify third-party notices are present in production bundle
+        run: npm run validate:third-party-notices
       - name: Verify generated mappings are deterministic
         run: git diff --exit-code -- src/generated/transcription-map.js python/src/zhua/data/zh-in-ua.csv python/src/cantonese_ukrainian/data/lshk-attested-jyutping-syllables.json python/src/cantonese_ukrainian/data/lshk-rime-ipa-reference.json python/src/cantonese_ukrainian/data/ukrainian-rime-proposal.json python/src/cantonese_ukrainian/data/ukrainian-onset-proposal.json
       - name: Run conversion benchmark
