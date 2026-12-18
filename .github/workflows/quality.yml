@@ -39,33 +39,33 @@ jobs:
         run: python scripts/check-pypi-project-names.py
       - name: Build and install Python wheel in a clean virtual environment
         run: |
-          python -m venv /tmp/zhua-wheel-venv
-          /tmp/zhua-wheel-venv/bin/python -m pip install --upgrade pip build
-          /tmp/zhua-wheel-venv/bin/python -m build python --outdir /tmp/zhua-dist
-          /tmp/zhua-wheel-venv/bin/python -c "import glob,zipfile; w=glob.glob('/tmp/zhua-dist/*.whl')[0]; z=zipfile.ZipFile(w); assert not any(n.startswith('zhua/') for n in z.namelist()); assert 'cantonese_ukrainian/ipa.py' in z.namelist(); assert 'cantonese_ukrainian/data/lshk-attested-jyutping-syllables.json' in z.namelist(); assert 'cantonese_ukrainian/data/lshk-rime-ipa-reference.json' in z.namelist(); assert 'cantonese_ukrainian/ukrainian.py' in z.namelist(); assert 'cantonese_ukrainian/text.py' in z.namelist(); assert 'cantonese_ukrainian/data/ukrainian-rime-proposal.json' in z.namelist(); assert 'cantonese_ukrainian/data/ukrainian-onset-proposal.json' in z.namelist(); assert not any(n.startswith('zhua/') for n in z.namelist()); assert not any('chuktrans' in n for n in z.namelist()); assert any(n.endswith('THIRD_PARTY_NOTICES.md') for n in z.namelist()); print(z.namelist())"
-          /tmp/zhua-wheel-venv/bin/python -m pip install /tmp/zhua-dist/*.whl
+          python -m venv /tmp/cantonese-wheel-venv
+          /tmp/cantonese-wheel-venv/bin/python -m pip install --upgrade pip build
+          /tmp/cantonese-wheel-venv/bin/python -m build python --outdir /tmp/cantonese-dist
+          /tmp/cantonese-wheel-venv/bin/python -c "import glob,zipfile; w=glob.glob('/tmp/cantonese-dist/*.whl')[0]; z=zipfile.ZipFile(w); assert 'cantonese_ukrainian/ipa.py' in z.namelist(); assert 'cantonese_ukrainian/data/lshk-attested-jyutping-syllables.json' in z.namelist(); assert 'cantonese_ukrainian/data/lshk-rime-ipa-reference.json' in z.namelist(); assert 'cantonese_ukrainian/ukrainian.py' in z.namelist(); assert 'cantonese_ukrainian/text.py' in z.namelist(); assert 'cantonese_ukrainian/data/ukrainian-rime-proposal.json' in z.namelist(); assert 'cantonese_ukrainian/data/ukrainian-onset-proposal.json' in z.namelist(); assert not any(n.startswith('zhua/') for n in z.namelist()); assert not any('chuktrans' in n for n in z.namelist()); assert any(n.endswith('THIRD_PARTY_NOTICES.md') for n in z.namelist()); print(z.namelist())"
+          /tmp/cantonese-wheel-venv/bin/python -m pip install /tmp/cantonese-dist/*.whl
           cd /tmp
-          /tmp/zhua-wheel-venv/bin/python -c "import importlib.util; assert importlib.util.find_spec('pypinyin') is None; from cantonese_ukrainian import transcribe_cantonese_text; c=transcribe_cantonese_text('咁啱'); assert c['jyutping']; assert c['ipa']; print(c['jyutping'], c['ipa'])"
-          /tmp/zhua-wheel-venv/bin/cantonese-ukrainian --json "香港人講廣東話。" > /tmp/cantonese-smoke.json
-          /tmp/zhua-wheel-venv/bin/python -c "import json; d=json.load(open('/tmp/cantonese-smoke.json')); assert d['source']=='香港人講廣東話。' and d['jyutping'] and d['ipa'] and d['pipeline']=='han-to-jyutping-to-ipa-to-ukrainian-v1'"
+          /tmp/cantonese-wheel-venv/bin/python -c "import importlib.util; assert importlib.util.find_spec('pypinyin') is None; from cantonese_ukrainian import transcribe_cantonese_text; c=transcribe_cantonese_text('咁啱'); assert c['jyutping']; assert c['ipa']; print(c['jyutping'], c['ipa'])"
+          /tmp/cantonese-wheel-venv/bin/cantonese-ukrainian --json "香港人講廣東話。" > /tmp/cantonese-smoke.json
+          /tmp/cantonese-wheel-venv/bin/python -c "import json; d=json.load(open('/tmp/cantonese-smoke.json')); assert d['source']=='香港人講廣東話。' and d['jyutping'] and d['ipa'] and d['pipeline']=='han-to-jyutping-to-ipa-to-ukrainian-v1'"
       - name: Verify source distribution contains runnable tests and fixtures
         run: |
-          mkdir -p /tmp/zhua-sdist
-          tar -xzf /tmp/zhua-dist/*.tar.gz -C /tmp/zhua-sdist
-          SDIST_DIR="$(find /tmp/zhua-sdist -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          mkdir -p /tmp/cantonese-sdist
+          tar -xzf /tmp/cantonese-dist/*.tar.gz -C /tmp/cantonese-sdist
+          SDIST_DIR="$(find /tmp/cantonese-sdist -mindepth 1 -maxdepth 1 -type d | head -n 1)"
           test -f "$SDIST_DIR/tests/test_cantonese_text.py"
           test -f "$SDIST_DIR/tests/test_cantonese_cli.py"
           test -f "$SDIST_DIR/tests/fixtures/cantonese-common-jyutping.json"
-          python -m venv /tmp/zhua-sdist-venv
-          /tmp/zhua-sdist-venv/bin/python -m pip install "$SDIST_DIR[test]"
+          python -m venv /tmp/cantonese-sdist-venv
+          /tmp/cantonese-sdist-venv/bin/python -m pip install "$SDIST_DIR[test]"
           cd "$SDIST_DIR"
-          /tmp/zhua-sdist-venv/bin/python -m pytest -q tests
+          /tmp/cantonese-sdist-venv/bin/python -m pytest -q tests
       - name: Upload built Python distributions
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: zhua-python-distributions
-          path: /tmp/zhua-dist/*
+          name: cantonese-python-distributions
+          path: /tmp/cantonese-dist/*
           if-no-files-found: warn
           retention-days: 7
       - name: Install Python package and test dependencies
