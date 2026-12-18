@@ -45,12 +45,15 @@ class GoldCorpusValidationTests(unittest.TestCase):
         self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
         self.assertEqual(schema["type"], "object")
         self.assertEqual(schema["required"], ["schema_version", "corpus_id", "records"])
-        self.assertEqual(schema["properties"]["schema_version"]["const"], 1)
+        self.assertEqual(schema["properties"]["schema_version"], {"type": "integer", "const": 1})
         self.assertEqual(schema["properties"]["records"]["items"]["$ref"], "#/$defs/record")
         record_schema = schema["$defs"]["record"]
         self.assertEqual(record_schema["type"], "object")
         self.assertFalse(record_schema["additionalProperties"])
         self.assertIn("leakage_groups", record_schema["properties"]["source"]["required"])
+    def test_boolean_schema_version_is_rejected(self):
+        errors = validate({"schema_version": True, "corpus_id": "x", "records": []})
+        self.assertTrue(any("schema_version must be the integer 1" in error for error in errors))
     def test_empty_template_is_valid(self):
         self.assertEqual(validate({"schema_version": 1, "corpus_id": "empty-template", "records": []}), [])
 
