@@ -25,14 +25,14 @@ const forbidden = [/\bfetch\s*\(/u, /XMLHttpRequest/u, /WebSocket/u, /sendBeacon
 const violations = forbidden.filter((pattern) => pattern.test(source)).map(String);
 if (violations.length) throw new Error(`Release security check failed: ${violations.join(', ')}`);
 
-for (const required of ['src/app/convert.js', 'src/app/transcribe.js', 'src/app/pinyin-pro-adapter.js', 'src/generated/transcription-map.js', 'src/cantonese/text-converter.js', 'src/cantonese/text-ui.js']) {
+for (const required of ['src/cantonese/text-converter.js', 'src/cantonese/text-ui.js', 'src/cantonese/jyutping-ipa.js', 'src/cantonese/ukrainian-practical.js', 'src/styles/cantonese.css']) {
   await fs.access(path.join(root, required));
 }
 
 const dist = path.join(root, 'dist');
 let totalBytes = 0;
 await fs.access(dist);
-for (const page of ['index.html', 'methodology.html', 'cantonese.html', 'mandarin.html', 'cantonese-methodology.html']) {
+for (const page of ['index.html', 'cantonese.html', 'cantonese-methodology.html']) {
   await fs.access(path.join(dist, page));
 }
 async function sizeDir(dir) {
