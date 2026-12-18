@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { jyutpingSyllableToIpa } from "../src/cantonese/jyutping-ipa.js";
-import { transcribeIpaSyllable, ukrainianRimeProposalCount } from "../src/cantonese/ukrainian-practical.js";
+import { transcribeIpaSyllable, transcribeJyutpingSyllable, ukrainianRimeProposalCount } from "../src/cantonese/ukrainian-practical.js";
 import rimeProposal from "../data/cantonese/ukrainian-rime-proposal.json" with { type: "json" };
 import onsetProposal from "../data/cantonese/ukrainian-onset-proposal.json" with { type: "json" };
 
@@ -53,3 +53,14 @@ assert.equal(transcribeIpaSyllable({ rimeIpa: "ŋ̍" }).output, "нг");
 assert.equal(transcribeIpaSyllable({ onsetIpa: "tsʰ", rimeIpa: "aː" }).status, "REVIEW_REQUIRED");
 
 console.log("Ukrainian Cantonese IPA-to-practical proposal tests passed.");
+
+
+const endToEnd = transcribeJyutpingSyllable("zi1");
+assert.equal(endToEnd.jyutping, "zi1");
+assert.equal(endToEnd.ipa, "tsi55");
+assert.equal(endToEnd.ukrainian.output, "ці");
+assert.equal(endToEnd.ukrainian.lexicalTone, 1);
+assert.equal(endToEnd.pipeline, "jyutping-to-ipa-to-ukrainian-practical-v1");
+assert.equal(transcribeJyutpingSyllable("soei2").ukrainian.status, "UNSUPPORTED");
+
+console.log("End-to-end Jyutping -> IPA -> Ukrainian syllable bridge tests passed.");
