@@ -495,7 +495,7 @@ No Words.hk, WenetSpeech-Yue, CantoMap, CC-Canto or unlicensed dictionary files 
 
 - [CJKI Yue Phonetic Database](https://www.cjk.org/data/chinese/nlp/yue-phonetic-database/) reports 300,000 compound entries and ~80,000 readings/variants for ~13,000 Traditional characters, with accurate IPA/SAMPA transcription available and specialist proofreading. It is a high-value licensed reference lexicon, not an open corpus; seek an evaluation license before use.
 - [PyCantonese 5.x `g2p()`](https://docs.pycantonese.org/stable/g2p.html) is a direct Han→IPA baseline with internal segmentation. Compare it as an independent implementation, but do not call it gold: it has its own lexicon and segmentation errors and shares the same broad IPA convention lineage.
-- [HKCAC] (Leung & Law, 2001; see the [thesis description](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu1143227948&disposition=attachment#page=112)) is described as eight hours of spontaneous radio speech, ~170,000 syllables and 56 Excel files with orthographic and IPA phonetic transcription. The historical HKU download page no longer establishes current availability; rights and data access remain blocked.
+- [HKCAC] (Leung & Law, 2001; see the [thesis description](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu1143227948&disposition=attachment#page=112)) is described as eight hours of spontaneous radio speech, ~170,000 characters and 56 Excel files with orthographic and IPA phonetic transcription. The historical HKU download page no longer establishes current availability; rights and data access remain blocked.
 
 
 
