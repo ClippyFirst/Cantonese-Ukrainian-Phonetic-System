@@ -434,3 +434,34 @@ SpiCE (CC BY 4.0; 34 Metro Vancouver Cantonese-English bilingual participants) i
 WenetSpeech-Yue is CC BY-NC 4.0 and has automatic ASR/Jyutping confidence metadata; use only for non-commercial hard-case mining, never as gold without human audio review. MagicHub Guangzhou Cantonese corpora are CC BY-NC-ND 4.0 and remain a separate regional/restricted lead, not the Hong Kong core.
 
 No corpus/audio was downloaded or copied. Source details and URLs are in `docs/CANTONESE-ENGINE-SOURCE-RESEARCH.md`. Next step is an actual rights-checked SpiCE subset with two independent annotations and adjudication.
+
+
+## Cantonese continuation handoff — 2026-12-18
+
+Repository: ClippyFirst/Cantonese-Ukrainian-Phonetic-System  
+Active PR: #1, open Draft, base main.  
+Working branch: chore/mirror-chinese-base-2026-12-17.  
+Current code head at handoff update: 76e8a66481a37b13e197c650b9839e24b65fa3b0 (157 commits ahead of main, no merge performed).
+
+### Work in this continuation
+
+- Added source.leakage_groups to the gold-corpus record contract. Use anonymized IDs for every related participant, session, source document and derivative lineage; groups may not cross train/validation/test/challenge.
+- Validator now rejects unknown metadata fields at the document, record, source, annotation and adjudication levels.
+- Expanded synthetic validator tests from seven to ten. Tests encode process rules only; they contain no linguistic gold.
+- Added docs/CANTONESE-GOLD-CORPUS-GATE-2026-12-18.md.
+
+### Verification
+
+- Cantonese G2P smoke workflow 50245071236: success on this code head.
+- Quality workflow 50245071263: the corpus-protocol validation step and Python 3.10–3.13 package jobs passed; the full verify job was still running when this handoff was written. Recheck the exact final HEAD and record its final result.
+- Do not claim a gold corpus, production G2P, or Cantonese converter. The inherited browser and Python application paths remain Mandarin-specific.
+
+### Current blockers
+
+1. SpiCE: CC BY 4.0 reuse terms and corpus citation are verified. The subset still needs a careful ethics/participant-scope check, two independent qualified annotations, a separate adjudicator, and participant/session-grouped split assignment. The existing PyCantonese-derived Jyutping and forced-aligned phone tiers are not independent gold.
+2. ToJyutping: repository code license BSD-2-Clause is verified; trie data provenance is only partially explained by xjyutping's downstream source map. Do not bundle until upstream confirms file-level lineage/build recipe and applicable data obligations.
+3. Production engine: no independent held-out contextual gold benchmark.
+4. Ukrainian output: phonetic/orthographic specialist and native-reader validation remain absent.
+5. Runtime: full contextual Han-to-Jyutping and browser/Python converter integration remain unimplemented.
+
+Keep PR #1 Draft. Do not merge or publish a release.

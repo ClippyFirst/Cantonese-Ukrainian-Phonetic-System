@@ -286,3 +286,10 @@ One earlier Python run failed because a stale test expected zi5's rime to be out
 The local git clone remained blocked by DNS resolution of github.com; no local command results are claimed. CI is the executed verification evidence.
 
 **Verified scope boundary:** these results verify the standalone Jyutping syllable→IPA adapters, the IPA-first Ukrainian proposal adapter, data generation/packaging and inherited regression gates. They do not verify contextual Han-to-Jyutping G2P, sentence segmentation, speaker-specific surface phonetics, or independent expert/native-reader approval. The repository remains a partial Cantonese prototype, not release-ready.
+
+
+## Gold-corpus process gate update — 2026-12-18
+
+The Cantonese corpus validator now checks not only repeated source_id values but also required anonymized source.leakage_groups for participant, session, source-document and derivative relationships. A group cannot appear in more than one split. Unknown keys are rejected to keep the executable validator aligned with the schema's closed-record intent. See [gold-corpus gate hardening](./CANTONESE-GOLD-CORPUS-GATE-2026-12-18.md).
+
+This is a metadata/process control, not a linguistic or legal verifier. The curator must supply complete relationship groups; the code cannot discover omitted links or semantic duplicates. No SpiCE records were added. The 10 synthetic tests are not pronunciation evidence.

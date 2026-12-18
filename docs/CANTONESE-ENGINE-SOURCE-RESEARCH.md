@@ -443,3 +443,22 @@ Sources: [MagicData Cantonese TTS Lite](https://magichub.com/datasets/magicdata-
 3. Use WenetSpeech-Yue only as a non-commercial error-mining candidate after rights review; do not call automatic confidence labels gold.
 4. Keep MagicHub Guangzhou datasets as a separate, license-restricted regional robustness lead, not the Hong Kong core.
 5. No dataset was downloaded, transformed, or copied into the repository in this pass; this is a source-screening decision, not a completed corpus build.
+
+
+## Additional source verification — 2026-12-18
+
+### ToJyutping lineage: partial evidence refined, not closed
+
+The xjyutping 1.5.0 documentation explicitly says its source pipeline uses the ToJyutping word list to choose among Rime-Cantonese readings and add 512 words. This strengthens the earlier hypothesis that at least part of the ToJyutping word list has a Rime relationship. It does not prove that every entry in the bundled src/ToJyutping/trie.txt is copied from Rime, nor does it provide a complete ToJyutping trie build recipe or per-file rights inventory. Keep the upstream BSD-2-Clause notice and preserve any applicable third-party attribution if data are ever redistributed. Trie redistribution remains BLOCKED pending upstream clarification.
+
+The inspected ToJyutping Python source loads trie.txt directly at runtime; the repository tree inspected here did not expose a source-generation script alongside that file. The BSD license is therefore verified for the repository, while the embedded data lineage remains unresolved.
+
+Sources: [xjyutping 1.5.0 data/licence section](https://ftp.fsid.cvut.cz/CTAN/macros/latex/contrib/xjyutping/xjyutping-doc.pdf#page=8), [ToJyutping Trie.py](https://github.com/CanCLID/ToJyutping/blob/main/src/ToJyutping/Trie.py), [ToJyutping LICENSE](https://github.com/CanCLID/ToJyutping/blob/main/LICENSE).
+
+### SpiCE: published reuse terms confirmed
+
+The official SpiCE download documentation states CC BY 4.0, permits use/copy/sharing/adaptation subject to attribution and no additional restrictions, gives the preferred Dataverse citation and DOI 10.5683/SP2/MJOXP3, lists 34 Cantonese/English talkers with WAV and TextGrid assets, and identifies UBC Behavioural Research Ethics Board protocol H18-02017. This resolves the previously vague question of whether the corpus is openly licensed: the published corpus license is explicit. It does not remove the need to respect the corpus's consent/ethics scope, preserve attribution, keep any redistributed adaptation under compatible terms, or avoid misrepresenting the participant population.
+
+SpiCE remains a suitable source for a small independently re-annotated external-domain set, not a representative Hong Kong population sample. Its existing Jyutping was generated using PyCantonese and its phone tiers were force-aligned/coarsely inspected; neither is independent PyCantonese gold. Use audio and corrected orthographic transcripts only as inputs to fresh annotation, subject to the corpus documentation and ethics scope. No audio has been downloaded and no record has been admitted.
+
+Sources: [SpiCE download, license, citation and ethics](https://spice-corpus.readthedocs.io/en/latest/download/), [SpiCE corpus overview](https://spice-corpus.readthedocs.io/en/stable/).
