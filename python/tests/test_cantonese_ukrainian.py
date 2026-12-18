@@ -52,3 +52,15 @@ def test_syllabic_nasal_and_aspiration_review_status():
     assert transcribe_ipa_syllable(rime_ipa="m̩")["output"] == "м"
     assert transcribe_ipa_syllable(rime_ipa="ŋ̍")["output"] == "нг"
     assert transcribe_ipa_syllable(onset_ipa="tsʰ", rime_ipa="aː")["status"] == "REVIEW_REQUIRED"
+
+
+def test_explicit_jyutping_to_ipa_to_ukrainian_bridge():
+    from cantonese_ukrainian import transcribe_jyutping_syllable
+
+    result = transcribe_jyutping_syllable("zi1")
+    assert result["jyutping"] == "zi1"
+    assert result["ipa"] == "tsi55"
+    assert result["ukrainian"]["output"] == "ці"
+    assert result["ukrainian"]["lexicalTone"] == 1
+    assert result["pipeline"] == "jyutping-to-ipa-to-ukrainian-practical-v1"
+    assert transcribe_jyutping_syllable("soei2")["ukrainian"]["status"] == "UNSUPPORTED"
