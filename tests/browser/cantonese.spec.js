@@ -39,7 +39,7 @@ test('root homepage is the Cantonese converter, not the inherited Mandarin page'
   await expect(page).toHaveTitle('Кантонська → IPA → українська');
   await expect(page.getByRole('textbox', { name: 'Введіть текст гонконгською кантонською' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Кантонська вимова, через IPA.' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Мандаринська' })).toHaveAttribute('href', './mandarin.html');
+  await expect(page.getByRole('link', { name: 'Мандаринська' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Методика' })).toHaveAttribute('href', './cantonese-methodology.html');
   await expect(page.getByRole('link', { name: 'Кантонська' })).toHaveAttribute('href', './index.html');
 });
