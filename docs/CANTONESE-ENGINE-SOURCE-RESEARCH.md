@@ -474,15 +474,15 @@ Sources: [SpiCE download, license, citation and ethics](https://spice-corpus.rea
 - The trie replacement commit is `ed3630e9c1f62bd19f6bb38bdb52e9d92d3fadc1`; its parent is `2e6544cbe387c91f6badfc05a095354d06058bfe`.
 - The pre-trie `preprocess.py` at that parent explicitly downloads Rime's `jyut6ping3.dict.yaml` at commit `5b6d334a878af8cdb180bb48408fae7cf839da1c`. The Rime file blob is `129d1e937a332192858a9b88604b36d585619614`; its adjacent `LICENSE-CC-BY` blob is `f987f3daa1f8637793144323bcd10e330b8db97c` (CC BY 4.0).
 - That preprocessing script parses tab-separated entries, uses a default frequency of 0.07 when missing, selects the higher-frequency reading, breaks equal-frequency ties in favor of tone 2, and creates Simplified forms via OpenCC `t2s`. This is a concrete, source-backed lineage for the dictionary before trie encoding.
-- The later upstream commit removed the preprocessing script and added an encoded `trie.txt`; the current trie decoder is inspectable in `Trie.py` and the JavaScript port's `src/Trie.ts`.
+- The trie replacement commit removed the preprocessing script and added an encoded `trie.txt`; the decoder is inspectable in `Trie.py` and the JavaScript port's `src/Trie.ts`. However, upstream subsequently changed the trie data in dictionary-update commits `448624d6092d4573e0b8d252152d550727e56441` (2024-08-16) and `9b1a4a1977286228f5ebdae595fed656b0b7ee20` (2024-09-24). The latter contains the current trie blob `2f72975ced950786bf97e5edaea5f6f49379fefb`; neither update publishes the source snapshot or the builder used to produce it.
 
 ### Licensing decision
 
-The ToJyutping code repository now declares BSD-2-Clause, but its trie is derived from the pinned Rime dictionary, which is CC BY 4.0. Treat code and data separately. The app includes an attribution notice for Rime/ToJyutping and must retain the CC BY attribution for the dictionary-derived trie. Do not state that all ToJyutping data are BSD-only. The project does not copy the trie into its own source tree.
+The ToJyutping code repository now declares BSD-2-Clause. The pre-trie dictionary path is demonstrably derived from the pinned Rime dictionary (CC BY 4.0), but later upstream dictionary-data commits changed the current trie without publishing corresponding source snapshots or a build recipe. Treat code and data separately: retain the Rime attribution for the known historical derivation, but do not claim that the complete current trie has a fully verified file-level provenance or that BSD-2-Clause alone settles its data rights. The project does not copy the trie into its own source tree.
 
 ### What is still not fully reproducible
 
-The upstream tree no longer contains the complete trie serialization/build script. The historical dictionary preprocessor is recoverable from Git history, but the exact encoder and a pinned OpenCC version needed to reproduce the current `trie.txt` byte-for-byte are absent. A source file lineage is now established, but a complete reproducible build chain is **PARTIAL**, not DONE_VERIFIED. A maintainer/upstream confirmation or independently reconstructed encoder plus exact hash reproduction is still required before claiming full provenance.
+The upstream tree no longer contains the complete trie serialization/build script. The historical dictionary preprocessor is recoverable from Git history, but the exact encoder, a pinned OpenCC version, and the input snapshots for later dictionary updates are absent. The current `trie.txt` was modified after the initial trie replacement, so the initial Rime source pin cannot by itself establish the provenance of the final blob. A complete reproducible build chain is **PARTIAL**, not DONE_VERIFIED. Upstream maintainer confirmation or an independently reconstructed, source-backed build that reproduces the exact current hash is still required before claiming full provenance.
 
 ### Runtime selection and limits
 
@@ -501,9 +501,9 @@ No Words.hk, WenetSpeech-Yue, CantoMap, CC-Canto or unlicensed dictionary files 
 
 ## Historical license transition and reproducibility caveat — 2026-12-18
 
-At pre-trie parent `2e6544cbe387c91f6badfc05a095354d06058bfe`, the ToJyutping repository's own `LICENSE` was CC BY 4.0. Trie replacement commit `ed3630e9c1f62bd19f6bb38bdb52e9d92d3fadc1` changed the repository license to BSD-2-Clause while replacing the readable dictionary with generated trie data and deleting the preprocessing script. This does not erase the pinned Rime source dictionary's CC BY 4.0 terms. The historical preprocessor also invokes `OpenCC('t2s')`; OpenCC is Apache-2.0, but the exact historical Python distribution/version was not pinned. Preserve Rime/OpenCC attribution and keep data licensing separate from code licensing.
+At pre-trie parent `2e6544cbe387c91f6badfc05a095354d06058bfe`, the ToJyutping repository's own `LICENSE` was CC BY 4.0. Trie replacement commit `ed3630e9c1f62bd19f6bb38bdb52e9d92d3fadc1` changed the repository license to BSD-2-Clause while replacing the readable dictionary with generated trie data and deleting the preprocessing script. This does not erase the pinned Rime source dictionary's CC BY 4.0 terms. The historical preprocessor invokes `OpenCC('t2s')`; OpenCC is Apache-2.0, but the exact historical Python distribution/version was not pinned. Later commits `448624d6092d4573e0b8d252152d550727e56441` and `9b1a4a1977286228f5ebdae595fed656b0b7ee20` then modified the trie data again without committing source inputs or a generator. Preserve attribution for the known Rime/OpenCC derivation, but do not infer that it fully describes the current trie; keep data licensing separate from code licensing.
 
-The current Python and JavaScript upstream source trees expose the same trie blob `2f72975ced950786bf97e5edaea5f6f49379fefb`; the exact encoder needed to regenerate it is absent. The project pins the browser npm tarball integrity and Python package version but does not redistribute or modify the trie. This is a traced source lineage, not a byte-reproducible source build.
+The current Python and JavaScript upstream source trees expose the same trie blob `2f72975ced950786bf97e5edaea5f6f49379fefb`; the exact encoder and later update inputs needed to regenerate it are absent. The project pins the browser npm tarball integrity and Python package version but does not redistribute or modify the trie. This is partial historical source tracing, not a byte-reproducible source build.
 
 
 ## Candidate-selection and segmentation evidence — 2026-12-18
@@ -523,3 +523,14 @@ Sources: [PyCantonese character-to-Jyutping](https://docs.pycantonese.org/stable
 ## Six-fixture differential smoke observation — 2026-12-18
 
 The latest captured NOT_GOLD artifact contains 25 character-aligned reading rows across six curated strings. ToJyutping JavaScript 3.1.1 and Python 3.2.0 agree on all 25 rows. Flattening PyCantonese 5.0.0's word-segmented readings to the same character sequence gives 24/25 reading agreement with ToJyutping; the sole difference is `分` in `上堂終於講到分數` (`fan1` selected by ToJyutping, `fan6` returned by PyCantonese). This is a tiny curated differential smoke sample, not a representative test set, not independent gold, and not an accuracy estimate. The discrepancy is retained as an ambiguity probe rather than resolved by choosing one engine.
+
+## Current-trie provenance re-audit — 2026-12-18
+
+A second pass over the upstream Git history narrows the earlier lineage statement:
+
+- The exact pre-trie preprocess.py at parent 2e6544cbe387c91f6badfc05a095354d06058bfe is blob 0d5a7e417b783c1f1b1120d9a078ad8cb0105cee. It references Rime commit 5b6d334, performs frequency selection (default 0.07; equal-frequency tie favors tone 2), and applies OpenCC t2s.
+- The initial trie replacement is commit ed3630e9c1f62bd19f6bb38bdb52e9d92d3fadc1. The current trie.txt was later modified in commit 448624d6092d4573e0b8d252152d550727e56441 (2024-08-16; trie blob 38b00205c6034f57f00c255ffeacae99280c16f5) and again in 9b1a4a1977286228f5ebdae595fed656b0b7ee20 (2024-09-24; current trie blob 2f72975ced950786bf97e5edaea5f6f49379fefb). Both are dictionary-update commits; neither supplies the corresponding input snapshot or generator.
+- The separate upstream legacy branch has a different preprocessor revision (blob f4fc48bf86dfdb65f2357ac5f304ed59e019330a) referencing Rime commit 8b65e0f9428398ac32f1d8de3c966ecfe6c8db0d. It is not the direct-parent script for the trie replacement and must not be conflated with the 5b6d334 source path.
+- The current Python and JavaScript distributions expose the same trie blob, but identical blob contents do not establish the provenance of the data inside it. The code license remains BSD-2-Clause; the complete current-trie data license/source inventory remains unresolved.
+
+**Decision:** YUE-011 stays **PARTIAL**. Do not redistribute or independently repackage the trie. To close it, obtain upstream file-level source snapshots and the exact generator/OpenCC version, or reconstruct the complete build and reproduce current blob 2f72975 byte-for-byte with all source licenses documented.

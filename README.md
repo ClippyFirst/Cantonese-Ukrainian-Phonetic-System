@@ -2,7 +2,7 @@
 
 **Гонконгська кантонська вимова → LSHK Jyutping → IPA → українська практична транскрипція.**
 
-**Статус: experimental Cantonese text converter is implemented; not release-ready.** The original home page remains the inherited Mandarin converter. A separate Cantonese page at [`cantonese.html`](./cantonese.html) now converts text through contextual ToJyutping → project IPA adapter → Ukrainian proposal. It is a research prototype with unresolved data reproducibility, IPA gold, segmentation and expert-validation gates.
+**Статус: experimental Cantonese text converter is implemented; not release-ready.** The original home page remains the inherited Mandarin converter. A separate Cantonese page at [`cantonese.html`](./cantonese.html) now converts text through ToJyutping primary/candidate readings → project IPA adapter → Ukrainian proposal. It is a research prototype with unresolved data reproducibility, IPA gold, segmentation and expert-validation gates.
 
 ## Product target
 
@@ -34,7 +34,7 @@ Open [`Кантонський конвертер`](./cantonese.html). The browse
 - IPA: repository-owned Jyutping parser and broad IPA adapter, with lexical tone retained in the IPA output.
 - Ukrainian: repository-owned IPA-keyed proposal; rows remain `PROPOSED` or `REVIEW_REQUIRED` and unsupported IPA abstains.
 - Text output currently spaces syllables and preserves source punctuation; it does not claim validated lexical word segmentation.
-- ToJyutping's historical trie lineage is traced to a pinned Rime dictionary source and OpenCC variant conversion, but its exact serializer/build recipe is missing upstream. See the source research and third-party notices.
+- The pre-trie ToJyutping preprocessing path is traced to a pinned Rime dictionary and OpenCC conversion, but later upstream commits changed the shipped trie without publishing matching source snapshots or a builder. Complete current-trie provenance and byte-for-byte reproducibility remain unresolved. See the source research and third-party notices.
 - IPA benchmark protocol and dataset assessment: [`research/cantonese-ipa-benchmark/`](./research/cantonese-ipa-benchmark/README.md). No independent IPA gold records have been admitted.
 
 ## Required engineering sequence
@@ -67,7 +67,7 @@ These commands currently exercise the inherited Mandarin implementation. They do
 
 ## Release status
 
-**Not release-ready; an experimental end-to-end text path now exists.** Remaining gates include byte-for-byte ToJyutping trie rebuild, pinned compatible JS/Python engine parity, independent IPA gold data, word segmentation review, Ukrainian vowel/rime/aspiration/velar-nasal decisions, and specialist/native-reader validation.
+**Not release-ready; an experimental end-to-end text path now exists.** Remaining gates include complete current-trie source provenance and reproducible rebuild, broader JS/Python engine parity, independent IPA gold data, licensed word segmentation and prosody, Ukrainian vowel/rime/aspiration/velar-nasal decisions, and specialist/native-reader validation.
 
 
 ## Independent Cantonese → IPA benchmark research

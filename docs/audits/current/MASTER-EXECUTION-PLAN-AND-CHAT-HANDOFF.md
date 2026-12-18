@@ -1055,3 +1055,27 @@ Final tested implementation HEAD: `02695075516ba57c08efcc5350a885a642b2c9a7`. Qu
 | YUE-018 | Merge/release/deployment | DEFERRED | PR #1 remains Draft; linguistic, licensing and product acceptance gates are not satisfied. |
 
 **Final readiness:** partial, engineering-verified research prototype; not release-ready. No accuracy, independent gold, full word segmentation, expert-validated Ukrainian spelling, or complete trie rebuild is claimed. No merge, release, deployment, corpus import or third-party trie redistribution occurred.
+
+## Exact-head continuation closeout — 2026-12-18
+
+- Verified code/documentation starting HEAD: fe29ee5ff34b341085b353937dc9985b0d222d00; active branch: chore/mirror-chinese-base-2026-12-17; base main: afb3501b9a07be1418713617a8c8b1a1512a37ee. The PR branch is 243 commits ahead and 0 behind main.
+- Exact-head Quality CI [run #181](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50289369272): **success, all 5 jobs** on fe29ee5ff34b341085b353937dc9985b0d222d00. The verify job completed dependency installation, deterministic generated-data checks, clean wheel/sdist builds and installs, Python tests, corpus/benchmark validators, JS tests, Cantonese IPA/rime/Ukrainian/text tests, production build, benchmark, release checks and browser regressions. Python 3.10, 3.11, 3.12 and 3.13 each report **32 passed**; browser regressions report **67 passed, 1 skipped**.
+- Exact-head G2P smoke [run #84](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50289369265): **success** on the same SHA. This is still six fixed NOT_GOLD fixtures / 25 aligned character rows, not an accuracy benchmark.
+- PR #1 remains open Draft and unmerged. It is the only open/recent PR found; no review comments were present. The preserved feat/cantonese-end-to-end-benchmark-2026-12-18 and research/gold-corpus-leakage-groups-2026-12-18 branches remain ancestors of the active PR branch (30 and 86 commits behind it respectively); neither was deleted or rewritten.
+- The latest source-history re-audit found two post-replacement upstream trie-data updates (2024-08-16 and 2024-09-24) with no source snapshots or generator. This strengthens the reason to keep YUE-011 PARTIAL and not redistribute the trie.
+- No local test run is claimed; GitHub Actions is the available authoritative verification. This continuation changes documentation/provenance statements only; no runtime code or data were modified.
+
+### Reconciled Cantonese task ledger
+
+| ID | Work item | Status | Remaining acceptance |
+|---|---|---|---|
+| YUE-011 | ToJyutping source-data lineage and reproducible build | PARTIAL | Initial pre-trie Rime/OpenCC pipeline is traced; later trie-data updates lack source snapshots and generator. Need current trie source inventory, exact build inputs/encoder/OpenCC version, byte-identical rebuild, and file-level license review. |
+| YUE-012 | Experimental browser/Python Han → Jyutping candidates → IPA → Ukrainian path | DONE_VERIFIED (experimental scope) | Runtime, source spans, candidates, IPA-first adaptation, uncertainty and abstention are implemented and CI-tested. Primary reading is not adjudicated; lexical word segmentation/prosody is not claimed. |
+| YUE-013 | IPA benchmark protocol/scorer | DONE_VERIFIED (protocol only) | Validator, adjudication/leakage gates, segmental PER, exact syllable accuracy, tone accuracy, coverage and malformed-input guards are tested. Gold corpus remains empty; no IPA accuracy score exists. |
+| YUE-014 | Ukrainian practical spelling | PARTIAL | IPA-first runtime is wired; independent Cantonese phonetics/Ukrainian orthography review and native-reader evaluation are still required. |
+| YUE-015 | JS/Python ToJyutping parity | DONE_VERIFIED (six NOT_GOLD smoke fixtures only) | 25 aligned rows match in the fixed smoke artifact; full dictionary/corpus parity is not established. JS 3.1.1 and Python 3.2.0 are separate release lines. |
+| YUE-016 | Lexical word segmentation and sentence prosody | BLOCKED | No rights-cleared dual-runtime-compatible segmenter is selected. Acceptance requires word offsets, data/model provenance, JS/Python parity, and separately evidenced tone-sandhi/prosody behavior. |
+| YUE-017 | Independent IPA gold and accuracy benchmark | BLOCKED | Requires rights-cleared speech/text, two qualified independent annotators, adjudication, explicit IPA convention, and leakage-safe speaker/session/source splits. |
+| YUE-018 | Merge/release/deployment | DEFERRED | PR #1 remains Draft; linguistic, data-rights and product acceptance gates are not met. |
+
+**Readiness:** partial, engineering-verified research prototype; not release-ready. The green CI establishes software/build/test integrity and limited smoke parity, not independent pronunciation accuracy, complete trie provenance, lexical segmentation, expert-validated Ukrainian spelling, or legal clearance for third-party data.
