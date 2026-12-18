@@ -70,11 +70,14 @@ test('keyboard users can reach the input and open contextual system help', async
   const input = page.getByRole('textbox', { name: 'Введіть китайський текст' });
   const methodologyLink = page.getByRole('link', { name: /Методики/u });
   const brandLink = page.getByRole('link', { name: 'На головну сторінку' });
-  const converterLink = page.getByRole('link', { name: 'Конвертер' });
+  const cantoneseLink = page.getByRole('link', { name: 'Кантонська' });
+  const mandarinLink = page.getByRole('link', { name: 'Мандаринська' });
   await page.keyboard.press('Tab');
   await expect(brandLink).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(converterLink).toBeFocused();
+  await expect(cantoneseLink).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(mandarinLink).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(methodologyLink).toBeFocused();
   await page.keyboard.press('Tab');
