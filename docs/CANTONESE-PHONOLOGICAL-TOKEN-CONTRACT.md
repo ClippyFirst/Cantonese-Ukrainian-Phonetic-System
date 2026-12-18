@@ -173,3 +173,10 @@ The experimental browser page `cantonese.html` and Python API `cantonese_ukraini
 `Han text → ToJyutping contextual candidate trie → per-syllable Jyutping parse → typed broad IPA (segmental IPA + lexical tone/contour) → IPA-keyed Ukrainian proposal`.
 
 The text layer preserves Unicode code-point and UTF-16 source spans, candidate lists, multiple syllables assigned to one character, punctuation and unknown source characters. Unsupported Jyutping/IPA is surfaced rather than guessed. Tone is carried separately (`lexicalTones`, `toneContours`) and remains in IPA output; the Ukrainian proposal omits tone from orthographic output. Current rendering spaces syllables; it does not claim lexical word segmentation. Browser and Python engine package versions differ; shared fixture parity is not complete corpus parity.
+
+
+## Text adapter conformance status — 2026-12-18
+
+The current ToJyutping-backed text adapter is **not yet conformant** with the full adapter contract above: it supplies per-code-point reading rows and exact character spans, but it does not supply validated lexical word segments or word-level offsets. It chooses the engine-primary reading and preserves alternative candidates; that primary selection is not adjudicated. A six-fixture NOT_GOLD smoke run showed JS 3.1.1 and Python 3.2.0 parity on those fixtures only. It does not establish complete dictionary or corpus parity.
+
+The product API reports this explicitly through `selectionPolicy` and `segmentation`; the browser UI shows the same policy. Do not silently promote the current per-character token stream to a word-segmented phonological representation. A future segmenter must return word spans, preserve character/syllable alignment, have source and training-data provenance, and pass a dual-runtime parity gate. Phrase-level tone sandhi/prosody remains outside the current implementation.
