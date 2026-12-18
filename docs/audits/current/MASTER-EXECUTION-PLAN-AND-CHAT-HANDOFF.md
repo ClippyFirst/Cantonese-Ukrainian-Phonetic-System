@@ -803,3 +803,20 @@ The Cantonese validator/code implementation commit is dbd5961f00fca641cf5b5e273d
 - The earlier Quality run 50245071263 on parent code commit 76e8 was cancelled by the newer push; it is not counted as a pass. The exact final-head run 50245307132 is the verification evidence.
 
 YUE-001 and YUE-002 are now DONE_VERIFIED. The remaining corpus, data-lineage, production-engine, Ukrainian expert-review and runtime-integration tasks retain their TODO/BLOCKED statuses. Green CI proves engineering checks, not linguistic accuracy or data rights.
+
+
+## Execution update — corpus schema contract correction (2026-12-18)
+
+**Task:** Align the gold-corpus JSON Schema with the actual corpus document contract.
+
+**Finding:** `gold-corpus-template.json` and `validate_gold_corpus.py` consume a corpus envelope (`schema_version`, `corpus_id`, optional `purpose`, `records`), but the JSON Schema root previously described a single record. The template therefore could not be validated against the advertised schema.
+
+**Implementation:** The schema now defines the corpus envelope and a `$defs/record` item schema. README, corpus gate, adaptation audit and chat handoff describe the structural-schema / semantic-validator boundary. A regression test checks the envelope and record reference. Cross-record leakage and independent annotator/adjudicator identity remain Python-validator responsibilities.
+
+**Ledger:**
+- Gold-corpus schema/document alignment: `PARTIAL` pending exact-head CI.
+- Schema contract regression test: `PARTIAL` pending exact-head CI.
+- Gold corpus contents: still zero records; no linguistic gold has been fabricated.
+- Independent SpiCE annotation, ToJyutping trie lineage, production G2P decision, Ukrainian specialist review and full text-converter integration: unchanged blockers/TODOs.
+
+**Verification:** No local clone is available in this environment. Run and inspect the repository Quality and Cantonese G2P smoke workflows on the exact final PR head before promoting these items to `DONE_VERIFIED`. Previous successful runs predate this correction and are not evidence for it.
