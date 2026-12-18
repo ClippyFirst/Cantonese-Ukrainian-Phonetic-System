@@ -46,4 +46,4 @@ await sizeDir(dist);
 if (totalBytes === 0) throw new Error('Release check failed: dist/ exists but is empty.');
 if (totalBytes > 2_000_000) throw new Error(`Static bundle exceeds 2 MB: ${totalBytes} bytes.`);
 
-console.log(JSON.stringify({ security: 'pass', requiredFiles: 'pass', htmlEntries: ['index.html', 'methodology.html', 'cantonese.html'], distBytes: totalBytes }, null, 2));
+console.log(JSON.stringify({ security: 'pass', requiredFiles: 'pass', htmlEntries: ['index.html', 'cantonese.html', 'cantonese-methodology.html'], distBytes: totalBytes }, null, 2));
