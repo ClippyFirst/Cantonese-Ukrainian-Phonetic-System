@@ -1,40 +1,39 @@
-# Release checklist
+# Cantonese release checklist
 
-Поточний статус продукту: **public beta / research preview**. Цей список визначає умови наступного релізного рішення; минулі CI результати — історичні докази, а не гарантія стану нового commit.
+**Current classification: engineering-verified research prototype; not a validated transcription release.**
 
-## Автоматизовані гейти
+## Product identity and packaging
 
-- [ ] Чисте встановлення з committed lockfile: npm ci.
-- [ ] npm run validate:data успішний.
-- [ ] npm test успішний.
-- [ ] npm run build успішний і генерує карту лише з CSV.
-- [ ] git diff --exit-code -- src/generated/transcription-map.js успішний після build.
-- [ ] npm run check:release успішний.
-- [ ] npm run benchmark виконаний, результат прив'язаний до SHA.
-- [ ] npm run test:browser успішний на всіх налаштованих browser projects.
-- [ ] GitHub Actions Quality run зелений на точному кандидатові релізу.
-- [ ] GitHub Pages deployment, якщо публікується, відповідає тому самому SHA.
+- [x] Default browser route is Hong Kong Cantonese.
+- [x] Public Cantonese navigation and methodology explain Jyutping → IPA → Ukrainian.
+- [x] Cantonese browser runtime is isolated from Mandarin/Pinyin modules.
+- [x] Production Vite entries are Cantonese only; release check rejects legacy Mandarin pages in dist/.
+- [x] Pinyin packages are development-only and are not production runtime dependencies.
+- [x] Python distribution/API/CLI identify Cantonese as the primary engine; Pypinyin is an optional legacy extra.
+- [ ] Manual production visual QA on the exact deployed SHA.
 
-## Дані, дослідження й документація
+## Engineering gates
 
-- [ ] CSV має валідну структуру; пропуски й edge keys переглянуті за джерелами, а не заповнені припущеннями.
-- [ ] Джерела, походження даних і права на повторне використання перевірені для кожного стороннього набору/файлу.
-- [ ] README, методологія, user guide, architecture, QA plan та checklist описують однакову фактичну поведінку.
-- [ ] IPA-конвенція має надійні джерела; широке IPA не називається вузькою акустичною транскрипцією.
-- [ ] Відсутні твердження, що green tests доводять лінгвістичну істинність.
+- [ ] npm ci and Python clean wheel/sdist install on exact candidate SHA.
+- [ ] Third-party notice/license validator.
+- [ ] Deterministic generated-data checks.
+- [ ] JavaScript unit/integration and Cantonese-specific adapter tests.
+- [ ] Python Cantonese tests and cross-runtime parity tests.
+- [ ] Browser regression, keyboard/accessibility, responsive and large-text checks.
+- [ ] Production build, bundle-content check and release security check.
+- [ ] Benchmark execution and artifact review.
 
-## Ручні перевірки
+Mark these checked only when the exact current commit has successful workflow evidence; see the handoff.
 
-- [ ] Homepage і methodology перевірені в реальному браузері: 320/360/390/430/1280 CSS px.
-- [ ] Keyboard-only/focus, screen-reader basics, clipboard, приклад/очищення, script selection, незалежні tone toggles та speech output перевірені.
-- [ ] Невизначеність/помилки, довгий mixed-script текст, console errors і горизонтальний overflow перевірені.
-- [ ] Screenshot evidence і відомі обмеження додані до QA record.
+## Linguistic and data acceptance blockers
 
-## Release metadata та права
+- [ ] Complete current ToJyutping trie source inventory and byte-identical reproducible rebuild.
+- [ ] Full-dictionary JS/Python parity beyond the limited NOT_GOLD smoke fixtures.
+- [ ] Rights-cleared Cantonese speech/text corpus, two independent qualified IPA annotators, adjudication and leakage-safe split.
+- [ ] Specialist review of the broad IPA convention and disputed phonological classes.
+- [ ] Independent Cantonese phonetic and Ukrainian orthographic review of every proposed mapping class.
+- [ ] Ukrainian native-reader evaluation.
+- [ ] Licensed lexical segmenter evaluation with source-offset parity and measured browser payload.
+- [ ] Separate evidence for tone sandhi and sentence prosody.
 
-- [ ] Авторство, версія й citation metadata підтверджені, а не вгадані.
-- [ ] Ліцензія коду чітко відділена від ліцензій сторонніх даних і цитованих матеріалів.
-- [ ] Release notes описують scope та обмеження; тег/DOI вказуються лише після фактичного створення.
-- [ ] Повторне збирання з чистого checkout відтворює generated map і production build.
-
-Застереження: release checker забороняє певні мережеві, evaluation та unsafe-HTML примітиви в application source як вузький захист для статичного MVP; це не універсальна оцінка безпеки всіх API.
+No release accuracy score or validated-standard claim is allowed before the corresponding evidence exists.
