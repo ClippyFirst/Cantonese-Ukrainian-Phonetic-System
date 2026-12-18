@@ -55,7 +55,7 @@ async function sizeDir(dir) {
     if (entry.isDirectory()) await sizeDir(full);
     else {
       totalBytes += (await fs.stat(full)).size;
-      if (/\.(html|js|css)$/u.test(entry.name)) productionText.push(await fs.readFile(full, 'utf8'));
+      if (/\.(html|js|css)$/u.test(entry.name)) productionText.push({ path: path.relative(dist, full), content: await fs.readFile(full, 'utf8') });
     }
   }
 }
@@ -63,6 +63,7 @@ await sizeDir(dist);
 if (totalBytes === 0) throw new Error('Release check failed: dist/ exists but is empty.');
 if (totalBytes > 2_000_000) throw new Error(`Static bundle exceeds 2 MB: ${totalBytes} bytes.`);
 const legacyRuntime = /pinyin-pro|pypinyin|Hanyu Pinyin|\bzhua\b|Кірносова|Кірносова—Цісар|НАНУ/u;
-if (legacyRuntime.test(productionText.join('\n'))) throw new Error('Release check failed: production bundle contains inherited Mandarin/Pinyin runtime or mapping content.');
+const legacyMatch = productionText.map(file => ({ path: file.path, match: file.content.match(legacyRuntime) })).find(file => file.match);
+if (legacyMatch) throw new Error(`Release check failed: legacy Mandarin/Pinyin content ${legacyMatch.match[0]} found in ${legacyMatch.path}.`);
 
 console.log(JSON.stringify({ security: 'pass', requiredFiles: 'pass', htmlEntries: ['index.html', 'cantonese.html', 'cantonese-methodology.html'], distBytes: totalBytes }, null, 2));
