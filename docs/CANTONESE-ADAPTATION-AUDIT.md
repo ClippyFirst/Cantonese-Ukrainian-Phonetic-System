@@ -399,3 +399,28 @@ The JavaScript and Python adapter suites now iterate over all 2,336 forms in the
 - [Cantonese G2P smoke #54](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50266001090): **success**.
 - The branch remains `chore/mirror-chinese-base-2026-12-17`; PR #1 remains open Draft and unmerged. No merge, release, deployment, dataset import or licensing change was made.
 - Remaining acceptance blockers: independently annotated Cantonese gold corpus and expert review; contextual Han-text G2P with segmentation/source spans; verified full ToJyutping trie provenance; Ukrainian expert/native-reader validation. These are not satisfied by inventory parser coverage.
+
+
+
+## Exhaustive LSHK Jyutping inventory parser coverage — 2026-12-18
+
+The JavaScript and Python adapter test suites now iterate over every one of the 2,336 existing forms in the pinned LSHK character-table inventory. Each form is checked for normalization, the expected LSHK attestation status, a supported typed tone contour, a non-empty segmental IPA value and consistent IPA serialization. This is exhaustive structural/parser regression coverage for the inventory snapshot; it is not independent phonetic annotation, a claim that every character has one context-free reading, or validation of the proposed Ukrainian spelling.
+
+- YUE-010 — exhaustive parser coverage for all 2,336 LSHK-attested forms: **DONE_VERIFIED**.
+- Exact tested code HEAD: `88616c1685e93b530eef0a07e60b3c3f447a3e65`.
+- [Quality workflow #151](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50266001397): **success, 5/5 jobs**. The verify job passed generated-data determinism, clean wheel/sdist checks, Python and JavaScript suites, corpus protocol, all 2,336 Jyutping/IPA parser cases, the LSHK rime/IPA matrix, the IPA-first Ukrainian syllable adapter, benchmark/acoustic validators, production build, conversion benchmark, release constraints and browser regression tests. Python package jobs passed on 3.10, 3.11, 3.12 and 3.13.
+- [Cantonese G2P smoke #54](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50266001090): **success**.
+- Current branch head at this audit refresh: `5462de29d1eee455826f077f5c4d6f30cdac9184`; PR #1 is open Draft, 201 commits ahead and 0 behind `main`. A subsequent documentation-only audit update requires its own exact-head CI check.
+
+### Remaining acceptance gates
+
+| Work item | Status | Acceptance evidence still required |
+|---|---|---|
+| Independent Cantonese gold corpus | TODO | Rights-cleared, context-preserving subset; two independent qualified audio annotations; documented adjudication; explicit IPA convention; participant/session/source-lineage split isolation. |
+| Complete ToJyutping trie provenance | BLOCKED | Upstream file-level source inventory, reproducible build recipe and applicable third-party data obligations. The repository BSD-2-Clause notice alone does not establish data rights. |
+| Contextual Han-to-Jyutping G2P and production selection | TODO | Independent held-out gold; measured segmentation, exact-match, candidate recall, tone/coda, coverage, abstention and latency; no selection based on six NOT_GOLD smoke fixtures. |
+| Full browser/Python Cantonese text conversion | TODO | Accepted contextual G2P, segmentation, source-span preservation, sentence-level IPA-first conversion, UI integration and cross-runtime/browser parity. The inherited application runtime remains Mandarin-specific. |
+| Ukrainian practical transcription validation | BLOCKED | Independent Cantonese phonetics and Ukrainian orthography review plus native-reader evaluation; aspiration and several vowel/rime conventions remain review-required. |
+| Merge, release and deployment | DEFERRED | Keep PR #1 Draft until data-rights, linguistic, product-integration and review gates are met. |
+
+**Readiness decision:** engineering-verified partial research prototype only. The successful CI establishes reproducible package/build/test integrity and adapter consistency; it does not establish contextual Cantonese text conversion, pronunciation accuracy, independent gold, redistribution rights for the trie, or acceptance of the Ukrainian orthography. No audio/corpus data were imported, no third-party trie was redistributed, and no merge, release or deployment was performed.
