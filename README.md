@@ -22,6 +22,7 @@ A standalone experimental LSHK Jyutping syllable parser and broad IPA adapter no
 - [Adaptation audit](./docs/CANTONESE-ADAPTATION-AUDIT.md)
 - [Cantonese engine/source research](./docs/CANTONESE-ENGINE-SOURCE-RESEARCH.md)
 - [Cantonese phonological token contract](./docs/CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md)
+- [Third-party licenses and attribution](./THIRD_PARTY_NOTICES.md)
 - [Ukrainian practical transcription proposal](./docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md)
 
 The Ukrainian proposal explicitly distinguishes /ts/ → ц from [tɕ]/[tʃ] → ч; /h/ from /x/ (proposed г vs х); /ŋ/ from /n/; and reserves дз, дж and ґ for source-backed /d͡z/, /d͡ʒ/ and /g/. Aspiration notation and several vowel/rime choices remain under review. Proposed mappings are not validated gold.
@@ -37,37 +38,42 @@ Open [`Кантонський конвертер`](./cantonese.html). The browse
 - The pre-trie ToJyutping preprocessing path is traced to a pinned Rime dictionary and OpenCC conversion, but later upstream commits changed the shipped trie without publishing matching source snapshots or a builder. Complete current-trie provenance and byte-for-byte reproducibility remain unresolved. See the source research and third-party notices.
 - IPA benchmark protocol and dataset assessment: [`research/cantonese-ipa-benchmark/`](./research/cantonese-ipa-benchmark/README.md). No independent IPA gold records have been admitted.
 
-## Required engineering sequence
+## Remaining acceptance gates
 
-1. Select and benchmark a contextual Cantonese Jyutping engine against source-backed held-out fixtures.
-2. Pin the exact LSHK inventory and all data sources with per-file provenance and licenses.
-3. Implement a typed Jyutping parser and a versioned Cantonese IPA adapter.
-4. Implement one separate Ukrainian mapping dataset, schema, validator and deterministic generator.
-5. Port browser and Python runtimes to the same contract; verify parity and abstention behavior.
-6. Obtain independent Cantonese phonetic and Ukrainian phonological/orthographic review.
+1. Reconstruct the complete source inventory and build recipe for the current upstream trie; pin source snapshots, encoder and historical OpenCC version, then attempt a byte-identical rebuild.
+2. Expand JS/Python parity beyond the six NOT_GOLD smoke fixtures and 25 aligned character rows; do not treat differential agreement as accuracy.
+3. Obtain rights-cleared Cantonese audio/transcripts, two independent qualified IPA annotators, adjudication and leakage-safe speaker/session/source splits; publish no accuracy score before this gate is met.
+4. Evaluate a licensed, browser-compatible lexical segmenter with source-offset parity and measured payload/load cost. Keep sentence prosody and tone sandhi as separate evidence-backed work.
+5. Obtain independent Cantonese phonetic, Ukrainian phonological/orthographic and native-reader review of the proposed Ukrainian output.
+6. Revisit release readiness only after the above linguistic, reproducibility and product acceptance gates have evidence.
 
 ## Inherited implementation (not Cantonese-capable)
 
-The mirrored browser and Python code still uses Mandarin-specific engines, Pinyin-keyed data and Mandarin Pinyin-to-IPA rules. Its CI success only validates the inherited Mandarin baseline and repository mechanics. It is not evidence of Cantonese correctness.
+The inherited Mandarin converter remains a separate product path and is not Cantonese-capable. The experimental Cantonese pipeline is separate and has its own browser/Python APIs and dedicated tests. Quality CI now exercises those Cantonese paths, adapters, data validators and browser behavior; a green run establishes engineering integrity, not independent pronunciation accuracy or linguistic acceptance.
 
 Do not run a production build and infer that the product is Cantonese-ready. Do not add Cantonese entries to the inherited Mandarin CSV.
 
 ## Development environment
 
-The inherited baseline expects Node.js >=22.12.0. Its original scripts include:
+The repository expects Node.js >=22.12.0. The current verification commands include:
 
 ~~~bash
 npm ci
 npm test
+npm run test:cantonese-ipa
+npm run test:cantonese-rimes
+npm run test:cantonese-ukrainian
+npm run test:cantonese-text
+npm run validate:third-party-notices
 npm run build
 npm run check:release
 ~~~
 
-These commands currently exercise the inherited Mandarin implementation. They do not validate the Cantonese research target until the runtime and test fixtures are replaced.
+Quality CI also runs Python 3.10–3.13, benchmark/corpus guards and browser regressions. These tests validate the implemented software contract; they do not replace independent IPA gold, expert review or a pronunciation accuracy benchmark.
 
 ## Release status
 
-**Not release-ready; an experimental end-to-end text path now exists.** Remaining gates include complete current-trie source provenance and reproducible rebuild, broader JS/Python engine parity, independent IPA gold data, licensed word segmentation and prosody, Ukrainian vowel/rime/aspiration/velar-nasal decisions, and specialist/native-reader validation.
+**Not release-ready; an experimental end-to-end text path now exists.** The identified ToJyutping package is BSD-2-Clause; known Rime-derived source data is CC BY 4.0, and the historical OpenCC transformation is Apache-2.0. Required notices are recorded in `THIRD_PARTY_NOTICES.md` and shipped in the site bundle. Remaining gates are exact current-trie provenance/reproducibility, broader JS/Python parity, independent IPA gold, validated segmentation/prosody, and specialist/native-reader approval of Ukrainian mappings.
 
 
 ## Independent Cantonese → IPA benchmark research
