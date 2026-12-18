@@ -23,3 +23,10 @@ test('Cantonese page preserves punctuation and can clear input', async ({ page }
   await expect(input).toHaveValue('');
   await expect(page.locator('#cantonese-results')).toBeHidden();
 });
+
+test('Cantonese page has no horizontal overflow at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('/cantonese.html');
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(320);
+});
