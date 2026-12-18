@@ -35,6 +35,14 @@ await fs.access(dist);
 for (const page of ['index.html', 'cantonese.html', 'cantonese-methodology.html']) {
   await fs.access(path.join(dist, page));
 }
+for (const legacyPage of ['mandarin.html', 'methodology.html']) {
+  try {
+    await fs.access(path.join(dist, legacyPage));
+    throw new Error(`Release check failed: legacy Mandarin page ${legacyPage} must not be shipped in the Cantonese production site.`);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
 async function sizeDir(dir) {
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
