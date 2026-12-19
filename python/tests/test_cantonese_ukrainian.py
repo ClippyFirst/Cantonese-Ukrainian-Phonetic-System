@@ -58,7 +58,7 @@ def test_syllabic_nasal_and_aspiration_review_status():
     assert transcribe_ipa_syllable(onset_ipa="tsʰ", rime_ipa="aː")["status"] == "REVIEW_REQUIRED"
 
     # Ukrainian orthographic layer: /j/ + vowel at a syllable onset uses я/є/ї/ю.
-    for rime_ipa, expected in [("aː", "я"), ("ɐ", "я"), ("ɛ", "є"), ("i", "ї"), ("u", "ю")]:
+    for rime_ipa, expected in [("aː", "я"), ("ɐ", "я"), ("ɛ", "є"), ("e", "є"), ("œ", "є"), ("i", "ї"), ("y", "ї"), ("u", "ю")]:
         result = transcribe_ipa_syllable(onset_ipa="j", rime_ipa=rime_ipa)
         assert result["output"] == expected
         assert result["orthographyRule"] == "syllable-initial-j-plus-vowel"
