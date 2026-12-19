@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none';">
-  <meta name="description" content="Експериментальний конвертер гонконгської кантонської: Jyutping, IPA та українська практична транскрипція.">
+  <meta name="description" content="Конвертер вимови гонконгської кантонської: Jyutping, широка IPA-транскрипція та експериментальний український запис. Не перекладає зміст тексту.">
   <meta name="theme-color" content="#f2f0e8">
-  <title>Кантонська → IPA → українська</title>
+  <title>Гонконгська кантонська → Jyutping → IPA → українська</title>
   <link rel="stylesheet" href="./src/styles/main.css">
   <link rel="stylesheet" href="./src/styles/redesign.css">
   <link rel="stylesheet" href="./src/styles/cantonese.css">
@@ -21,7 +21,8 @@
         </a>
         <nav class="site-nav" aria-label="Основна навігація">
           <a href="./index.html" aria-current="page">Конвертер</a>
-          <a href="./cantonese-methodology.html">Методика</a>
+          <a href="./cantonese-methodology.html">Як це працює</a>
+          <a href="./cantonese-guide.html">Посібник</a>
           <a href="https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/blob/main/docs/CANTONESE-ADAPTATION-AUDIT.md">Дослідження</a>
         </nav>
       </div>
@@ -29,7 +30,7 @@
         <div class="hero-copy">
           <p class="eyebrow">Гонконгська кантонська · для українців</p>
           <h1>Кантонська вимова — <em>українською.</em></h1>
-          <p class="subtitle">Введи або встав кантонський текст. Конвертер покаже запис Jyutping, широку IPA-транскрипцію та експериментальний запис українськими літерами.</p>
+          <p class="subtitle">Введіть або вставте текст гонконгською кантонською. Конвертер покаже запис Jyutping, широку IPA-транскрипцію та експериментальний запис українськими літерами. Це транскрипція вимови, а не переклад значення. Текст обробляється локально у вашому браузері.</p>
         </div>
       </div>
     </header>
@@ -59,7 +60,7 @@
       </div>
       <article class="result-card">
         <div class="result-meta">
-          <div><h3>LSHK Jyutping</h3><p>Латинський запис складів і тонів за схемою LSHK</p></div>
+          <div><h3>LSHK Jyutping</h3><p>Романізація складів і тонів за схемою LSHK; це не IPA</p></div>
           <button class="copy-button" data-cantonese-copy="#cantonese-jyutping" type="button">Копіювати</button>
         </div>
         <p id="cantonese-jyutping" class="result-value" lang="und"></p>
@@ -73,7 +74,7 @@
       </article>
       <article class="result-card">
         <div class="result-meta">
-          <div><h3>Українська практична транскрипція</h3><p>Експериментальний запис кантонської вимови українськими літерами</p></div>
+          <div><h3>Українська практична транскрипція</h3><p>Експериментальне наближення вимови засобами української графіки</p></div>
           <button class="copy-button" data-cantonese-copy="#cantonese-ukrainian" type="button">Копіювати</button>
         </div>
         <p id="cantonese-ukrainian" class="result-value" lang="uk"></p>
@@ -86,6 +87,7 @@
       </div>
       <details class="cantonese-details">
         <summary>Технічний розбір кожного символу</summary>
+        <p>Статус у таблиці показує стан опрацювання відповідника в проєкті. Це не оцінка ймовірності правильності читання. Альтернативи — кандидати рушія, а не незалежно підтверджені варіанти.</p>
         <div class="cantonese-table-wrap">
           <table>
             <thead><tr><th>Позиції в кодових точках</th><th>Позиції UTF-16</th><th>Символ</th><th>Jyutping</th><th>Альтернативні читання</th><th>IPA</th><th>Лексичний тон</th><th>Український запис</th><th>Статус</th></tr></thead>
@@ -102,7 +104,7 @@
 
     <footer class="site-footer" aria-label="Відомості про проєкт">
       <div><strong>Кантонська для українців</strong><span>Гонконгська кантонська · Jyutping → IPA → українська</span></div>
-      <div><a href="https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System">Репозиторій і дослідження</a><a href="./THIRD_PARTY_NOTICES.md">Ліцензії та атрибуція</a></div>
+      <div><a href="./cantonese-guide.html">Посібник користувача</a><a href="./cantonese-methodology.html">Як це працює</a><a href="https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System">Репозиторій і дослідження</a><a href="./THIRD_PARTY_NOTICES.md">Ліцензії та атрибуція</a></div>
     </footer>
   </main>
   <script type="module" src="./src/cantonese/text-ui.js"></script>
