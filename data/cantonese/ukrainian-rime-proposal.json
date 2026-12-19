@@ -336,9 +336,8 @@
       "ukrainian": "уй",
       "status": "REVIEW_REQUIRED",
       "neutralizes": [
-        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation.",
-        "Front roundedness is approximated; the preceding nucleus is retained in Ukrainian spelling.",
-        "Final rounded front component is approximated by й; native-reader evaluation remains required."
+        "The final rounded front vowel /y/ is approximated by й; reader evaluation is required.",
+        "The preceding nucleus is retained; the resulting diphthong spelling remains REVIEW_REQUIRED."
       ]
     },
     {
@@ -449,9 +448,8 @@
       "ukrainian": "ий",
       "status": "REVIEW_REQUIRED",
       "neutralizes": [
-        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation.",
-        "Front roundedness is approximated; the preceding nucleus is retained in Ukrainian spelling.",
-        "Final rounded front component is approximated by й; native-reader evaluation remains required."
+        "The final rounded front vowel /y/ is approximated by й; reader evaluation is required.",
+        "The preceding nucleus is retained; the resulting diphthong spelling remains REVIEW_REQUIRED."
       ]
     },
     {
@@ -543,9 +541,8 @@
       "ukrainian": "ой",
       "status": "REVIEW_REQUIRED",
       "neutralizes": [
-        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation.",
-        "Front roundedness is approximated; the preceding nucleus is retained in Ukrainian spelling.",
-        "Final rounded front component is approximated by й; native-reader evaluation remains required."
+        "The final rounded front vowel /y/ is approximated by й; reader evaluation is required.",
+        "The preceding nucleus is retained; the resulting diphthong spelling remains REVIEW_REQUIRED."
       ]
     },
     {
