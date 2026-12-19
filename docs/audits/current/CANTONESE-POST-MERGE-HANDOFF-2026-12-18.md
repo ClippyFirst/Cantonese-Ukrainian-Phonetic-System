@@ -223,3 +223,14 @@ PR #11 was merged into `main` as `722b3a40cb2ff5c1cdb56449ce46679063924df0`. The
 - Quality CI run `50492517412`: success, 5/5 jobs. Browser visual evidence artifact `17311911249`: screenshots at 320/360/390/430/1280 px for converter empty/results and methodology; inspected mobile and desktop captures.
 - PR #13 was merged; main is `c582c3fd44947560516fe148dd242790c2aa87dd`. Final Quality CI `50493014546`, GitHub Pages deployment `50493014525`, and research benchmark run `50493014556` all succeeded. Live converter returned HTTP 200 after deployment.
 - Remaining manual QA: physical devices and screen-reader sessions; these are not claimed as completed.
+
+
+## Public content and editorial pass — 2026-12-19
+
+A dedicated content pass follows the anti-AI-slop visual refinement. The project now has a reusable `.agents/skills/cantonese-content/SKILL.md` and a reference entry in `docs/THIRD_PARTY_SKILLS.md`.
+
+- Homepage copy now identifies the input and the three outputs without promotional filler.
+- Methodology copy explains Hong Kong Cantonese, Jyutping, broad IPA and Ukrainian practical transcription in reader-facing Ukrainian. It preserves the experimental status, lack of independently verified IPA reference corpus, syllable-vs-word segmentation limit and unmodeled tone sandhi.
+- README terminology now consistently calls the Ukrainian output experimental practical transcription.
+- Added copy/terminology regression tests; CI verification is pending at this handoff revision.
+- Scope is content and documentation only. No phonetic engine, IPA data or conversion behavior changed.

@@ -95,3 +95,16 @@ Physical-device testing and manual NVDA/VoiceOver/TalkBack sessions were not per
 - Live converter was fetched after deployment: HTTP 200; the deployed DOM contains the reduced hero structure, preserved input/result pipeline and methodology links.
 - Screenshot evidence artifact `17311911249` was inspected from the exact PR head, including mobile 320px converter empty/results and methodology, plus desktop results. Live Firecrawl screenshot URL was returned but not independently downloaded; live HTTP/DOM and exact-head CI screenshots are the evidence boundary.
 - No open pull requests remained at closeout.
+
+
+## Public content and editorial refinement — 2026-12-19
+
+**Status: implementation present; CI verification pending.**
+
+- Added `.agents/skills/cantonese-content/SKILL.md` as a project-authored guide for Ukrainian microcopy, terminology consistency and evidence-gated linguistic claims. It is listed in `docs/THIRD_PARTY_SKILLS.md`; no third-party skill files or runtime dependencies were copied.
+- Rewrote the homepage introduction and result labels to state the input and the three outputs directly. Removed promotional filler and replaced the internal-facing term “практична пропозиція” with “експериментальний запис” / “українська практична транскрипція”.
+- Rewrote the public methodology page around four reader questions: which variety is supported, what each processing stage does, what the output means, and what it cannot establish. Expanded IPA and tone-sandhi terminology in Ukrainian and replaced unexplained “IPA gold” with “еталонний корпус із незалежно перевіреними транскрипціями”.
+- Updated README descriptions to consistently call the Ukrainian output experimental practical transcription; retained technical statuses and research blockers.
+- Added `tests/cantonese-content.test.mjs` to guard public terminology and evidence-safe wording; updated the methodology page contract test.
+- No phonetic engine, IPA adapter, mappings, datasets or conversion behavior changed.
+- Verification status is pending until exact-branch Quality CI and browser tests complete. Do not infer content correctness from the presence of these tests alone.
