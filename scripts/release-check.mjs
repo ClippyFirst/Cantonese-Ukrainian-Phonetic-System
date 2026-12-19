@@ -6,9 +6,12 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const srcRoot = path.join(root, 'src');
 const packageJson = JSON.parse(await fs.readFile(path.join(root, 'package.json'), 'utf8'));
 if (!packageJson.dependencies?.['to-jyutping']) throw new Error('Release check failed: Cantonese ToJyutping runtime dependency is missing.');
-for (const legacyDependency of ['pinyin-pro', '@pinyin-pro/data']) {
-  if (packageJson.dependencies?.[legacyDependency]) throw new Error(`Release check failed: legacy Mandarin dependency ${legacyDependency} must not be a production dependency.`);
+for (const legacyDependency of ['pinyin-pro', '@pinyin-pro/data', 'pypinyin']) {
+  if (packageJson.dependencies?.[legacyDependency] || packageJson.devDependencies?.[legacyDependency]) {
+    throw new Error(`Release check failed: legacy Mandarin dependency ${legacyDependency} must not be installed by the Cantonese project.`);
+  }
 }
+
 const index = await fs.readFile(path.join(root, 'index.html'), 'utf8');
 const methodology = await fs.readFile(path.join(root, 'methodology.html'), 'utf8');
 const cantonese = await fs.readFile(path.join(root, 'cantonese.html'), 'utf8');

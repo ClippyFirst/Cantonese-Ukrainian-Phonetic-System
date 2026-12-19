@@ -38,6 +38,7 @@ test('Cantonese root, browser runtime, Vite and release checks are aligned', asy
   assert.match(index, /src\/cantonese\/text-ui\.js/u);
   assert.doesNotMatch(index, /Hanyu Pinyin|pinyin-pro|Кірносова/u);
   assert.deepEqual(packageJson.dependencies, { 'to-jyutping': '3.1.1' });
+  assert.ok(!Object.keys(packageJson.devDependencies ?? {}).some((name) => /pinyin|mandarin|pypinyin/iu.test(name)), 'Cantonese development dependencies must not install Mandarin engines or datasets');
   assert.match(vite, /cantoneseMethodology: 'cantonese-methodology\.html'/u);
   assert.match(releaseCheck, /cantonese-methodology\.html/u);
   assert.match(releaseCheck, /src\/cantonese\/text-converter\.js/u);
