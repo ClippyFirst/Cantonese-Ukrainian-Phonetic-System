@@ -41,7 +41,7 @@ for (const [onsetIpa, rimeIpa, expected] of consonants) {
 }
 
 for (const row of onsetProposal.rows) {
-  assert.equal(transcribeIpaSyllable({ onsetIpa: row.ipa, rimeIpa: "aː" }).output, row.ukrainian + "а", `Onset mapping mismatch for ${row.ipa}`);
+  assert.equal(transcribeIpaSyllable({ onsetIpa: row.ipa, rimeIpa: "aː" }).output, row.ipa === "j" ? "я" : row.ukrainian + "а", `Onset mapping mismatch for ${row.ipa}`);
 }
 
 const tone = transcribeIpaSyllable({ onsetIpa: "ts", rimeIpa: "aː", lexicalTone: 2 });
