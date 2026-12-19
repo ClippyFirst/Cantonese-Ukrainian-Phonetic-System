@@ -101,3 +101,16 @@ test('the converter uses a restrained workbench layout rather than decorative la
   expect(visual.buttonRadius).toBeLessThanOrEqual(6);
   expect(visual.resultCards.every((card) => card.shadow === 'none' && card.radius === '0px')).toBe(true);
 });
+
+
+test('mobile footer links and character count do not leave orphan separators or wrap metadata', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('.character-count')).toHaveCSS('white-space', 'nowrap');
+  const footerLinks = page.locator('.site-footer > div:last-child');
+  await expect(footerLinks).toHaveCSS('display', 'flex');
+  await expect(footerLinks).toHaveText(/Репозиторій і дослідженняЛіцензії та атрибуція/u);
+  await expect(footerLinks).not.toContainText('·');
+  await page.goto('/cantonese-methodology.html');
+  await expect(page.locator('.site-footer > div:last-child')).not.toContainText('·');
+});
