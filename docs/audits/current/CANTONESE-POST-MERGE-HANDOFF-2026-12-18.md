@@ -336,3 +336,16 @@ The project remains an engineering-verified research prototype, not a linguistic
 
 
 The related private [Ukrainian-Phonetic-Inventory PR #11](https://github.com/ClippyFirst/Ukrainian-Phonetic-Inventory/pull/11) was also inspected as a comparator. It remains open/Draft and its last reported CI attempt did not create job steps; it is not merged or CI-verified. Its proposed shared conventions (/h/→г as approximation, /x/→х, /ɡ/→ґ, /t͡s/→ц, /t͡ʃ/→ч, aspiration apostrophe) are consistent with several existing Cantonese project decisions, but they do not validate Cantonese-specific outputs or unresolved /ŋ/, rounded-vowel and labialization mappings. No changes were made to that separate repository.
+
+
+## Reader-first public content refinement — 2026-12-19
+
+- Dedicated branch: `content/reader-first-copy-clarity-2026-12-19`, based on main `5808256107a7e2ebb163dfe339550634e39029bb`.
+- PR #22: [content: clarify the Cantonese converter for first-time readers](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/pull/22).
+- Reused the existing `cantonese-content` and `anti-ai-slop` skills; no duplicate skill was created.
+- Added a first-party `cantonese-guide.html` page and registered it as a Vite multi-page build entry. The converter now links directly to it.
+- Clarified that the service transcribes pronunciation rather than translating meaning, that processing is local, and that Jyutping romanization, the selected broad IPA convention and Ukrainian practical transcription are separate layers.
+- Methodology/user guide now identify the project's PyCantonese 5.0.0 IPA convention without mislabelling it as an official LSHK IPA table.
+- No phonetic engine, mappings, datasets or conversion behavior changed.
+- At this handoff update, exact-head Quality CI, browser tests and Pages deployment remain pending. Do not mark the content work DONE_VERIFIED until those runs complete successfully.
+- Linguistic expert review and native-reader evaluation remain separate external blockers; this editorial pass does not change research-prototype status.
