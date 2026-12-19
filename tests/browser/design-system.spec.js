@@ -24,7 +24,7 @@ test('redesign color tokens preserve WCAG AA contrast for core text and action p
   const tokens = await page.evaluate(() => {
     const styles = getComputedStyle(document.documentElement);
     return Object.fromEntries(
-      ['--ink', '--muted', '--paper', '--accent', '--warning', '--warning-soft']
+      ['--ink', '--muted', '--paper', '--accent', '--jade', '--warning', '--warning-soft']
         .map((name) => [name, styles.getPropertyValue(name).trim()]),
     );
   });
@@ -33,7 +33,7 @@ test('redesign color tokens preserve WCAG AA contrast for core text and action p
     ['primary text on page', tokens['--ink'], tokens['--paper']],
     ['secondary text on page', tokens['--muted'], tokens['--paper']],
     ['accent label on page', tokens['--accent'], tokens['--paper']],
-    ['white text on accent action', '#ffffff', tokens['--accent']],
+    ['white text on primary action', '#ffffff', tokens['--jade']],
     ['warning text on warning surface', tokens['--warning'], tokens['--warning-soft']],
   ];
 
@@ -74,6 +74,7 @@ test('shared redesign tokens load on the methodology page without changing its c
 
   const styles = await page.evaluate(() => ({
     accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),
+    jade: getComputedStyle(document.documentElement).getPropertyValue('--jade').trim(),
     jade: getComputedStyle(document.documentElement).getPropertyValue('--jade').trim(),
     paper: getComputedStyle(document.documentElement).getPropertyValue('--paper').trim(),
     viewport: document.documentElement.clientWidth,
