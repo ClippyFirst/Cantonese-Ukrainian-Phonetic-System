@@ -279,3 +279,16 @@ A dedicated content pass follows the anti-AI-slop visual refinement. The project
 - The first PR CI run failed only because a newly written assertion expected different grammar for the word “сандхі”; corrected the assertion and reran the complete suite successfully. This was a test expectation defect, not a product defect.
 - Public content audit: [Cantonese content editorial audit](./CANTONESE-CONTENT-EDITORIAL-AUDIT-2026-12-19.md). The audit's guide, labels, README and skill-refinement tasks are DONE_VERIFIED.
 - Remaining linguistic validation (independent Cantonese IPA gold, specialist Ukrainian phonology/orthography review and native-reader evaluation) remains separate and BLOCKED/PARTIAL; editorial clarity does not validate the transcription itself.
+
+ 
+## Full public-surface editorial follow-up — 2026-12-19
+
+- Dedicated branch: `content/full-public-surface-editorial-pass-2026-12-19`, based on `2164197319aed62af1784f940ac5b7a7741a3e5a`.
+- The earlier content audit deferred legacy Mandarin pages. This follow-up closes that editorial scope item by visibly marking `mandarin.html` and `methodology.html` as archived Mandarin/Pǔtōnghuà material, adding `noindex,follow` metadata and directing readers to the active Cantonese converter. Their historical runtime and transcription data were not revalidated.
+- Added a user-facing README entry-point section (converter, guide, methodology, documentation index); corrected the documentation index label for the Ukrainian practical transcription rules.
+- Fixed literal escaped-newline formatting in `.agents/skills/cantonese-content/SKILL.md` and extended the skill to require a full public-surface review, including aliases, docs and legacy pages.
+- Added tests covering archived-page status/metadata/navigation, README and docs index entry points, and skill Markdown integrity.
+- Changed files: `.agents/skills/cantonese-content/SKILL.md`, `README.md`, `docs/INDEX.md`, `mandarin.html`, `methodology.html`, `tests/cantonese-content.test.mjs`, this audit and this handoff.
+- No phonetic engine, IPA, Ukrainian adapter, data, benchmark or conversion behavior changed.
+- Status at handoff authoring: implementation present; exact-branch Quality CI, browser tests and Pages deployment must pass before DONE_VERIFIED. Do not infer acceptance from test presence.
+- Acceptance boundary remains unchanged: the site is an engineering-verified research prototype, not a linguistically validated or release-ready transcription standard.
