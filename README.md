@@ -2,7 +2,7 @@
 
 **Гонконгська кантонська вимова → LSHK Jyutping → IPA → українська практична транскрипція.**
 
-**Статус: Cantonese is the default product and home page; not release-ready.** The root route [`index.html`](./index.html) and [`cantonese.html`](./cantonese.html) open the Hong Kong Cantonese converter. The inherited Mandarin implementation is isolated at [`mandarin.html`](./mandarin.html) as repository-only historical source; it is excluded from the production build and not linked from the Cantonese UI. The Cantonese route converts text through ToJyutping primary/candidate readings → project IPA adapter → Ukrainian proposal. It is a research prototype with unresolved data reproducibility, IPA gold, segmentation and expert-validation gates.
+**Статус: Cantonese is the default product and home page; not release-ready.** The root route [`index.html`](./index.html) and [`cantonese.html`](./cantonese.html) open the Hong Kong Cantonese converter. The inherited Mandarin implementation is isolated at [`mandarin.html`](./mandarin.html) as repository-only historical source; it is excluded from the production build and not linked from the Cantonese UI. The Cantonese route converts text through ToJyutping primary/candidate readings → project IPA adapter → experimental Ukrainian practical transcription. It is a research prototype; source reproducibility, independent IPA validation, word segmentation and expert review remain open.
 
 ## Interface and visual identity
 
@@ -49,10 +49,10 @@ Open the main [`Кантонський конвертер`](./index.html). The d
 
 - Engine reading selection: ToJyutping (contextual candidate trie; not accepted as gold).
 - IPA: repository-owned Jyutping parser and broad IPA adapter, with lexical tone retained in the IPA output.
-- Ukrainian: repository-owned IPA-keyed proposal; rows remain `PROPOSED` or `REVIEW_REQUIRED` and unsupported IPA abstains.
+- Ukrainian: repository-owned IPA-keyed experimental transcription; rows remain `PROPOSED` or `REVIEW_REQUIRED`, and unsupported IPA is left unresolved.
 - Text output currently spaces syllables and preserves source punctuation; it does not claim validated lexical word segmentation.
 - The pre-trie ToJyutping preprocessing path is traced to a pinned Rime dictionary and OpenCC conversion, but later upstream commits changed the shipped trie without publishing matching source snapshots or a builder. Complete current-trie provenance and byte-for-byte reproducibility remain unresolved. See the source research and third-party notices.
-- IPA benchmark protocol and dataset assessment: [`research/cantonese-ipa-benchmark/`](./research/cantonese-ipa-benchmark/README.md). No independent IPA gold records have been admitted.
+- IPA benchmark protocol and dataset assessment: [`research/cantonese-ipa-benchmark/`](./research/cantonese-ipa-benchmark/README.md). No independently verified IPA reference records have been admitted.
 
 ## Remaining acceptance gates
 
