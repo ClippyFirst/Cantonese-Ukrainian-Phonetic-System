@@ -53,8 +53,8 @@
 | Static source inspection | DONE | HTML, CSS, JS, design-system and current browser specs inspected. |
 | WCAG AA color-pair calculations | DONE | In-browser test asserts contrast ratios for primary/secondary text, accent and action pairs; values were independently calculated during implementation. |
 | Browser conversion and keyboard tests | DONE_VERIFIED | Exact PR head Quality CI run `50489222320`; browser regression step completed successfully. |
-| Mobile overflow and 200% text zoom | DONE_VERIFIED | Exact PR head Quality CI run `50489222320`; responsive and zoom browser assertions passed. |
-| Visual screenshot review (320/360/390/430/1280) | TODO | Existing screenshot-capture test will generate artifacts; screenshots must be inspected after CI. |
+| Mobile overflow and 200% text zoom | DONE_VERIFIED | Exact PR head Quality CI run `50489222320`; converter overflow checks at 320/360/390/430/1280 and 200% text resize passed. The methodology route was checked for overflow at 320px and visually reviewed at all five widths; 200% zoom was not separately automated there. |
+| Visual screenshot review (320/360/390/430/1280) | DONE_VERIFIED | Artifact `17310351712` from exact-head Quality CI; converter and methodology screenshots generated and manually inspected at 320/360/390/430/1280px. |
 | Production deployment and live content verification | DONE_VERIFIED | PR #11 merge commit `722b3a40cb2ff5c1cdb56449ce46679063924df0`; GitHub Pages build/deploy run `50489456320` succeeded; live page returned the new heading, SVG harbour illustration and converter structure. |
 
 ## Known limits
