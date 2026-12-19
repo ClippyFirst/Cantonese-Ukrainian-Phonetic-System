@@ -130,11 +130,22 @@ No phonetic engine, IPA adapter, Ukrainian mapping, corpus, benchmark or convers
 
 | Task | Status | Acceptance |
 |---|---|---|
-| First-run homepage copy and navigation | PARTIAL | Exact-head content and browser tests must pass. |
-| First-party guide page and production route | PARTIAL | Vite build and browser navigation test must pass. |
-| Jyutping/IPA terminology and source-convention explanation | PARTIAL | Content assertions and source-linked wording must pass review. |
-| User guide, README and docs index alignment | PARTIAL | Content regression suite must pass. |
+| First-run homepage copy and navigation | DONE_VERIFIED | PR #23 merged; exact-head and post-merge Quality CI passed. |
+| First-party guide page and production route | DONE_VERIFIED | Production build, guide navigation/mobile browser tests and GitHub Pages deploy passed. |
+| Jyutping/IPA terminology and source-convention explanation | DONE_VERIFIED (editorial scope) | Source-linked wording and content regression tests passed; this is not independent linguistic adjudication. |
+| User guide, README and docs index alignment | DONE_VERIFIED | 81 JavaScript/content tests and 39 browser regressions passed on the exact PR head. |
 | No runtime or mapping changes | DONE_VERIFIED (scope inspection) | Changed-file diff contains only content, build-entry, tests and audit/handoff files. |
 | Linguistic validation | BLOCKED / out of scope | Requires qualified Cantonese and Ukrainian reviewers plus independent reader evidence; copy changes cannot supply this. |
 
-Exact-head Quality CI and Pages deployment are required before these implementation rows can be promoted to DONE_VERIFIED.
+DONE_VERIFIED here means implementation, source-link consistency, production build, browser navigation and deployment were verified. It does not certify the linguistic correctness of Jyutping readings, IPA forms or Ukrainian adaptations.
+
+
+### Final verification and hosting — 2026-12-19
+
+- PR #23 merged by squash into `main`; merge commit: `6b5833547aadc03fa7852cf6f961662945324e57`.
+- Exact-head PR Quality CI: run [#395 / 50544879844](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50544879844) — **success, 5/5 jobs**.
+- Post-merge Quality CI: run [#396 / 50545165297](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50545165297) — **success, 5/5 jobs**.
+- JavaScript/content tests: **81 passed, 0 failed**. Browser regression: **39 passed**. Python package matrix: Python 3.10, 3.11, 3.12 and 3.13 all passed. The same CI also passed Jyutping/IPA adapters, all 60 LSHK scheme-listed rimes, IPA-first Ukrainian adapter tests, full-text conversion, benchmark protocol, generated-data determinism, production build and release checks.
+- GitHub Pages deployment: run [#31 / 50545165313](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50545165313) — **success**. New public guide route: https://clippyfirst.github.io/Cantonese-Ukrainian-Phonetic-System/cantonese-guide.html
+- Direct HTTP retrieval through the available web viewer was unavailable; publication evidence is the successful GitHub Pages build and deploy job. Do not interpret that viewer limitation as a deployment failure.
+- The repository remains an experimental research prototype. Linguistic expert review, independent IPA gold and native-reader evaluation remain blocked on qualified reviewers, rights-cleared evidence and participant access.

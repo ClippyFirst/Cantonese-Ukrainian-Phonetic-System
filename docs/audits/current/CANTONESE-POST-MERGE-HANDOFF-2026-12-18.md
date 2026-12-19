@@ -347,5 +347,21 @@ The related private [Ukrainian-Phonetic-Inventory PR #11](https://github.com/Cli
 - Clarified that the service transcribes pronunciation rather than translating meaning, that processing is local, and that Jyutping romanization, the selected broad IPA convention and Ukrainian practical transcription are separate layers.
 - Methodology/user guide now identify the project's PyCantonese 5.0.0 IPA convention without mislabelling it as an official LSHK IPA table.
 - No phonetic engine, mappings, datasets or conversion behavior changed.
-- At this handoff update, exact-head Quality CI, browser tests and Pages deployment remain pending. Do not mark the content work DONE_VERIFIED until those runs complete successfully.
+- Final verification: exact-head Quality CI, post-merge Quality CI and GitHub Pages deployment all completed successfully; see the final completion record below.
 - Linguistic expert review and native-reader evaluation remain separate external blockers; this editorial pass does not change research-prototype status.
+
+
+## Final completion and deployment — 2026-12-19
+
+- Starting main commit: `5808256107a7e2ebb163dfe339550634e39029bb`.
+- Dedicated implementation branch: `content/reader-first-copy-clarity-ci-retry-2026-12-19`.
+- PR #23 merged by squash: [content: clarify the Cantonese converter for first-time readers](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/pull/23).
+- Final merge commit on main: `6b5833547aadc03fa7852cf6f961662945324e57`.
+- Exact-head PR Quality CI run #395 (`50544879844`): success, all five jobs.
+- Post-merge Quality CI run #396 (`50545165297`): success, all five jobs.
+- GitHub Pages deploy run #31 (`50545165313`): success. The first-party guide is published at https://clippyfirst.github.io/Cantonese-Ukrainian-Phonetic-System/cantonese-guide.html.
+- Research benchmark runner #12 (`50545165392`): success.
+- Verified evidence: 81/81 JavaScript/content tests, 39/39 browser regressions, Python package matrix 3.10–3.13, full 60-rime LSHK/IPA matrix, IPA-first Ukrainian adapter tests, full-text converter tests, benchmark protocol and scoring guards, production build, generated-data determinism and release checks.
+- Direct HTTP retrieval via the available web viewer could not be completed. The Pages build and deploy workflow itself succeeded; do not overstate the independent HTTP check.
+- The editorial task ledger is DONE_VERIFIED for user-facing content, guide routing, documentation alignment and deployment. No phonetic engine, IPA mapping, Ukrainian mapping, corpus or conversion behavior was changed.
+- Remaining blockers are linguistic, not editorial: independent Cantonese phonetic review, Ukrainian phonetic/orthographic review, rights-cleared IPA gold evidence and native-reader evaluation. The product remains an experimental research prototype, not a linguistically validated release.
