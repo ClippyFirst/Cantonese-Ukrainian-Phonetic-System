@@ -42,8 +42,8 @@
     {
       "ipa": "kʷ",
       "ukrainian": "кв",
-      "status": "PROPOSED",
-      "rationale": "Labialized velar approximated by velar plus в."
+      "status": "REVIEW_REQUIRED",
+      "rationale": "Labialized velar approximated by velar plus в; Ukrainian /ʋ/ is not a dedicated /w/ phoneme and reader perception requires evaluation."
     },
     {
       "ipa": "kʷʰ",
@@ -126,8 +126,8 @@
     {
       "ipa": "w",
       "ukrainian": "в",
-      "status": "PROPOSED",
-      "rationale": "Onset approximated by Ukrainian в; offglide /u̯/ is handled in the rime table."
+      "status": "REVIEW_REQUIRED",
+      "rationale": "Cantonese /w/ onset is approximated by Ukrainian в; /ʋ/ is contextually [w], not a guaranteed identity in every vowel environment. REVIEW_REQUIRED pending reader evaluation."
     },
     {
       "ipa": "j",
