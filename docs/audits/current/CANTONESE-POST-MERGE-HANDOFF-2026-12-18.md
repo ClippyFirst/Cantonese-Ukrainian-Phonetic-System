@@ -333,3 +333,6 @@ A focused source/code comparison is recorded in [Cantonese → Ukrainian linguis
 | YUE-019 — Documentary source/code cross-check | DONE_VERIFIED (documentary scope only) | Source comparison and adapter traceability recorded in the linked audit; does not establish phonetic accuracy or expert acceptance. |
 
 The project remains an engineering-verified research prototype, not a linguistically validated release. The next genuine blocker is access to qualified independent reviewers and rights-cleared annotation evidence; another automated code pass cannot substitute for them.
+
+
+The related private [Ukrainian-Phonetic-Inventory PR #11](https://github.com/ClippyFirst/Ukrainian-Phonetic-Inventory/pull/11) was also inspected as a comparator. It remains open/Draft and its last reported CI attempt did not create job steps; it is not merged or CI-verified. Its proposed shared conventions (/h/→г as approximation, /x/→х, /ɡ/→ґ, /t͡s/→ц, /t͡ʃ/→ч, aspiration apostrophe) are consistent with several existing Cantonese project decisions, but they do not validate Cantonese-specific outputs or unresolved /ŋ/, rounded-vowel and labialization mappings. No changes were made to that separate repository.
