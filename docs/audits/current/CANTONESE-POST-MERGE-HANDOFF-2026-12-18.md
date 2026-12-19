@@ -166,3 +166,23 @@ The active Playwright directory now contains Cantonese-only browser coverage (ro
 | YUE-018 validated release acceptance | BLOCKED | Deployment is done; linguistic gold, specialist/native review, trie reproducibility and manual live-site QA are still missing. |
 
 **Final classification:** engineering-verified and deployed Cantonese research prototype. **Not a linguistically validated or release-ready transcription standard.** No accuracy score or unsupported pronunciation claim is authorized.
+
+
+## Ukrainian adapter philological correction — 2026-12-19
+
+A follow-up implementation branch fix/ukrainian-orthographic-adapter-2026-12-19 adds a syllable-local Ukrainian orthographic stage to the IPA-first adapter and repairs rime spellings that dropped a vowel nucleus. See [the philological review](../../CANTONESE-UKRAINIAN-PHILOLOGICAL-REVIEW-2026-12-19.md).
+
+- /j/ + supported vowel sequences now use Ukrainian я/є/ї/ю at syllable onset, grounded in Ukrainian Orthography (2019), §§ 3–4. The rule is explicitly syllable-local; it is not a full word-context orthography engine.
+- /uy/, /ɵy/, /ɔy/ now preserve their initial vowel as уй/ий/ой; rounded-vowel outputs remain REVIEW_REQUIRED.
+- JavaScript and Python implementations and tests were updated in parallel.
+- Aspiration digraphs, /ŋ/, labialization, and reader acceptance remain REVIEW_REQUIRED/BLOCKED. The draft shared foreign-target policy in Ukrainian-Phonetic-Inventory PR #11 was inspected but not treated as merged/verified policy.
+- Exact-head CI has not yet been observed for this branch at the time of this handoff update; do not mark the implementation DONE_VERIFIED until it passes.
+
+| Subtask | Status | Acceptance |
+|---|---|---|
+| Syllable-initial /j/ orthography | PARTIAL | Exact-head JS/Python CI and runtime parity |
+| Preserve nuclei in uy/ɵy/ɔy | PARTIAL | Exact-head rime matrix and parity tests |
+| Aspiration, /ŋ/, /kʷ/, /w/ notation | BLOCKED | Qualified Ukrainian specialist and native-reader evaluation |
+| Overall YUE-014 Ukrainian adaptation | PARTIAL | Independent Cantonese phonetic + Ukrainian orthographic review and reader validation |
+
+The project remains an engineering-verified research prototype, not a linguistically validated or release-ready transcription standard.
