@@ -28,6 +28,6 @@ test('public methodology explains the pipeline without internal benchmark jargon
 
 test('public copy distinguishes Cantonese from Mandarin without leading with a negative claim', async () => {
   const html = await read('cantonese-methodology.html');
-  assert.match(html, /Не слід читати кантонський текст за правилами мандаринської/u);
+  assert.match(html, /кантонський текст не слід читати за правилами мандаринської/u);
   assert.doesNotMatch(html, /Це не Pinyin-конвертер/u);
 });
