@@ -5,7 +5,7 @@ test('separate Cantonese page converts text through Jyutping, IPA and Ukrainian'
   await expect(page).toHaveTitle('Кантонська → IPA → українська');
   const input = page.getByRole('textbox', { name: 'Введіть текст гонконгською кантонською' });
   await input.fill('咁啱老世要求佢等陣要開會。');
-  await page.getByRole('button', { name: 'Перетворити' }).click();
+  await page.getByRole('button', { name: 'Перетворити текст' }).click();
   await expect(page.locator('#cantonese-results')).toBeVisible();
   await expect(page.locator('#cantonese-jyutping')).toContainText('gam3');
   await expect(page.locator('#cantonese-ipa')).not.toHaveText('');
@@ -38,9 +38,9 @@ test('root homepage is the Cantonese converter, not the inherited Mandarin page'
   await page.goto('/');
   await expect(page).toHaveTitle('Кантонська → IPA → українська');
   await expect(page.getByRole('textbox', { name: 'Введіть текст гонконгською кантонською' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Кантонська вимова, через IPA.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Почуй кантонську українською.' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Мандаринська' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Методика' })).toHaveAttribute('href', './cantonese-methodology.html');
-  await expect(page.getByRole('link', { name: 'Кантонська', exact: true })).toHaveAttribute('href', './index.html');
+  await expect(page.getByRole('link', { name: 'Конвертер', exact: true })).toHaveAttribute('href', './index.html');
 });
 
