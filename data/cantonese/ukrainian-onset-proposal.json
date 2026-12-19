@@ -156,7 +156,7 @@
   ],
   "notes": [
     "Jyutping b/d/g map to IPA [p/t/k], not [b/d/ɡ].",
-    "Jyutping z/c map to [ts]/[tsʰ]; ц/цх preserve the base distinction provisionally.",
+    "Jyutping z/c map to [ts]/[tsʰ]; ц/ц' preserve the base distinction provisionally.",
     "The broad IPA adapter does not generate [tɕ] or [tʃ] as context-conditioned allophones; ч is not a global substitute for ц.",
     "Ukrainian г is /ɦ/ and ґ is /ɡ/; neither letter should be assigned by Russian spelling convention.",
     "Project owner decision (2026-12-19): ASCII apostrophe ' is the aspiration marker. Never use Ukrainian х as an aspiration marker; х remains reserved for source IPA /x/."
