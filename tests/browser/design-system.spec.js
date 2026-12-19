@@ -84,3 +84,20 @@ test('shared redesign tokens load on the methodology page without changing its c
   expect(styles.paper).toBe('#f2f0e8');
   expect(styles.document).toBeLessThanOrEqual(styles.viewport);
 });
+
+
+test('the converter uses a restrained workbench layout rather than decorative landing-page patterns', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.hero-art')).toHaveCount(0);
+  const visual = await page.evaluate(() => {
+    const hero = getComputedStyle(document.querySelector('.hero h1'));
+    const workspace = getComputedStyle(document.querySelector('.workspace'));
+    const button = getComputedStyle(document.querySelector('.button-primary'));
+    return { heroFontSize: Number.parseFloat(hero.fontSize), workspaceRadius: Number.parseFloat(workspace.borderRadius), workspaceShadow: workspace.boxShadow, buttonRadius: Number.parseFloat(button.borderRadius), resultCards: [...document.querySelectorAll('.result-card')].map((node) => { const style = getComputedStyle(node); return { shadow: style.boxShadow, radius: style.borderRadius }; }) };
+  });
+  expect(visual.heroFontSize).toBeLessThanOrEqual(72);
+  expect(visual.workspaceRadius).toBeLessThanOrEqual(8);
+  expect(visual.workspaceShadow).toBe('none');
+  expect(visual.buttonRadius).toBeLessThanOrEqual(6);
+  expect(visual.resultCards.every((card) => card.shadow === 'none' && card.radius === '0px')).toBe(true);
+});
