@@ -301,3 +301,15 @@ A dedicated content pass follows the anti-AI-slop visual refinement. The project
 - Screenshot artifact `17325570737` was generated. Physical-device and screen-reader testing were not performed.
 - The initial run `50526115951` failed on an over-specific test assertion, not on product copy; the assertion was corrected and the complete exact-head workflow rerun successfully.
 - Editorial work in PR #19 is **DONE_VERIFIED**. The repository remains an engineering-verified research prototype, not a linguistically validated or release-ready transcription standard.
+
+
+## Editorial closeout — post-merge verification
+
+- PR #19, `content: audit and clarify every public product surface`, was squash-merged to `main` as `28f5cffe3fe576c2a89d30b2e549a80e3bbdc505`.
+- Exact final PR-head Quality CI run `50526551671`: success, 5/5 jobs. Post-merge Quality CI `50526806485`: success, 5/5 jobs.
+- GitHub Pages deployment `50526806535`: success on the merge commit. Research benchmark runner `50526806549`: success as a workflow/protocol smoke check only.
+- Visual screenshot artifact `17325570737` was generated from the exact PR head; browser regression passed 35/35. No physical-device or screen-reader testing is claimed.
+- PR #19 branch: `content/full-public-surface-editorial-pass-2026-12-19`; exact tested head before merge: `11130c476d43f9c7c797208ba38b7f4bcd28fd51`.
+- Starting main: `2164197319aed62af1784f940ac5b7a7741a3e5a`. Editorial merge commit: `28f5cffe3fe576c2a89d30b2e549a80e3bbdc505`.
+- All feasible editorial tasks in this pass are DONE_VERIFIED. No open PRs remained at closeout.
+- Remaining blockers are linguistic, not editorial: independent IPA reference data and expert adjudication, full Cantonese/Ukrainian specialist review, and native-reader evaluation. This repository remains an engineering-verified research prototype, not a linguistically validated or release-ready transcription standard.
