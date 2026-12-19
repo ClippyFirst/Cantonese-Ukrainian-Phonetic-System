@@ -75,7 +75,6 @@ test('shared redesign tokens load on the methodology page without changing its c
   const styles = await page.evaluate(() => ({
     accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),
     jade: getComputedStyle(document.documentElement).getPropertyValue('--jade').trim(),
-    jade: getComputedStyle(document.documentElement).getPropertyValue('--jade').trim(),
     paper: getComputedStyle(document.documentElement).getPropertyValue('--paper').trim(),
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth,
