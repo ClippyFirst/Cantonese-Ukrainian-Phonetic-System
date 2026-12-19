@@ -292,3 +292,12 @@ A dedicated content pass follows the anti-AI-slop visual refinement. The project
 - No phonetic engine, IPA, Ukrainian adapter, data, benchmark or conversion behavior changed.
 - Status at handoff authoring: implementation present; exact-branch Quality CI, browser tests and Pages deployment must pass before DONE_VERIFIED. Do not infer acceptance from test presence.
 - Acceptance boundary remains unchanged: the site is an engineering-verified research prototype, not a linguistically validated or release-ready transcription standard.
+
+ 
+### Full public-surface pass — final verification
+
+- PR #19 exact head `506953833a24a7b022d134f8e506de630d7eb4c2`; Quality CI run `50526234320` succeeded **5/5 jobs**.
+- Python 3.10, 3.11, 3.12 and 3.13 package checks passed; JS/integration tests passed (including all 10 content assertions); browser regression passed **35/35**; build, generated-data determinism, release checks and benchmark protocol guardrails passed.
+- Screenshot artifact `17325570737` was generated. Physical-device and screen-reader testing were not performed.
+- The initial run `50526115951` failed on an over-specific test assertion, not on product copy; the assertion was corrected and the complete exact-head workflow rerun successfully.
+- Editorial work in PR #19 is **DONE_VERIFIED**. The repository remains an engineering-verified research prototype, not a linguistically validated or release-ready transcription standard.
