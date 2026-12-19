@@ -221,5 +221,5 @@ PR #11 was merged into `main` as `722b3a40cb2ff5c1cdb56449ce46679063924df0`. The
 - PR #13: `design: remove generic AI-slop patterns from Cantonese UI` (final head `7bc41e0c796fe9f49bf9963a162d131f6c8973ca`).
 - Changes: added project-local anti-AI-slop skill and source attribution; simplified the converter and methodology page into a restrained editorial workbench; preserved all conversion and linguistic behavior.
 - Quality CI run `50492517412`: success, 5/5 jobs. Browser visual evidence artifact `17311911249`: screenshots at 320/360/390/430/1280 px for converter empty/results and methodology; inspected mobile and desktop captures.
-- Live deployment is pending PR merge and the subsequent GitHub Pages deployment check.
+- PR #13 was merged; main is `c582c3fd44947560516fe148dd242790c2aa87dd`. Final Quality CI `50493014546`, GitHub Pages deployment `50493014525`, and research benchmark run `50493014556` all succeeded. Live converter returned HTTP 200 after deployment.
 - Remaining manual QA: physical devices and screen-reader sessions; these are not claimed as completed.
