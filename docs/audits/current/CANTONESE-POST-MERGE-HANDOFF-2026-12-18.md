@@ -186,3 +186,11 @@ A follow-up implementation branch fix/ukrainian-orthographic-adapter-2026-12-19 
 | Overall YUE-014 Ukrainian adaptation | PARTIAL | Independent Cantonese phonetic + Ukrainian orthographic review and reader validation |
 
 The project remains an engineering-verified research prototype, not a linguistically validated or release-ready transcription standard.
+
+
+### CI incident and correction for the Ukrainian adapter branch
+
+- PR Quality run 50467118017 on earlier head 878bffc82ac99b4afe92e69fe25c6d0eef9f084d failed in Python tests (21 passed, 1 failed per Python 3.10 job). The failure was a stale generated package copy of ukrainian-rime-proposal.json: the runtime loaded the Python package copy, while the updated expectations and canonical JSON had the corrected uy/ɵy/ɔy forms.
+- The canonical JSON was copied to python/src/cantonese_ukrainian/data/ukrainian-rime-proposal.json in commit 66541dc9d746725d075829a11f43591c9b0c6c77. This is the same copy operation performed by scripts/generate-mappings.mjs.
+- Quality run 50467161034 was created for that synchronized code/data head. At the time of this update it was still in progress; its result is not claimed as passing.
+- A subsequent documentation-only commit 99f707e8e70b1f12f0279d05168cb1e568448945 records the comparison with the Mandarin Pinyin table and the CI incident. Exact-head CI for this latest documentation commit is still required.
