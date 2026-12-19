@@ -80,3 +80,16 @@ Do not style these as competing transcription systems or designate an unvalidate
 ## Production boundary
 
 The production Vite build contains only `index.html`, `cantonese.html` and `cantonese-methodology.html`. The legacy Mandarin pages and Pinyin packages are excluded from the public bundle. The release checker verifies this boundary.
+
+
+## Anti-slop refinement — 2026-12-19
+
+The public interface is an **Operate** surface: a linguistic workbench, not a campaign landing page. Visual emphasis must follow the conversion task.
+
+- Prefer editorial hierarchy, alignment and thin rules over hero illustration, floating cards, badge clusters, gradients, decorative grids or ambient shadows.
+- Keep Hong Kong identity in the meaningful 粵 mark, Traditional Chinese sample text, language labels and restrained jade/vermilion accents.
+- Use one neutral result surface. Jyutping, IPA and Ukrainian are distinguished by labels and sequence, not competing pastel panels.
+- Use compact rectangular controls. Avoid pill styling unless the control is genuinely a toggle.
+- Every ornament must identify a concept, aid navigation or improve comprehension; otherwise remove it.
+- No arbitrary animations, gradients, glass effects, emoji iconography, decorative metrics or generic AI-dashboard patterns.
+- Keep the conversion pipeline, copy actions, disclosures, accessibility and responsive behavior unchanged.
