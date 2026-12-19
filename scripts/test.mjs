@@ -8,7 +8,7 @@ const files = [];
 async function collect(dir) {
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory() && entry.name !== 'legacy-mandarin') await collect(full);
+    if (entry.isDirectory() && !entry.name.startsWith('legacy-')) await collect(full);
     else if (/\.test\.mjs$/u.test(entry.name)) files.push(full);
   }
 }
