@@ -84,3 +84,14 @@
 ### Remaining visual QA limits
 
 Physical-device testing and manual NVDA/VoiceOver/TalkBack sessions were not performed. Automated browser checks do not establish full assistive-technology conformance. The redesign is visually and CI verified, with those manual checks remaining optional follow-up.
+
+
+## Final deployment closeout — 2026-12-19
+
+- PR #13 merged by squash; final UI refinement commit on main: `c582c3fd44947560516fe148dd242790c2aa87dd`.
+- Final main Quality CI run `50493014546`: success, all 5 jobs (verify plus Python 3.10–3.13); browser regression and visual screenshot artifact generation passed.
+- GitHub Pages deployment run `50493014525`: success on the final main commit.
+- Research benchmark runner `50493014556`: success.
+- Live converter was fetched after deployment: HTTP 200; the deployed DOM contains the reduced hero structure, preserved input/result pipeline and methodology links.
+- Screenshot evidence artifact `17311911249` was inspected from the exact PR head, including mobile 320px converter empty/results and methodology, plus desktop results. Live Firecrawl screenshot URL was returned but not independently downloaded; live HTTP/DOM and exact-head CI screenshots are the evidence boundary.
+- No open pull requests remained at closeout.
