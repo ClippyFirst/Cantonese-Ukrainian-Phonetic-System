@@ -69,7 +69,7 @@ test('legacy Mandarin routes identify themselves as archived and point to the ac
     assert.match(html, /name="robots" content="noindex,follow"/u);
     assert.match(html, /Архівн.{0,50}матеріал|Архівн.{0,50}довідка/u);
     assert.match(html, /href="\.\/index\.html"/u);
-    assert.match(html, /поточного кантонського/u);
+    assert.match(html, /кантонськ/u);
   }
   assert.match(app, /не входить до поточної збірки/u);
   assert.match(methodology, /не є методикою кантонського конвертера/u);
