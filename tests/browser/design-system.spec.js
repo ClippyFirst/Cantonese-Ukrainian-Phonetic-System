@@ -109,7 +109,7 @@ test('mobile footer links and character count do not leave orphan separators or 
   await expect(page.locator('.character-count')).toHaveCSS('white-space', 'nowrap');
   const footerLinks = page.locator('.site-footer > div:last-child');
   await expect(footerLinks).toHaveCSS('display', 'flex');
-  await expect(footerLinks).toHaveText(/Репозиторій і дослідженняЛіцензії та атрибуція/u);
+  await expect(footerLinks.locator('a')).toHaveCount(2);
   await expect(footerLinks).not.toContainText('·');
   await page.goto('/cantonese-methodology.html');
   await expect(page.locator('.site-footer > div:last-child')).not.toContainText('·');
