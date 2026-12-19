@@ -145,7 +145,7 @@ The full 60-rime draft table is generated in `data/cantonese/ukrainian-rime-prop
 
 - Jyutping b/d/g are [p/t/k] and map to п/т/к. Jyutping p/t/k are [pʰ/tʰ/kʰ]; provisional outputs пх/тх/кх are used to retain aspiration but are REVIEW_REQUIRED because they may be read as stop + /x/.
 - Jyutping z/c are [ts]/[tsʰ]; provisional outputs ц/цх. Do not use ч for /ts/.
-- gw/kw are [kʷ]/[kʷʰ]; provisional outputs кв/квх.
+- gw/kw are [kʷ]/[kʷʰ]; provisional outputs кв/квх remain REVIEW_REQUIRED because Ukrainian в is /ʋ/, not a dedicated /w/ phoneme.
 - /h/ → г and /x/ → х; /ɡ/ → ґ only when the source IPA is genuinely voiced [ɡ].
 - /ŋ/ → нг (not нґ); ґ is reserved for /ɡ/.
 - [tɕ]/[tʃ] → ч only if that exact allophonic/phonetic value is present in the IPA input.
