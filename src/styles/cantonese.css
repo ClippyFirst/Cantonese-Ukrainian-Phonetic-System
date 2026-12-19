@@ -332,6 +332,56 @@ body {
   font-size: .82rem;
   line-height: 1.7;
 }
+
+.cantonese-shell .feedback-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .9fr);
+  align-items: center;
+  gap: 28px;
+  margin-top: 18px;
+  padding: clamp(22px, 3.5vw, 36px);
+  border: 1px solid #2c6658;
+  border-radius: 18px;
+  background: var(--jade-dark);
+  color: #f5f2e8;
+  box-shadow: 0 14px 38px rgb(26 54 45 / 8%);
+}
+.cantonese-shell .feedback-copy .section-kicker { color: #b9d6c6; }
+.cantonese-shell .feedback-copy h2 {
+  margin: 7px 0 10px;
+  color: #fffefa;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 500;
+}
+.cantonese-shell .feedback-copy p:not(.section-kicker) {
+  max-width: 520px;
+  color: #d4e3d8;
+  font-size: .86rem;
+  line-height: 1.7;
+}
+.cantonese-shell .feedback-link {
+  display: grid;
+  gap: 8px;
+}
+.cantonese-shell .feedback-link a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgb(220 237 224 / 25%);
+  border-radius: 9px;
+  color: #fffefa;
+  font-size: .8rem;
+  text-decoration: none;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.cantonese-shell .feedback-link a:hover {
+  border-color: rgb(220 237 224 / 55%);
+  background: rgb(255 255 255 / 9%);
+}
+
 .cantonese-shell .site-footer {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
@@ -399,6 +449,7 @@ body {
   .cantonese-shell .result-meta h3 { font-size: .86rem; }
   .cantonese-shell .result-meta p { font-size: .72rem; }
   .cantonese-shell .copy-button { min-height: 34px; padding-inline: 10px; }
+  .cantonese-shell .feedback-panel { grid-template-columns: 1fr; gap: 18px; }
   .cantonese-shell .site-footer { grid-template-columns: 1fr; gap: 10px; }
   .cantonese-shell .site-footer > div:last-child { text-align: left; }
   .cantonese-shell .cantonese-table-wrap table { min-width: 780px; }
