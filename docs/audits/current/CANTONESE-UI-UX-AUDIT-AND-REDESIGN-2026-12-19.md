@@ -55,7 +55,7 @@
 | Browser conversion and keyboard tests | DONE_VERIFIED | Exact PR head Quality CI run `50489222320`; browser regression step completed successfully. |
 | Mobile overflow and 200% text zoom | DONE_VERIFIED | Exact PR head Quality CI run `50489222320`; responsive and zoom browser assertions passed. |
 | Visual screenshot review (320/360/390/430/1280) | TODO | Existing screenshot-capture test will generate artifacts; screenshots must be inspected after CI. |
-| Live production deployment and manual visual QA | DEFERRED | Do not deploy until PR is reviewed/merged; current production remains unchanged. |
+| Production deployment and live content verification | DONE_VERIFIED | PR #11 merge commit `722b3a40cb2ff5c1cdb56449ce46679063924df0`; GitHub Pages build/deploy run `50489456320` succeeded; live page returned the new heading, SVG harbour illustration and converter structure. |
 
 ## Known limits
 
@@ -66,6 +66,5 @@
 
 ## Next acceptance
 
-1. Merge PR #11 after the successful exact-head Quality CI run `50489222320`.
-2. Verify the production Pages workflow deploys the merge commit.
-3. Manually inspect the live page after deployment; current screenshot evidence is from the candidate branch, not production.
+1. PR #11 is merged; Pages build/deploy succeeded and live page content is verified.
+2. Candidate screenshots at 320/390/430/1280 px and methodology at 320/1280 px were manually inspected. A pixel-level screenshot of the live URL remains unverified because the live capture image could not be downloaded from the capture provider; the deployed HTML/content and CI screenshots are consistent.
