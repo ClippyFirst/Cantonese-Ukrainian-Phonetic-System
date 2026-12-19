@@ -724,3 +724,13 @@ See [the detailed Ukrainian philological review](./CANTONESE-UKRAINIAN-PHILOLOGI
 ## Owner decision: aspiration marker — 2026-12-19
 
 The project owner has selected the ASCII apostrophe `'` as the sole practical-orthography marker for Cantonese aspiration. Use `п'`, `т'`, `к'`, `ц'` and `кв'` for the corresponding aspirated onset proposals. The marker is not the Ukrainian letter `х`: do not use `х` in place of the apostrophe in aspirated outputs. Ukrainian `х` remains a genuine segmental mapping for IPA /x/ only. This is a project-level orthographic convention; its reader usability still requires empirical evaluation, but the choice of marker itself is no longer open.
+
+
+## Ukrainian adapter merge and deployment closeout — 2026-12-19
+
+- PR #9 was squash-merged into `main`: merge commit `c699ee01e03d8546690530e9cb77ba52ee9bccd7`. A subsequent documentation clarification is on `main` at `12f4d1986e2000f42d64c6e2c84ef8d4c7b1ff91`.
+- The five aspiration-bearing IPA onset rows are verified in canonical `data/cantonese/ukrainian-onset-proposal.json`: /pʰ/ → `п'`, /tʰ/ → `т'`, /kʰ/ → `к'`, /tsʰ/ → `ц'`, /kʷʰ/ → `кв'`. The Python package data is synchronized. Genuine /x/ remains `х`; no aspirated output uses `х`.
+- Exact code/test head `9e6756bf0e95b4ace9fc01a63dbc7795e2a9bae9` passed Quality CI run [50486042542](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50486042542), 5/5 jobs (verification plus Python 3.10–3.13). This head contains the implementation and tests; later PR commits were documentation-only.
+- GitHub Pages deployment for merge commit `c699ee01e03d8546690530e9cb77ba52ee9bccd7` succeeded in run [50486537113](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50486537113). Published URL: https://clippyfirst.github.io/Cantonese-Ukrainian-Phonetic-System/ . The later `12f4d19` commit only clarifies documentation wording; deployed application code is unchanged.
+- Research benchmark runner [50486537115](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50486537115) completed its three jobs successfully. The post-merge Quality run [50486537154](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50486537154) was cancelled during superseding documentation activity and is not counted as a pass; the exact implementation head CI above is the passing evidence.
+- Status: aspiration marker decision and implementation DONE_VERIFIED; native-reader interpretation remains PARTIAL/REVIEW_REQUIRED. Overall product remains a research prototype, not release-ready.
