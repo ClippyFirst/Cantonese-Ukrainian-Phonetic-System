@@ -6,6 +6,13 @@ const RIMES = new Map(rimeProposal.rows.map((row) => [row.ipa, row]));
 const SYLLABIC_NASALS = new Map(rimeProposal.syllabicNasals.map((row) => [row.ipa, row]));
 const ONSETS = new Map(onsetProposal.rows.map((row) => [row.ipa, row]));
 
+// Ukrainian orthography writes /j/ + a, u, ɛ, i with я, ю, є, ї
+// at syllable onset. This is intentionally syllable-local: the current text
+// product separates syllables and does not claim lexical word segmentation.
+const IOTATED_ONSET_VOWELS = [
+  ["aː", "я"], ["ɐ", "я"], ["ɛ", "є"], ["i", "ї"], ["u", "ю"]
+];
+
 /**
  * Convert an IPA-keyed syllable to the proposed Ukrainian practical spelling.
  * This is deliberately an IPA boundary: raw Jyutping or Han text is not accepted.
@@ -39,7 +46,7 @@ export function transcribeIpaSyllable({ onsetIpa = "", rimeIpa, lexicalTone = nu
 
   return {
     status,
-    output: onset.ukrainian + rime.ukrainian,
+    output,\n    orthographyRule,
     sourceIPA: onsetIpa + rimeIpa,
     onsetIpa,
     rimeIpa,
