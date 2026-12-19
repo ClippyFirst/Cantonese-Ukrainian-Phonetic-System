@@ -16,7 +16,7 @@ with _DATA.joinpath("ukrainian-onset-proposal.json").open("r", encoding="utf-8")
 
 # Syllable-local orthography: Ukrainian я, ю, є, ї encode /j/ + vowel.
 # The text product currently separates syllables and does not claim word segmentation.
-_IOTATED_ONSET_VOWELS = (("aː", "я"), ("ɐ", "я"), ("ɛ", "є"), ("i", "ї"), ("u", "ю"))
+_IOTATED_ONSET_VOWELS = (("aː", "я"), ("ɐ", "я"), ("ɛ", "є"), ("e", "є"), ("œ", "є"), ("i", "ї"), ("y", "ї"), ("u", "ю"))
 
 
 def transcribe_ipa_syllable(*, onset_ipa: str = "", rime_ipa: str, lexical_tone: int | None = None) -> dict[str, Any]:
