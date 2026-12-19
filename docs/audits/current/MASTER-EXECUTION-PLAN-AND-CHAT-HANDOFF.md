@@ -1206,3 +1206,12 @@ This section supersedes the earlier blanket statement that the ToJyutping trie w
 - This closeout is documentation-only; the tested implementation/configuration head above is unchanged. No local tests are claimed, no merge/release was performed, and no Pages deployment is claimed.
 - The next genuine blockers remain independent IPA gold/adjudication, expert/native-reader acceptance of Ukrainian mappings, broader JS/Python corpus parity, lexical segmentation/prosody, and complete current-trie source rebuild/provenance. The project remains an engineering-verified partial research prototype, not release-ready.
 
+
+
+## 2026-12-19 Ukrainian target adapter continuation
+
+Branch: fix/ukrainian-orthographic-adapter-2026-12-19, based on main 57464f5da3ed3abac82d6a6dbb6d52ed1d523509.
+
+The follow-up review found that the adapter concatenated /j/ + vowel as literal йа/йе/йі/йу and that the uy/ɵy/ɔy rime rows omitted their initial vowel. The branch implements a syllable-local orthographic layer using я/є/ї/ю where Ukrainian Orthography (2019), §§ 3–4, represents /j/ + vowel, and corrects the rimes to уй/ий/ой. JavaScript and Python are kept in parity; tests were expanded. The full decision record is docs/CANTONESE-UKRAINIAN-PHILOLOGICAL-REVIEW-2026-12-19.md.
+
+Current status: PARTIAL pending exact-head CI and cross-runtime evidence. Aspiration, /ŋ/, labialization, and native-reader acceptance remain open. Do not upgrade YUE-014 or release readiness from this code change alone.
