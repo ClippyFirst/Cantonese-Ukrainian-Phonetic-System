@@ -176,7 +176,7 @@ A follow-up implementation branch fix/ukrainian-orthographic-adapter-2026-12-19 
 - /uy/, /ɵy/, /ɔy/ now preserve their initial vowel as уй/ий/ой; rounded-vowel outputs remain REVIEW_REQUIRED.
 - JavaScript and Python implementations and tests were updated in parallel.
 - Aspiration digraphs, /ŋ/, labialization, and reader acceptance remain REVIEW_REQUIRED/BLOCKED. The draft shared foreign-target policy in Ukrainian-Phonetic-Inventory PR #11 was inspected but not treated as merged/verified policy.
-- Exact-head CI has not yet been observed for this branch at the time of this handoff update; do not mark the implementation DONE_VERIFIED until it passes.
+- Exact-head Quality CI [50467327844](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50467327844) passed 5/5 jobs on 716ee172adf2b8cd3a6ef061e6e2d7795f87e1e9, including Python 3.10–3.13, JS/integration, the 60-rime matrix, wheel/sdist, production build/release checks and 31 browser tests. Software implementation is DONE_VERIFIED; linguistic/native-reader acceptance remains PARTIAL/BLOCKED.
 
 | Subtask | Status | Acceptance |
 |---|---|---|
@@ -192,8 +192,7 @@ The project remains an engineering-verified research prototype, not a linguistic
 
 - PR Quality run 50467118017 on earlier head 878bffc82ac99b4afe92e69fe25c6d0eef9f084d failed in Python tests (21 passed, 1 failed per Python 3.10 job). The failure was a stale generated package copy of ukrainian-rime-proposal.json: the runtime loaded the Python package copy, while the updated expectations and canonical JSON had the corrected uy/ɵy/ɔy forms.
 - The canonical JSON was copied to python/src/cantonese_ukrainian/data/ukrainian-rime-proposal.json in commit 66541dc9d746725d075829a11f43591c9b0c6c77. This is the same copy operation performed by scripts/generate-mappings.mjs.
-- Quality run 50467161034 was created for that synchronized code/data head. At the time of this update it was still in progress; its result is not claimed as passing.
-- A subsequent documentation-only commit 99f707e8e70b1f12f0279d05168cb1e568448945 records the comparison with the Mandarin Pinyin table and the CI incident. Exact-head CI for this latest documentation commit is still required.
+- Intermediate runs were canceled as newer commits were pushed. Final exact-head run 50467327844 passed all 5 jobs on commit 716ee172adf2b8cd3a6ef061e6e2d7795f87e1e9. It includes all code/data/tests and the full browser regression (31/31).
 
 
 The follow-up also downgraded the /kʷ/ → кв and /w/ → в onset rows to REVIEW_REQUIRED. Their IPA keys and output candidates remain intact, but Ukrainian в is /ʋ/ and cannot be assumed to reproduce Cantonese [w] identically in every environment. Canonical and Python package onset JSON files are synchronized; regression tests guard both statuses.
