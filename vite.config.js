@@ -10,6 +10,7 @@ export default defineConfig({
         main: 'index.html',
         cantonese: 'cantonese.html',
         cantoneseMethodology: 'cantonese-methodology.html',
+        cantoneseGuide: 'cantonese-guide.html',
       },
     },
   },

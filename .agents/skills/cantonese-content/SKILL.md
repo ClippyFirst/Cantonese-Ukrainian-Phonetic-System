@@ -41,12 +41,16 @@ Write for a Ukrainian-speaking reader who wants to understand or use a Cantonese
 - Do not call Jyutping a phonetic alphabet or equate it with IPA. Explain it as a Cantonese romanization scheme.
 - Use `PROPOSED` and `REVIEW_REQUIRED` as implementation statuses only when explaining what they mean to readers; do not present them as independent linguistic verdicts.
 - Distinguish engine-selected readings from adjudicated readings. Candidate lists are not confidence intervals or proof of correctness.
+- Keep the reader-facing contract explicit: the tool transcribes pronunciation, not meaning; Jyutping is romanization, IPA is a separate transcription layer, and Ukrainian output is experimental.
 - In Ukrainian-facing docs, translate table headings and technical labels where this does not break literal code/API identifiers.
 - Keep English developer documentation where it is the repository's established language, but make its opening status and user-facing summary understandable to Ukrainian project users.
 
 ## Review checklist
 
 - Can a first-time reader say what to enter and what each of the three outputs represents?
+- Does the page state plainly that the tool transcribes pronunciation rather than translating meaning?
+- Does it distinguish Jyutping romanization from IPA and identify the project's selected IPA convention without calling it an official LSHK IPA standard?
+- Can a first-time visitor reach a concise, first-party user guide directly from the converter?
 - Is the target variety named as Hong Kong Cantonese?
 - Is Jyutping distinguished from IPA and from Ukrainian practical transcription?
 - Are uncertainty and prototype status stated plainly, without exaggeration?

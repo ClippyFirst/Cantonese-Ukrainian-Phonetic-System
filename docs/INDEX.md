@@ -3,7 +3,8 @@
 Цей індекс відокремлює активний кантонський продукт від успадкованих Mandarin/Pinyin матеріалів. Поточний стан і task ledger ведуться в одному handoff.
 
 ## Користувачам
-- [Посібник користувача](./USER-GUIDE.md)
+- [Посібник на сайті](../cantonese-guide.html)
+- [Посібник користувача (Markdown)](./USER-GUIDE.md)
 - [Методика: гонконгська кантонська → Jyutping → IPA → українська](../cantonese-methodology.html)
 
 ## Активний Cantonese продукт

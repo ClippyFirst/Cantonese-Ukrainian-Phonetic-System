@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none';">
+  <meta name="description" content="Короткий посібник з користування конвертером гонконгської кантонської: вхідний текст, Jyutping, IPA, український запис та обмеження.">
+  <title>Посібник користувача — Кантонська / українська</title>
+  <link rel="stylesheet" href="./src/styles/main.css">
+  <link rel="stylesheet" href="./src/styles/redesign.css">
+  <link rel="stylesheet" href="./src/styles/cantonese.css">
+</head>
+<body>
+  <main class="page-shell cantonese-shell">
+    <header class="site-header">
+      <div class="topline">
+        <a class="brand brand-link" href="./index.html" aria-label="Кантонська для українців — на головну">
+          <span class="brand-mark" aria-hidden="true">粵</span>
+          <span>КАНТОНСЬКА / УКРАЇНСЬКА</span>
+        </a>
+        <nav class="site-nav" aria-label="Основна навігація">
+          <a href="./index.html">Конвертер</a>
+          <a href="./cantonese-methodology.html">Як це працює</a>
+          <a href="./cantonese-guide.html" aria-current="page">Посібник</a>
+        </nav>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Гонконгська кантонська · посібник</p>
+          <h1>Як користуватися <em>конвертером.</em></h1>
+          <p class="subtitle">Вставте текст і перегляньте три послідовні подання вимови. Конвертер не перекладає значення речення: він показує, як його звукову форму передано різними системами запису.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="workspace" aria-labelledby="start-heading">
+      <div class="workspace-bar">
+        <div class="section-title"><div><p class="section-kicker">Початок роботи</p><h2 id="start-heading">Від тексту до результату</h2></div></div>
+      </div>
+      <div class="result-card">
+        <ol>
+          <li>Відкрийте <a href="./index.html">кантонський конвертер</a> і введіть або вставте текст гонконгською кантонською.</li>
+          <li>Натисніть <strong>«Перетворити текст»</strong>. Щоб перевірити роботу, можна спершу натиснути <strong>«Вставити приклад»</strong>.</li>
+          <li>Порівняйте Jyutping, IPA та українську практичну транскрипцію. Кожен блок має окрему кнопку копіювання.</li>
+          <li>Щоб побачити, як результат зіставляється з вихідними символами, розгорніть <strong>«Технічний розбір кожного символу»</strong>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="outputs-heading">
+      <div class="workspace-bar">
+        <div class="section-title"><div><p class="section-kicker">Три подання</p><h2 id="outputs-heading">Що означає кожен результат</h2></div></div>
+      </div>
+      <div class="result-card">
+        <h3>Jyutping — романізація</h3>
+        <p>Латинський запис кантонських складів і лексичних тонів за схемою Гонконзького лінгвістичного товариства (LSHK). Це система романізації, а не фонетична абетка IPA. Основне читання формує ToJyutping; додаткові варіанти — кандидати рушія, а не незалежно підтверджені відповіді.</p>
+        <h3>IPA — широка фонетична транскрипція</h3>
+        <p>IPA показує звукову інтерпретацію складів, отриману з Jyutping. Адаптер проєкту відтворює таблицю відповідників Jyutping → IPA з PyCantonese 5.0.0, засновану на описі Matthews &amp; Yip (2011: 461–463). Це вибір широкої фонетичної конвенції, а не офіційна IPA-таблиця LSHK і не акустичний запис вимови конкретного мовця.</p>
+        <h3>Українська практична транскрипція</h3>
+        <p>Експериментальне наближення звукової форми засобами української графіки. Воно будується на основі IPA, а не безпосередньо з ієрогліфів. Це не затверджений стандарт; частина відповідників потребує фахової перевірки.</p>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="diagnostics-heading">
+      <div class="workspace-bar">
+        <div class="section-title"><div><p class="section-kicker">Докладний розбір</p><h2 id="diagnostics-heading">Як читати технічну таблицю</h2></div></div>
+      </div>
+      <div class="result-card">
+        <ul>
+          <li><strong>Позиції в кодових точках і UTF-16</strong> показують, де символ розташований у вихідному тексті. Це технічні координати, а не фонетичні позначення.</li>
+          <li><strong>Альтернативні читання</strong> — інші кандидати, які повернув рушій. Їхня наявність не означає, що всі варіанти однаково ймовірні або перевірені.</li>
+          <li><strong>Статус</strong> показує стан опрацювання відповідника в проєкті. Це не оцінка впевненості й не відсоток правильності.</li>
+          <li>Якщо для звукової форми немає підтриманого українського відповідника, у таблиці може стояти тире. Це означає, що адаптер не підставив неперевірений варіант.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="limits-heading">
+      <div class="workspace-bar">
+        <div class="section-title"><div><p class="section-kicker">Межі застосування</p><h2 id="limits-heading">Що важливо пам’ятати</h2></div></div>
+      </div>
+      <div class="result-card">
+        <ul>
+          <li>Основне читання Jyutping ще не перевірене на незалежному еталонному корпусі.</li>
+          <li>Вивід поділено на склади; перевіреної сегментації слів немає.</li>
+          <li>Тонове сандхі — зміни лексичного тону під час мовлення — та інтонація фрази не моделюються.</li>
+          <li>Для IPA немає незалежного еталонного набору транскрипцій і підтвердженої оцінки точності.</li>
+          <li>Українські відповідники потребують оцінювання фахівцями з кантонської фонетики й української орфографії, а також перевірки зрозумілості для читачів.</li>
+        </ul>
+        <p>Не використовуйте результат як академічно затверджену транскрипцію без незалежної перевірки.</p>
+      </div>
+    </section>
+
+    <section class="feedback-panel">
+      <div class="feedback-copy">
+        <p class="section-kicker">Приватність</p>
+        <h2>Текст залишається у браузері</h2>
+        <p>Звичайне перетворення виконується локально на вашому пристрої. Введений текст не надсилається на сервер.</p>
+      </div>
+      <div class="feedback-link">
+        <a href="./cantonese-methodology.html">Докладніше про методику ↗</a>
+        <a href="https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/blob/main/docs/CANTONESE-UKRAINIAN-LINGUISTIC-EVIDENCE-CROSSCHECK-2026-12-19.md">Джерельна перевірка IPA ↗</a>
+        <a href="https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/issues/new">Повідомити про неточність ↗</a>
+      </div>
+    </section>
+
+    <footer class="site-footer" aria-label="Відомості про проєкт">
+      <div><strong>Кантонська для українців</strong><span>Гонконгська кантонська · Jyutping → IPA → українська</span></div>
+      <div><a href="./index.html">Відкрити конвертер</a><a href="./cantonese-methodology.html">Як це працює</a></div>
+    </footer>
+  </main>
+</body>
+</html>
