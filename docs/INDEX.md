@@ -14,7 +14,7 @@
 - [Контракт фонологічного токена](./CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md)
 - [Дослідження Cantonese рушіїв і джерел](./CANTONESE-ENGINE-SOURCE-RESEARCH.md)
 - [Аудит адаптації](./CANTONESE-ADAPTATION-AUDIT.md)
-- [Українська практична пропозиція](./CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md)
+- [Правила української практичної транскрипції](./CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md)
 - [Ліцензії та походження даних](../THIRD_PARTY_NOTICES.md)
 
 ## Поточні операційні документи
