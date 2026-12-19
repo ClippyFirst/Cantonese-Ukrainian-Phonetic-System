@@ -223,3 +223,26 @@ PR #11 was merged into `main` as `722b3a40cb2ff5c1cdb56449ce46679063924df0`. The
 - Quality CI run `50492517412`: success, 5/5 jobs. Browser visual evidence artifact `17311911249`: screenshots at 320/360/390/430/1280 px for converter empty/results and methodology; inspected mobile and desktop captures.
 - PR #13 was merged; main is `c582c3fd44947560516fe148dd242790c2aa87dd`. Final Quality CI `50493014546`, GitHub Pages deployment `50493014525`, and research benchmark run `50493014556` all succeeded. Live converter returned HTTP 200 after deployment.
 - Remaining manual QA: physical devices and screen-reader sessions; these are not claimed as completed.
+
+
+## Public content and editorial pass — 2026-12-19
+
+A dedicated content pass follows the anti-AI-slop visual refinement. The project now has a reusable `.agents/skills/cantonese-content/SKILL.md` and a reference entry in `docs/THIRD_PARTY_SKILLS.md`.
+
+- Homepage copy now identifies the input and the three outputs without promotional filler.
+- Methodology copy explains Hong Kong Cantonese, Jyutping, broad IPA and Ukrainian practical transcription in reader-facing Ukrainian. It preserves the experimental status, lack of independently verified IPA reference corpus, syllable-vs-word segmentation limit and unmodeled tone sandhi.
+- README terminology now consistently calls the Ukrainian output experimental practical transcription.
+- Added copy/terminology regression tests; CI verification is pending at this handoff revision.
+- Scope is content and documentation only. No phonetic engine, IPA data or conversion behavior changed.
+
+
+## Content skill and public copy handoff — 2026-12-19
+
+- PR #15: `content: refine Cantonese copy and methodology for clarity`.
+- Added original project skill `.agents/skills/cantonese-content/SKILL.md` and registered it in `docs/THIRD_PARTY_SKILLS.md`.
+- Updated `index.html`, `cantonese.html`, `cantonese-methodology.html`, and README terminology; converter aliases now stay synchronized.
+- Added `tests/cantonese-content.test.mjs`; updated methodology and browser tests for current labels/headings.
+- Final PR-head Quality CI `50510004705`: all 5 jobs passed; JS tests 70/70, browser 35/35, Python 3.10–3.13 matrix passed, targeted 7/7 and 8/8.
+- Screenshot artifact `17318273264` reviewed at mobile widths 320/360/390/430 and desktop 1280.
+- Scope was editorial, documentation and tests only. No engine or linguistic mapping changes.
+- The Ukrainian practical transcription remains experimental and not release-ready as a standard.

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none';">
-  <meta name="description" content="Методика експериментальної системи передачі гонконгської кантонської вимови українською: Jyutping → IPA → українська практична пропозиція.">
-  <title>Методика кантонської транскрипції — Кантонська / українська</title>
+  <meta name="description" content="Як конвертер опрацьовує гонконгську кантонську: Jyutping, широка IPA-транскрипція та експериментальний український запис. Джерела й обмеження.">
+  <title>Як працює кантонський конвертер — Кантонська / українська</title>
   <link rel="stylesheet" href="./src/styles/main.css">
   <link rel="stylesheet" href="./src/styles/redesign.css">
   <link rel="stylesheet" href="./src/styles/cantonese.css">
@@ -16,44 +16,60 @@
       <div class="topline">
         <a class="brand brand-link" href="./index.html" aria-label="На головну сторінку"><span class="brand-mark" aria-hidden="true">粵</span><span>КАНТОНСЬКА / УКРАЇНСЬКА</span></a>
         <nav class="site-nav" aria-label="Основна навігація">
-          <a href="./index.html">Кантонський конвертер</a>
-          <a href="./cantonese-methodology.html" aria-current="page">Методика кантонської</a>
+          <a href="./index.html">Конвертер</a>
+          <a href="./cantonese-methodology.html" aria-current="page">Як це працює</a>
         </nav>
       </div>
       <div class="hero"><div>
-        <p class="eyebrow">Гонконгська кантонська · методика</p>
-        <h1>Від Jyutping <em>до українського запису.</em></h1>
-        <p class="subtitle">Кантонський результат проходить окремі фонетичні рівні. Це не Pinyin-конвертер і не застосування мандаринських правил до кантонських складів.</p>
+        <p class="eyebrow">Гонконгська кантонська · пояснення</p>
+        <h1>Від кантонського тексту <em>до української транскрипції.</em></h1>
+        <p class="subtitle">Конвертер показує запис Jyutping, широку IPA-транскрипцію та експериментальний український результат. Тут пояснено, як читати ці результати й чого від них не варто очікувати.</p>
       </div></div>
     </header>
-    <section class="workspace">
-      <div class="workspace-bar"><div class="section-title"><div><p class="section-kicker">Мовний різновид</p><h2>Гонконгська кантонська</h2></div></div></div>
-      <div class="result-card"><p>Ціль цього продукту — гонконгська кантонська. Для латинського фонологічного запису використовується Jyutping за схемою Linguistic Society of Hong Kong (LSHK). Китайські ієрогліфи самі по собі не визначають мандаринську вимову: кантонський рушій не використовує Hanyu Pinyin.</p></div>
+
+    <section class="workspace" aria-labelledby="variety-heading">
+      <div class="workspace-bar"><div class="section-title"><div><p class="section-kicker">Мовний різновид</p><h2 id="variety-heading">Гонконгська кантонська</h2></div></div></div>
+      <div class="result-card">
+        <p>Проєкт призначений для тексту гонконгською кантонською, який зазвичай записують традиційними китайськими ієрогліфами. Для латинського запису складів і тонів використовується Jyutping — схема Гонконзького лінгвістичного товариства (LSHK).</p>
+        <p>Однаковий ієрогліф може мати різні читання залежно від мови й контексту. Тому кантонський текст не слід читати за правилами мандаринської мови або перетворювати за допомогою Hanyu Pinyin.</p>
+      </div>
     </section>
-    <section class="workspace">
-      <div class="workspace-bar"><div class="section-title"><div><p class="section-kicker">Послідовність</p><h2>Кантонський фонетичний конвеєр</h2></div></div></div>
-      <div class="result-card"><ol>
-        <li><strong>Кантонський текст.</strong> Вхідні Unicode-символи й початкові позиції зберігаються окремо від результатів вимови.</li>
-        <li><strong>Jyutping.</strong> ToJyutping повертає основне читання й альтернативних кандидатів. Основний вибір рушія не є незалежно ад’юдикованим gold.</li>
-        <li><strong>Структурний аналіз та IPA.</strong> Власний адаптер проєкту розбирає Jyutping на ініціаль, фіналь і тон та формує широку IPA-форму зі збереженням лексичного тону.</li>
-        <li><strong>Українська практична пропозиція.</strong> Окремий IPA-ключований адаптер пропонує українське написання. Непідтримані форми залишаються нерозв’язаними, а форми на перевірці позначаються явно.</li>
-      </ol></div>
+
+    <section class="workspace" aria-labelledby="pipeline-heading">
+      <div class="workspace-bar"><div class="section-title"><div><p class="section-kicker">Послідовність обробки</p><h2 id="pipeline-heading">Від тексту до українського запису</h2></div></div></div>
+      <div class="result-card">
+        <ol>
+          <li><strong>Кантонський текст.</strong> Конвертер зберігає вихідні символи та їхні позиції, щоб можна було зіставити кожен результат із джерелом.</li>
+          <li><strong>Jyutping.</strong> Основний варіант ToJyutping може супроводжуватися альтернативними читаннями. Його ще не звірено з незалежною добіркою перевірених читань.</li>
+          <li><strong>IPA.</strong> Адаптер проєкту розбирає Jyutping на початковий приголосний, голосну й кінцеву частину складу, а також визначає тон. На цій основі він формує широку транскрипцію Міжнародним фонетичним алфавітом (IPA). Лексичний тон зберігається.</li>
+          <li><strong>Українська практична транскрипція.</strong> Наступний адаптер працює на основі IPA й пропонує запис українськими літерами. Якщо звукова форма не підтримується, адаптер не підставляє здогадний відповідник. Форми, що потребують перевірки, позначено окремо.</li>
+        </ol>
+      </div>
     </section>
-    <section class="workspace">
-      <div class="workspace-bar"><div class="section-title"><div><p class="section-kicker">Межі поточної версії</p><h2>Що результат означає — і чого не означає</h2></div></div></div>
-      <div class="result-card"><ul>
-        <li>Це експериментальна дослідницька реалізація, а не затверджений стандарт української кантонської транскрипції.</li>
-        <li>Вивід розділяє склади; перевіреної лексичної сегментації слів наразі немає.</li>
-        <li>Тонові сандхі та повна просодія фрази не моделюються.</li>
-        <li>Незалежний IPA gold-корпус і вимір точності ще відсутні; згода двох рушіїв сама по собі не доводить правильність.</li>
-        <li>Українські відповідники потребують незалежної перевірки фахівцями з кантонської фонетики й української орфографії та оцінки носіями української.</li>
-      </ul></div>
+
+    <section class="workspace" aria-labelledby="limits-heading">
+      <div class="workspace-bar"><div class="section-title"><div><p class="section-kicker">Точність і обмеження</p><h2 id="limits-heading">Що можна зрозуміти з результату</h2></div></div></div>
+      <div class="result-card">
+        <ul>
+          <li><strong>Це дослідницький прототип.</strong> Українська практична транскрипція ще не є затвердженим стандартом.</li>
+          <li><strong>Результат поділено на склади.</strong> Перевіреної лексичної сегментації слів поки немає.</li>
+          <li><strong>Тонові зміни у фразі не моделюються.</strong> Збереження лексичного тону не означає, що враховано тонове сандхі — зміни тону під час мовлення — та інтонацію речення.</li>
+          <li><strong>Незалежної перевірки IPA поки немає.</strong> Немає еталонного набору IPA-транскрипцій, перевірених незалежними фахівцями. Збіг двох програм сам по собі не доводить правильності.</li>
+          <li><strong>Український запис потребує фахового оцінювання.</strong> Його мають перевірити фахівці з кантонської фонетики й української орфографії, а зрозумілість — оцінити носії української.</li>
+        </ul>
+      </div>
     </section>
+
     <section class="feedback-panel">
-      <div class="feedback-copy"><p class="section-kicker">Джерела й специфікації</p><h2>Дослідницька документація</h2><p>Правила, походження даних, ліцензії та статуси перевірок зафіксовано в окремих специфікаціях.</p></div>
-      <div class="feedback-link"><a href="https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/blob/main/docs/CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md">Контракт фонологічних токенів ↗</a><a href="https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/blob/main/docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md">Українська практична пропозиція ↗</a><a href="https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/blob/main/docs/CANTONESE-ENGINE-SOURCE-RESEARCH.md">Дослідження рушіїв і джерел ↗</a><a href="https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/blob/main/docs/CANTONESE-ADAPTATION-AUDIT.md">Аудит адаптації ↗</a></div>
+      <div class="feedback-copy"><p class="section-kicker">Першоджерела й технічні правила</p><h2>Документація дослідження</h2><p>Тут зібрано детальні специфікації, походження даних, ліцензії та результати перевірок.</p></div>
+      <div class="feedback-link">
+        <a href="https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/blob/main/docs/CANTONESE-PHONOLOGICAL-TOKEN-CONTRACT.md">Як описуються звукові одиниці ↗</a>
+        <a href="https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/blob/main/docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md">Правила української транскрипції ↗</a>
+        <a href="https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/blob/main/docs/CANTONESE-ENGINE-SOURCE-RESEARCH.md">Джерела й дослідження рушіїв ↗</a>
+        <a href="https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/blob/main/docs/CANTONESE-ADAPTATION-AUDIT.md">Аудит української адаптації ↗</a>
+      </div>
     </section>
-    <footer class="site-footer"><div><strong>КАНТОНСЬКА → JYUTPING → IPA → УКРАЇНСЬКА</strong><span>Основний фонетичний конвеєр цього проєкту.</span></div><div><a href="./index.html">Відкрити кантонський конвертер</a><a href="./THIRD_PARTY_NOTICES.md">Ліцензії та атрибуція</a></div></footer>
+    <footer class="site-footer"><div><strong>КАНТОНСЬКА → JYUTPING → IPA → УКРАЇНСЬКА</strong><span>Послідовність етапів у цьому проєкті.</span></div><div><a href="./index.html">Відкрити конвертер</a><a href="./THIRD_PARTY_NOTICES.md">Ліцензії та атрибуція</a></div></footer>
   </main>
 </body>
 </html>

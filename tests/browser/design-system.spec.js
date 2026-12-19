@@ -50,7 +50,7 @@ test('redesign color tokens preserve WCAG AA contrast for core text and action p
 test('Cantonese result panels remain readable and fit supported mobile widths', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Спробувати приклад' }).click();
+  await page.getByRole('button', { name: 'Вставити приклад' }).click();
   const cards = page.locator('.cantonese-results > .result-card');
   await expect(cards).toHaveCount(3);
   for (const width of [320, 360, 390, 430, 1280]) {
@@ -70,7 +70,7 @@ test('shared redesign tokens load on the methodology page without changing its c
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto('/cantonese-methodology.html');
   await expect(page.getByRole('link', { name: /мандаринська/iu })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: /Від Jyutping/u })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Від кантонського тексту/u })).toBeVisible();
 
   const styles = await page.evaluate(() => ({
     accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),

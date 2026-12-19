@@ -9,3 +9,7 @@ The repository includes an original project skill at `.agents/skills/anti-ai-slo
 - [Addy Osmani Agent Skills](https://github.com/addyosmani/agent-skills) — repository declares MIT; frontend engineering, accessibility and simplification.
 
 These references are not runtime dependencies and are not shipped in the website bundle. Consult each upstream LICENSE before separately copying its files.
+
+## Content and editorial skill
+
+The repository includes an original content skill at `.agents/skills/cantonese-content/SKILL.md`. It governs clear Ukrainian microcopy, terminology consistency, evidence-gated linguistic claims and plain-language explanations. It is project-authored, adds no runtime dependency and does not redistribute third-party skill text.
