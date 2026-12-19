@@ -97,7 +97,7 @@ test('content skill uses valid Markdown and covers all public page classes', asy
 test('homepage tells first-time readers this is transcription, not translation', async () => {
   const html = await read('index.html');
   assert.match(html, /Гонконгська кантонська → Jyutping → IPA → українська/u);
-  assert.match(html, /Введіть або вставте кантонський текст/u);
+  assert.match(html, /Введіть або вставте текст гонконгською кантонською/u);
   assert.match(html, /не переклад/u);
   assert.match(html, /локально у вашому браузері/u);
   assert.match(html, /href="\.\/docs\/USER-GUIDE\.md"/u);
@@ -117,7 +117,7 @@ test('methodology distinguishes LSHK romanization from the selected IPA conventi
   const html = await read('cantonese-methodology.html');
   assert.match(html, /Jyutping — схема романізації/u);
   assert.match(html, /PyCantonese 5\.0\.0/u);
-  assert.match(html, /не є офіційною IPA-таблицею LSHK/u);
+  assert.match(html, /не офіційн.{0,30}IPA-таблиц.{0,30}LSHK/u);
   assert.match(html, /LINGUISTIC-EVIDENCE-CROSSCHECK/u);
 });
 
@@ -134,4 +134,17 @@ test('README opening sets the right expectation for users', async () => {
   const readme = await read('README.md');
   assert.match(readme, /не перекладає значення/u);
   assert.match(readme, /транскрибує вимову/u);
+});
+
+
+test('first-party guide is a built public route and covers the main user questions', async () => {
+  const guide = await read('cantonese-guide.html');
+  const vite = await read('vite.config.js');
+  assert.match(vite, /cantoneseGuide: 'cantonese-guide\.html'/u);
+  assert.match(guide, /Як користуватися/u);
+  assert.match(guide, /не перекладає значення/u);
+  assert.match(guide, /Jyutping — романізація/u);
+  assert.match(guide, /PyCantonese 5\.0\.0/u);
+  assert.match(guide, /експериментальне наближення/u);
+  assert.match(guide, /Текст залишається у браузері/u);
 });
