@@ -201,3 +201,8 @@ The follow-up also downgraded the /kʷ/ → кв and /w/ → в onset rows to RE
 ## Owner decision: aspiration marker — 2026-12-19
 
 The project owner has selected the ASCII apostrophe `'` as the sole practical-orthography marker for Cantonese aspiration. Use `п'`, `т'`, `к'`, `ц'` and `кв'` for the corresponding aspirated onset proposals. The marker is not the Ukrainian letter `х`: do not use `х` in place of the apostrophe in aspirated outputs. Ukrainian `х` remains a genuine segmental mapping for IPA /x/ only. This is a project-level orthographic convention; its reader usability still requires empirical evaluation, but the choice of marker itself is no longer open.
+
+
+## Final Ukrainian adapter status — 2026-12-19
+
+PR #9 is merged into `main` (merge commit `c699ee01e03d8546690530e9cb77ba52ee9bccd7`). The current documentation closeout is on `main` at `5a74831286b6aa7f9fa0f8261caa7dc5dc51d108`. The owner-selected ASCII apostrophe is implemented for every aspirated onset in the adapter table: /pʰ/ → `п'`, /tʰ/ → `т'`, /kʰ/ → `к'`, /tsʰ/ → `ц'`, /kʷʰ/ → `кв'`; /x/ remains `х`. Canonical and Python package JSON data are synchronized. Exact implementation-head Quality CI 50486042542 passed 5/5 jobs, and GitHub Pages deployment 50486537113 succeeded at https://clippyfirst.github.io/Cantonese-Ukrainian-Phonetic-System/ . Benchmark runner 50486537115 completed 3/3 jobs. The post-merge Quality run 50486537154 was cancelled and is not counted. Reader-usability and the other documented phonological/research questions remain open; this is not a release-ready linguistic standard.
