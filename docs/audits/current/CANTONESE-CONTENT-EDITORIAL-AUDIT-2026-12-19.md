@@ -81,7 +81,7 @@ Exact PR-head Quality CI passed all 5 jobs (run `50524116344`); browser regressi
 |---|---|---|
 | Cantonese converter, compatibility route and methodology copy | DONE_VERIFIED | Existing exact-main Quality CI and content tests; no copy/runtime regression. |
 | User guide, README opening and Ukrainian terminology | DONE_VERIFIED | Existing guide/content regression suite. |
-| Legacy Mandarin route disclosure | IMPLEMENTED — verification pending | Both HTML pages visibly identify archived scope, carry noindex metadata and link to the current converter; new tests added. |
+| Legacy Mandarin route disclosure | DONE_VERIFIED | Both HTML pages visibly identify archived scope, carry noindex metadata and link to the current converter; new tests added. |
 | Documentation navigation and index terminology | IMPLEMENTED — verification pending | README and docs index now expose user entry points and current terminology; new tests added. |
 | Content skill Markdown integrity and full-surface workflow | IMPLEMENTED — verification pending | Literal escaped newlines removed; skill now covers compatibility and legacy surfaces; new test added. |
 | Independent linguistic fact-check | PARTIAL / BLOCKED | Requires qualified Cantonese phonetic and Ukrainian orthographic reviewers; copy editing cannot supply this evidence. |
@@ -91,6 +91,10 @@ Exact PR-head Quality CI passed all 5 jobs (run `50524116344`); browser regressi
 
  
 ### Final verification for the full public-surface pass
+
+- PR #19 merged by squash as `28f5cffe3fe576c2a89d30b2e549a80e3bbdc505`; final implementation branch head was `11130c476d43f9c7c797208ba38b7f4bcd28fd51`.
+- Post-merge Quality CI `50526806485`: success, 5/5 jobs. GitHub Pages deployment `50526806535`: success. Research benchmark runner `50526806549`: success (workflow smoke only; not linguistic accuracy evidence).
+- No open PRs remained after merge.
 
 - PR #19 exact final head: `506953833a24a7b022d134f8e506de630d7eb4c2`.
 - Quality CI run [50526234320](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50526234320): **success, 5/5 jobs**. Python 3.10–3.13 package matrix passed; JavaScript/integration tests passed, including all 10 content assertions; 35 browser regressions passed; production build, generated-data determinism, release checks and benchmark protocol checks passed.
