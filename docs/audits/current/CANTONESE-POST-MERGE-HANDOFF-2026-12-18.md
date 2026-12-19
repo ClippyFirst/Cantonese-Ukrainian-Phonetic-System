@@ -257,3 +257,15 @@ A dedicated content pass follows the anti-AI-slop visual refinement. The project
 - Live verification after deployment: converter and methodology URLs both returned HTTP 200 and exposed the updated Ukrainian copy, headings and terminology.
 - Final-main screenshot artifact: `17319020887`; the corresponding PR-head visual artifact was manually inspected at 320/360/390/430/1280 px.
 - No open pull requests remained after PR #15 merge at this verification point.
+
+
+## Public content editorial-quality pass — 2026-12-19
+
+- Dedicated branch: `content/editorial-quality-pass-2026-12-19`, based on `bdf528b5d68d7d97de0e63906337a1769c3bcac8`.
+- Reused the existing Cantonese content skill and anti-AI-slop skill; refined the content skill with the owner-selected ASCII apostrophe convention, Jyutping romanization terminology, engine-candidate caution and localized technical labels.
+- Rewrote `docs/USER-GUIDE.md` around the reader's tasks and accurately explained Jyutping, broad IPA, experimental Ukrainian transcription, aspiration apostrophe, unresolved mappings, syllable spacing, tone-sandhi limits and privacy.
+- Localized source-offset table headings in `index.html` and `cantonese.html`; clarified alternative readings and Ukrainian output. Kept the compatibility page synchronized with the homepage.
+- Reconciled the README opening status and product summary into Ukrainian; retained English in deeper engineering material where appropriate.
+- Added content regression coverage for the user guide, apostrophe decision and technical labels. Exact-head CI and Pages deployment are pending PR review.
+- Audit and status ledger: [Public content and editorial audit](./CANTONESE-CONTENT-EDITORIAL-AUDIT-2026-12-19.md).
+- No engine, IPA, mapping, benchmark or conversion behavior changes. Linguistic expert review and reader evaluation remain separate blockers; this editorial pass does not certify transcription accuracy.

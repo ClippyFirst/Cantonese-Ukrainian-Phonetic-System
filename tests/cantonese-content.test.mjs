@@ -44,3 +44,19 @@ test('methodology avoids unexplained syllable jargon and makes tone-sandhi limit
   assert.match(html, /зміни тону під час мовлення/u);
   assert.doesNotMatch(html, /фіналь/u);
 });
+
+test('user guide uses current Ukrainian terminology and owner-selected aspiration marker', async () => {
+  const guide = await read('docs/USER-GUIDE.md');
+  assert.match(guide, /українська практична транскрипція/u);
+  assert.match(guide, /апостроф/u);
+  assert.match(guide, /сандхі/u);
+  assert.doesNotMatch(guide, /українську пропозиці/u);
+  assert.doesNotMatch(guide, /IPA gold/u);
+});
+
+test('technical token table uses reader-facing Ukrainian labels', async () => {
+  const html = await read('index.html');
+  assert.match(html, /Позиції в кодових точках/u);
+  assert.match(html, /Позиції UTF-16/u);
+  assert.doesNotMatch(html, /Code-point span|UTF-16 span/u);
+});

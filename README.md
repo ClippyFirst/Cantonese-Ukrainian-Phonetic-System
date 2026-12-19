@@ -2,7 +2,7 @@
 
 **Гонконгська кантонська вимова → LSHK Jyutping → IPA → українська практична транскрипція.**
 
-**Статус: Cantonese is the default product and home page; not release-ready.** The root route [`index.html`](./index.html) and [`cantonese.html`](./cantonese.html) open the Hong Kong Cantonese converter. The inherited Mandarin implementation is isolated at [`mandarin.html`](./mandarin.html) as repository-only historical source; it is excluded from the production build and not linked from the Cantonese UI. The Cantonese route converts text through ToJyutping primary/candidate readings → project IPA adapter → experimental Ukrainian practical transcription. It is a research prototype; source reproducibility, independent IPA validation, word segmentation and expert review remain open.
+**Статус: експериментальний дослідницький прототип; не готовий до лінгвістично підтвердженого релізу.** Головна сторінка [`index.html`](./index.html) і сумісний маршрут [`cantonese.html`](./cantonese.html) відкривають конвертер гонконгської кантонської. Успадковану реалізацію мандаринської збережено в [`mandarin.html`](./mandarin.html) як історичний матеріал репозиторію; її не включено до виробничої збірки й не пов'язано з кантонським інтерфейсом. Кантонський маршрут обробляє текст послідовно: основне читання та альтернативи ToJyutping → адаптер IPA проєкту → експериментальна українська практична транскрипція. Відкритими залишаються відтворюваність джерельних даних, незалежна перевірка IPA, сегментація слів і фахове оцінювання.
 
 ## Interface and visual identity
 
