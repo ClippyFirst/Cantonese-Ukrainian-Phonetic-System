@@ -269,3 +269,13 @@ A dedicated content pass follows the anti-AI-slop visual refinement. The project
 - Added content regression coverage for the user guide, apostrophe decision and technical labels. Exact-head CI and Pages deployment are pending PR review.
 - Audit and status ledger: [Public content and editorial audit](./CANTONESE-CONTENT-EDITORIAL-AUDIT-2026-12-19.md).
 - No engine, IPA, mapping, benchmark or conversion behavior changes. Linguistic expert review and reader evaluation remain separate blockers; this editorial pass does not certify transcription accuracy.
+
+
+## Public content editorial pass — final verification
+
+- PR #17 merged by squash to `main` as `f6104f4e67fc113166232ce6a46df75a66b2cb6d`.
+- Exact PR-head Quality CI `50524116344` passed 5/5 jobs, including Python 3.10–3.13, JavaScript tests and 35 browser regressions. Final-main Quality CI `50524378198` passed 5/5 jobs.
+- GitHub Pages deployment `50524378199` and research benchmark runner `50524378235` succeeded on the final main commit.
+- The first PR CI run failed only because a newly written assertion expected different grammar for the word “сандхі”; corrected the assertion and reran the complete suite successfully. This was a test expectation defect, not a product defect.
+- Public content audit: [Cantonese content editorial audit](./CANTONESE-CONTENT-EDITORIAL-AUDIT-2026-12-19.md). The audit's guide, labels, README and skill-refinement tasks are DONE_VERIFIED.
+- Remaining linguistic validation (independent Cantonese IPA gold, specialist Ukrainian phonology/orthography review and native-reader evaluation) remains separate and BLOCKED/PARTIAL; editorial clarity does not validate the transcription itself.
