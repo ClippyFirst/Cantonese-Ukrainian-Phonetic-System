@@ -1227,3 +1227,13 @@ CI evidence update — 2026-12-19:
 ## Owner decision: aspiration marker — 2026-12-19
 
 The project owner has selected the ASCII apostrophe `'` as the sole practical-orthography marker for Cantonese aspiration. Use `п'`, `т'`, `к'`, `ц'` and `кв'` for the corresponding aspirated onset proposals. The marker is not the Ukrainian letter `х`: do not use `х` in place of the apostrophe in aspirated outputs. Ukrainian `х` remains a genuine segmental mapping for IPA /x/ only. This is a project-level orthographic convention; its reader usability still requires empirical evaluation, but the choice of marker itself is no longer open.
+
+
+## Ukrainian adapter execution closeout — 2026-12-19
+
+- PR #9 merged to `main` as `c699ee01e03d8546690530e9cb77ba52ee9bccd7`; latest documentation-only main commit: `12f4d1986e2000f42d64c6e2c84ef8d4c7b1ff91`.
+- Aspiration mapping is DONE_VERIFIED in canonical and packaged data: /pʰ/ → `п'`, /tʰ/ → `т'`, /kʰ/ → `к'`, /tsʰ/ → `ц'`, /kʷʰ/ → `кв'`. The marker is ASCII apostrophe; /x/ remains `х`. Practical transcription spec and audit wording now match.
+- Passing code/test evidence: Quality CI run 50486042542 on implementation head `9e6756bf0e95b4ace9fc01a63dbc7795e2a9bae9`, 5/5 jobs, including Python 3.10, 3.11, 3.12 and 3.13 plus the integrated verify job. Later changes in that PR were documentation-only.
+- Hosting: GitHub Pages deploy run 50486537113 succeeded for merge commit `c699ee01e03d8546690530e9cb77ba52ee9bccd7`; URL https://clippyfirst.github.io/Cantonese-Ukrainian-Phonetic-System/ . The subsequent `12f4d19` change is docs-only and does not alter the deployed app.
+- Research benchmark runner 50486537115 completed successfully (3/3 jobs). Post-merge Quality run 50486537154 was cancelled and is not claimed as passing; the exact implementation head run above is the verification evidence.
+- Remaining acceptance: controlled native-reader evaluation of apostrophe aspiration and unresolved /ŋ/, /kʷ/, /w/, front-rounded vowels, lexical segmentation/prosody, source reproducibility and IPA gold adjudication. Product remains a partial research prototype, not release-ready.
