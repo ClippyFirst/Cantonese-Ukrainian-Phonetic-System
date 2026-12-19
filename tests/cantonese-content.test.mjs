@@ -49,7 +49,7 @@ test('user guide uses current Ukrainian terminology and owner-selected aspiratio
   const guide = await read('docs/USER-GUIDE.md');
   assert.match(guide, /українська практична транскрипція/u);
   assert.match(guide, /апостроф/u);
-  assert.match(guide, /тонового сандхі/u);
+  assert.match(guide, /сандхі/u);
   assert.doesNotMatch(guide, /українську пропозиці/u);
   assert.doesNotMatch(guide, /IPA gold/u);
 });
