@@ -11,6 +11,10 @@ with _DATA.joinpath("ukrainian-rime-proposal.json").open("r", encoding="utf-8") 
     _RIMES = {row["ipa"]: row for row in json.load(stream)["rows"]}
 with _DATA.joinpath("ukrainian-onset-proposal.json").open("r", encoding="utf-8") as stream:
     _ONSETS = {row["ipa"]: row for row in json.load(stream)["rows"]}
+
+# Syllable-local orthography: Ukrainian я, ю, є, ї encode /j/ + vowel.
+# The text product currently separates syllables and does not claim word segmentation.
+_IOTATED_ONSET_VOWELS = (("aː", "я"), ("ɐ", "я"), ("ɛ", "є"), ("i", "ї"), ("u", "ю"))
 with _DATA.joinpath("ukrainian-rime-proposal.json").open("r", encoding="utf-8") as stream:
     _SYLLABIC_NASALS = {row["ipa"]: row for row in json.load(stream)["syllabicNasals"]}
 
@@ -38,7 +42,7 @@ def transcribe_ipa_syllable(*, onset_ipa: str = "", rime_ipa: str, lexical_tone:
     neutralizations.extend(rime.get("neutralizes", []))
     return {
         "status": status,
-        "output": onset["ukrainian"] + rime["ukrainian"],
+        "output": output,\n        "orthographyRule": orthography_rule,
         "sourceIPA": onset_ipa + rime_ipa,
         "onsetIpa": onset_ipa,
         "rimeIpa": rime_ipa,
