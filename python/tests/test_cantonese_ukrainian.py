@@ -22,7 +22,7 @@ def test_ipa_first_consonant_mappings():
     onset_data_path = Path(__file__).parents[1] / "src/cantonese_ukrainian/data/ukrainian-onset-proposal.json"
     onset_data = json.loads(onset_data_path.read_text(encoding="utf-8"))
     for row in onset_data["rows"]:
-        assert transcribe_ipa_syllable(onset_ipa=row["ipa"], rime_ipa="aː")["output"] == row["ukrainian"] + "а"
+        assert transcribe_ipa_syllable(onset_ipa=row["ipa"], rime_ipa="aː")["output"] == ("я" if row["ipa"] == "j" else row["ukrainian"] + "а")
 
 
 def test_tone_is_metadata_not_orthographic_stress():
