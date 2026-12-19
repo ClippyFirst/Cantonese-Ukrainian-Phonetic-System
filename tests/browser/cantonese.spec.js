@@ -56,3 +56,15 @@ test('the public user guide is reachable from the converter and explains the out
   await expect(page.getByText(/не перекладає значення речення/u)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Текст залишається у браузері' })).toBeVisible();
 });
+
+
+test('the public guide remains readable on a narrow mobile viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('/cantonese-guide.html');
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+  }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+  await expect(page.getByRole('heading', { name: 'Від тексту до результату' })).toBeVisible();
+});
