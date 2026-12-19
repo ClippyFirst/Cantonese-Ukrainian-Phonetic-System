@@ -196,3 +196,8 @@ The project remains an engineering-verified research prototype, not a linguistic
 
 
 The follow-up also downgraded the /kʷ/ → кв and /w/ → в onset rows to REVIEW_REQUIRED. Their IPA keys and output candidates remain intact, but Ukrainian в is /ʋ/ and cannot be assumed to reproduce Cantonese [w] identically in every environment. Canonical and Python package onset JSON files are synchronized; regression tests guard both statuses.
+
+
+## Owner decision: aspiration marker — 2026-12-19
+
+The project owner has selected the ASCII apostrophe `'` as the sole practical-orthography marker for Cantonese aspiration. Use `п'`, `т'`, `к'`, `ц'` and `кв'` for the corresponding aspirated onset proposals. The marker is not the Ukrainian letter `х`: do not write `пх/тх/кх/цх/квх` to represent aspiration. Ukrainian `х` remains a genuine segmental mapping for IPA /x/ only. This is a project-level orthographic convention; its reader usability still requires empirical evaluation, but the choice of marker itself is no longer open.
