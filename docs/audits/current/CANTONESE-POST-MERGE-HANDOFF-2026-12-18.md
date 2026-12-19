@@ -234,3 +234,15 @@ A dedicated content pass follows the anti-AI-slop visual refinement. The project
 - README terminology now consistently calls the Ukrainian output experimental practical transcription.
 - Added copy/terminology regression tests; CI verification is pending at this handoff revision.
 - Scope is content and documentation only. No phonetic engine, IPA data or conversion behavior changed.
+
+
+## Content skill and public copy handoff — 2026-12-19
+
+- PR #15: `content: refine Cantonese copy and methodology for clarity`.
+- Added original project skill `.agents/skills/cantonese-content/SKILL.md` and registered it in `docs/THIRD_PARTY_SKILLS.md`.
+- Updated `index.html`, `cantonese.html`, `cantonese-methodology.html`, and README terminology; converter aliases now stay synchronized.
+- Added `tests/cantonese-content.test.mjs`; updated methodology and browser tests for current labels/headings.
+- Final PR-head Quality CI `50510004705`: all 5 jobs passed; JS tests 70/70, browser 35/35, Python 3.10–3.13 matrix passed, targeted 7/7 and 8/8.
+- Screenshot artifact `17318273264` reviewed at mobile widths 320/360/390/430 and desktop 1280.
+- Scope was editorial, documentation and tests only. No engine or linguistic mapping changes.
+- The Ukrainian practical transcription remains experimental and not release-ready as a standard.

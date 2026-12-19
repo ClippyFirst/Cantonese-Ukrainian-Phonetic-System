@@ -108,3 +108,18 @@ Physical-device testing and manual NVDA/VoiceOver/TalkBack sessions were not per
 - Added `tests/cantonese-content.test.mjs` to guard public terminology and evidence-safe wording; updated the methodology page contract test.
 - No phonetic engine, IPA adapter, mappings, datasets or conversion behavior changed.
 - Verification status is pending until exact-branch Quality CI and browser tests complete. Do not infer content correctness from the presence of these tests alone.
+
+
+## Editorial/content closeout — 2026-12-19
+
+**Status: DONE_VERIFIED for the scoped public-copy refinement.**
+
+- PR #15 adds the project-authored `.agents/skills/cantonese-content/SKILL.md` and registers it in `docs/THIRD_PARTY_SKILLS.md`. The skill is original project guidance; no third-party skill source text or runtime dependency was copied.
+- Updated both public converter entry points (`index.html` and `cantonese.html`) to use the same Ukrainian copy and interaction labels.
+- Rewrote the public methodology page to explain the Hong Kong variety, Jyutping, broad IPA and Ukrainian practical transcription without unexplained “final” jargon or promotional filler.
+- Clarified that the Ukrainian output is experimental; the source reading selection lacks independent reference adjudication; word segmentation and phrase-level tone sandhi are not modelled; IPA lacks independent expert-checked reference records; Ukrainian orthography still needs specialist and reader evaluation.
+- Updated README terminology and third-party skill register. Added content/terminology regression tests and synchronized browser expectations with the revised copy.
+- Exact PR head `b10b8fdf4788ea26671232e8e23887f891ff9926`: Quality CI run `50510004705` succeeded (5/5 jobs); JavaScript tests 70/70, targeted suites 7/7 and 8/8, browser regression 35/35, Python 3.10–3.13 matrix all successful.
+- Visual artifact `17318273264` was manually inspected at 320, 360, 390, 430 and 1280 px. No horizontal overflow or copy collisions were observed in the reviewed captures.
+- No phonetic engine, Jyutping data, IPA mappings, Ukrainian adapter logic or runtime conversion behavior changed.
+- Remaining out-of-scope research gates remain: independent linguistic IPA/reference corpus, expert validation and native-reader usability assessment. These are not resolved by editorial copy changes.

@@ -57,7 +57,19 @@
 
 ## Verification
 
-- [ ] Run `npm test`.
-- [ ] Run the targeted browser tests for the Cantonese root and methodology route.
-- [ ] Run build and release checks if environment permits.
-- [ ] Inspect the final diff and ensure phonetic engine/data files are unchanged.
+- [x] Run repository JavaScript tests (70/70 passed).
+- [x] Run browser regression tests (35/35 passed), including converter aliases and methodology screenshots.
+- [x] Quality CI build, release checks and Python 3.10–3.13 matrix passed.
+- [x] Inspect the final scope: no phonetic engine, IPA mapping, Ukrainian adapter logic or dataset files changed.
+
+
+## Verified outcome
+
+- Exact tested PR head: `b10b8fdf4788ea26671232e8e23887f891ff9926`.
+- Quality CI run: `50510004705` — success, 5/5 jobs.
+- JavaScript tests: 70 passed, 0 failed.
+- Browser regression: 35 passed.
+- Additional targeted suites: 7 passed and 8 passed.
+- Python package matrix: Python 3.10, 3.11, 3.12 and 3.13 all passed.
+- Visual QA artifact: `17318273264`, manually reviewed at 320/360/390/430/1280 px.
+- Scope remained public copy, content skill, docs and tests; no phonetic-engine or dataset changes.
