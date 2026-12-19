@@ -17,10 +17,10 @@ test('capture reviewable screenshots of the Cantonese-first interface at mobile 
   for (const viewport of viewports) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: /Кантонська вимова/u })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Почуй кантонську/u })).toBeVisible();
     await page.screenshot({ path: `${outputDirectory}/cantonese-empty-${viewport.label}.png`, fullPage: true, animations: 'disabled' });
 
-    await page.getByRole('button', { name: 'Приклад' }).click();
+    await page.getByRole('button', { name: 'Спробувати приклад' }).click();
     await expect(page.locator('#cantonese-results')).toBeVisible();
     await page.screenshot({ path: `${outputDirectory}/cantonese-results-${viewport.label}.png`, fullPage: true, animations: 'disabled' });
 
@@ -35,6 +35,8 @@ test('keyboard navigation reaches Cantonese input and conversion controls', asyn
   const input = page.getByRole('textbox', { name: 'Введіть текст гонконгською кантонською' });
   await input.focus();
   await page.keyboard.type('香港人講廣東話');
+  await expect(page.locator('#cantonese-results')).toBeHidden();
+  await page.getByRole('button', { name: 'Перетворити текст' }).click();
   await expect(page.locator('#cantonese-results')).toBeVisible();
   for (const selector of ['#cantonese-input', '#cantonese-convert', '#cantonese-example', '#cantonese-clear']) {
     const control = page.locator(selector);
@@ -68,6 +70,8 @@ test('long mixed-script Cantonese input remains visible/u without horizontal ove
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await page.locator('#cantonese-input').fill(('香港人講廣東話。 Jyutping / IPA: tɕʰ / Україна 🙂\\n').repeat(8));
+    await expect(page.locator('#cantonese-results')).toBeHidden();
+    await page.getByRole('button', { name: 'Перетворити текст' }).click();
     await expect(page.locator('#cantonese-results')).toBeVisible();
     const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
