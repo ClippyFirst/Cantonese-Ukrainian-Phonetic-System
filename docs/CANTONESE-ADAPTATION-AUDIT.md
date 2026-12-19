@@ -716,6 +716,6 @@ This follow-up supersedes no source-language IPA decisions; it corrects only the
 - The /uy/, /ɵy/, /ɔy/ rime spellings now retain their initial nucleus as уй/ий/ой; these rounded-vowel approximations remain REVIEW_REQUIRED.
 - /kʷ/ → кв and /w/ → в are now REVIEW_REQUIRED rather than PROPOSED because Ukrainian /ʋ/ is not a dedicated /w/ phoneme and the approximation needs reader review.
 - Aspirated stop notation and /ŋ/ → нг remain REVIEW_REQUIRED. The open draft shared target-policy PR #11 in Ukrainian-Phonetic-Inventory was inspected but not treated as merged or validated.
-- Implementation and tests are in PR #9. The first CI attempt failed because the generated Python rime data copy was stale; the copy has been synchronized. Exact-head CI remains the acceptance gate.
+- Implementation and tests are in PR #9. The first CI attempt exposed a stale generated Python rime data copy; this was synchronized. Exact-head Quality CI [50467327844](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50467327844) then passed 5/5 jobs on commit 716ee172adf2b8cd3a6ef061e6e2d7795f87e1e9, including all 31 browser tests. Software acceptance is verified; linguistic/native-reader acceptance remains open.
 
 See [the detailed Ukrainian philological review](./CANTONESE-UKRAINIAN-PHILOLOGICAL-REVIEW-2026-12-19.md).
