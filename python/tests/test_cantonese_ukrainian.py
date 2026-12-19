@@ -21,6 +21,9 @@ def test_ipa_first_consonant_mappings():
 
     onset_data_path = Path(__file__).parents[1] / "src/cantonese_ukrainian/data/ukrainian-onset-proposal.json"
     onset_data = json.loads(onset_data_path.read_text(encoding="utf-8"))
+    assert next(row for row in onset_data["rows"] if row["ipa"] == "kʷ")["status"] == "REVIEW_REQUIRED"
+    assert next(row for row in onset_data["rows"] if row["ipa"] == "w")["status"] == "REVIEW_REQUIRED"
+
     for row in onset_data["rows"]:
         assert transcribe_ipa_syllable(onset_ipa=row["ipa"], rime_ipa="aː")["output"] == ("я" if row["ipa"] == "j" else row["ukrainian"] + "а")
 
