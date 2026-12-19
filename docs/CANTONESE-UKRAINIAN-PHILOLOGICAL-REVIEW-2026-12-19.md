@@ -27,7 +27,7 @@ The orthographic layer is implemented in both JavaScript and Python. It returns 
 
 ## Relationship to the Chinese–Ukrainian repository
 
-The inherited Mandarin systems (Кірносова, Кірносова—Цісар, НАНУ) are not Cantonese transcription systems. Their Pinyin correspondences are not imported as Cantonese phonetic rules. Reusable Ukrainian conventions are taken only where independently justified by Ukrainian orthography and phonology.
+The inherited Mandarin systems (Кірносова, Кірносова—Цісар, НАНУ) are not Cantonese transcription systems. The source table does contain orthographic spellings such as Pinyin ya → я, ye → є, yi → ї, while yu differs by column (юй / ю / юй). These are useful comparative evidence that Ukrainian iotated letters have been used in practical transcription, but they are not transferable as Cantonese phonetic rules: Mandarin Pinyin y is an orthographic device, whereas Jyutping j is an actual Cantonese onset /j/ in the IPA pipeline. Reusable Ukrainian conventions are taken only where independently justified by Ukrainian orthography and phonology.
 
 The separate Ukrainian Phonetic Inventory PR #11 (shared foreign-target policy) is still a draft and has no verified exact-head CI evidence in the inspected state. Its proposed ASCII apostrophe for aspiration is therefore **not** silently adopted here. It is a candidate for future review, not an accepted rule.
 
@@ -44,4 +44,6 @@ The separate Ukrainian Phonetic Inventory PR #11 (shared foreign-target policy) 
 
 ## Verification boundary
 
-No tests are claimed as passed in this document before CI runs on the exact branch head. A successful code test establishes implementation consistency, not native-reader acceptance or transcription accuracy. The repository remains a research prototype and is not release-ready as a validated transcription standard.
+The first PR workflow attempt on head 878bffc82ac99b4afe92e69fe25c6d0eef9f084d (run 50467118017) exposed a packaging-data synchronization defect: Python tests loaded the stale generated copy of the rime proposal, so the new uy/ɵy/ɔy expectations disagreed with the canonical source data. The generated Python package copy was synchronized in commit 66541dc9d746725d075829a11f43591c9b0c6c77. A new exact-head Quality run (50467161034) was queued at the time of this update; no passing result is claimed until it completes.
+
+A successful code test establishes implementation consistency, not native-reader acceptance or transcription accuracy. The repository remains a research prototype and is not release-ready as a validated transcription standard.
