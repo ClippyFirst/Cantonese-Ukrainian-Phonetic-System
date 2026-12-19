@@ -4,6 +4,15 @@
 
 **Статус: експериментальний дослідницький прототип; не готовий до лінгвістично підтвердженого релізу.** Головна сторінка [`index.html`](./index.html) і сумісний маршрут [`cantonese.html`](./cantonese.html) відкривають конвертер гонконгської кантонської. Успадковану реалізацію мандаринської збережено в [`mandarin.html`](./mandarin.html) як історичний матеріал репозиторію; її не включено до виробничої збірки й не пов'язано з кантонським інтерфейсом. Кантонський маршрут обробляє текст послідовно: основне читання та альтернативи ToJyutping → адаптер IPA проєкту → експериментальна українська практична транскрипція. Відкритими залишаються відтворюваність джерельних даних, незалежна перевірка IPA, сегментація слів і фахове оцінювання.
 
+## Для користувачів
+
+- [Відкрити кантонський конвертер](./index.html)
+- [Посібник користувача](./docs/USER-GUIDE.md)
+- [Методика роботи конвертера](./cantonese-methodology.html)
+- [Повний індекс документації](./docs/INDEX.md)
+
+Успадковані сторінки мандаринського конвертера (`mandarin.html`, `methodology.html`) збережені лише як історичний матеріал і не входять до поточної збірки.
+
 ## Interface and visual identity
 
 The Cantonese converter now uses a Hong Kong harbour-inspired visual system, a clearer input → Jyutping → IPA → Ukrainian hierarchy, explicit conversion, and progressive disclosure for technical limitations. The audit and verification ledger are in [Cantonese UI/UX audit and redesign](./docs/audits/current/CANTONESE-UI-UX-AUDIT-AND-REDESIGN-2026-12-19.md).

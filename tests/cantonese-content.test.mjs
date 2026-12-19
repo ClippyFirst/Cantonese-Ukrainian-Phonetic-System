@@ -60,3 +60,35 @@ test('technical token table uses reader-facing Ukrainian labels', async () => {
   assert.match(html, /Позиції UTF-16/u);
   assert.doesNotMatch(html, /Code-point span|UTF-16 span/u);
 });
+
+
+test('legacy Mandarin routes identify themselves as archived and point to the active product', async () => {
+  const app = await read('mandarin.html');
+  const methodology = await read('methodology.html');
+  for (const html of [app, methodology]) {
+    assert.match(html, /name="robots" content="noindex,follow"/u);
+    assert.match(html, /Архівн.{0,50}матеріал|Архівн.{0,50}довідка/u);
+    assert.match(html, /href="\.\/index\.html"/u);
+    assert.match(html, /кантонськ/u);
+  }
+  assert.match(app, /не входить до поточної збірки/u);
+  assert.match(methodology, /не є методикою кантонського конвертера/u);
+});
+
+test('documentation index and README make the active Cantonese entry points easy to find', async () => {
+  const index = await read('docs/INDEX.md');
+  const readme = await read('README.md');
+  assert.match(index, /Правила української практичної транскрипції/u);
+  assert.doesNotMatch(index, /Українська практична пропозиція/u);
+  assert.match(readme, /Посібник користувача/u);
+  assert.match(readme, /Повний індекс документації/u);
+  assert.match(readme, /збережені лише як історичний матеріал/u);
+});
+
+test('content skill uses valid Markdown and covers all public page classes', async () => {
+  const skill = await read('.agents/skills/cantonese-content/SKILL.md');
+  assert.doesNotMatch(skill, /\\\\n\\\\n/u);
+  assert.match(skill, /compatibility aliases/u);
+  assert.match(skill, /legacy pages/u);
+  assert.match(skill, /page metadata/u);
+});
