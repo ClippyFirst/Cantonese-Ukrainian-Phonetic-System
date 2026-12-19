@@ -49,7 +49,7 @@ test('root homepage is the Cantonese converter, not the inherited Mandarin page'
 
 test('the public user guide is reachable from the converter and explains the output layers', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Посібник' }).click();
+  await page.getByRole('link', { name: 'Посібник', exact: true }).click();
   await expect(page).toHaveURL(/cantonese-guide\.html$/u);
   await expect(page).toHaveTitle('Посібник користувача — Кантонська / українська');
   await expect(page.getByRole('heading', { name: 'Що означає кожен результат' })).toBeVisible();
