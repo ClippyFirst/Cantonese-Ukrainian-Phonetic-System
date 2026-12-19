@@ -59,7 +59,7 @@ assert.equal(transcribeIpaSyllable({ rimeIpa: "ɔy" }).output, "ой");
 assert.equal(transcribeIpaSyllable({ onsetIpa: "tsʰ", rimeIpa: "aː" }).status, "REVIEW_REQUIRED");
 
 // Ukrainian orthographic layer: /j/ + vowel at a syllable onset uses я/є/ї/ю.
-for (const [rimeIpa, expected] of [["aː", "я"], ["ɐ", "я"], ["ɛ", "є"], ["e", "є"], ["œ", "є"], ["i", "ї"], ["y", "ї"], ["u", "ю"]]) {
+for (const [rimeIpa, expected] of [["aː", "я"], ["ɐ", "я"], ["ɛ", "є"], ["ei", "єй"], ["œ", "є"], ["i", "ї"], ["y", "ї"], ["u", "ю"]]) {
   const result = transcribeIpaSyllable({ onsetIpa: "j", rimeIpa });
   assert.equal(result.output, expected);
   assert.equal(result.orthographyRule, "syllable-initial-j-plus-vowel");
