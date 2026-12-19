@@ -19,6 +19,9 @@ Write for a Ukrainian-speaking reader who wants to understand or use a Cantonese
 8. Keep labels short and consistent across the converter and methodology page. Use the same term for the same pipeline stage.
 9. Preserve caveats that materially affect interpretation. Simplify their language, not their substance. Do not hide limitations merely to make copy sound confident.
 10. After editing, check links, page metadata, heading order, keyboard-visible labels, responsive layout and tests that assert product terminology.
+11. Audit every shipped or directly linked public surface, not just the main route: compatibility aliases, methodology pages, user guides, README entry points, legacy pages and navigation labels.
+12. Mark archived or out-of-scope tools visibly and in page metadata. Never let a legacy page look like the current product; explain its status without implying that its old results have been revalidated.
+13. Keep technical/developer documentation in its established language when translation would add churn without helping the intended reader. Make the index and the first useful explanation navigable in Ukrainian.
 
 ## Preferred terminology
 
