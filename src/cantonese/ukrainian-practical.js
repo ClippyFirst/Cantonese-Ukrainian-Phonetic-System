@@ -10,7 +10,7 @@ const ONSETS = new Map(onsetProposal.rows.map((row) => [row.ipa, row]));
 // at syllable onset. This is intentionally syllable-local: the current text
 // product separates syllables and does not claim lexical word segmentation.
 const IOTATED_ONSET_VOWELS = [
-  ["aː", "я"], ["ɐ", "я"], ["ɛ", "є"], ["i", "ї"], ["u", "ю"]
+  ["aː", "я"], ["ɐ", "я"], ["ɛ", "є"], ["e", "є"], ["œ", "є"], ["i", "ї"], ["y", "ї"], ["u", "ю"]
 ];
 
 /**
