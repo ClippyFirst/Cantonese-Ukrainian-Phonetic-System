@@ -363,6 +363,7 @@ body {
 .cantonese-shell .feedback-link {
   display: grid;
   gap: 8px;
+  background: transparent;
 }
 .cantonese-shell .feedback-link a {
   display: flex;
