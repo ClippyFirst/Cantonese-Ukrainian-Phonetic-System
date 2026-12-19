@@ -333,11 +333,12 @@
     {
       "ipa": "uy",
       "jyutpingFinal": "ui",
-      "ukrainian": "ій",
+      "ukrainian": "уй",
       "status": "REVIEW_REQUIRED",
       "neutralizes": [
-        "Front roundedness neutralized against Ukrainian і.",
-        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation."
+        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation.",
+        "Front roundedness is approximated; the preceding nucleus is retained in Ukrainian spelling.",
+        "Final rounded front component is approximated by й; native-reader evaluation remains required."
       ]
     },
     {
@@ -445,11 +446,12 @@
     {
       "ipa": "ɵy",
       "jyutpingFinal": "eoi",
-      "ukrainian": "ій",
+      "ukrainian": "ий",
       "status": "REVIEW_REQUIRED",
       "neutralizes": [
-        "Front roundedness neutralized against Ukrainian і.",
-        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation."
+        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation.",
+        "Front roundedness is approximated; the preceding nucleus is retained in Ukrainian spelling.",
+        "Final rounded front component is approximated by й; native-reader evaluation remains required."
       ]
     },
     {
@@ -538,11 +540,12 @@
     {
       "ipa": "ɔy",
       "jyutpingFinal": "oi",
-      "ukrainian": "ій",
+      "ukrainian": "ой",
       "status": "REVIEW_REQUIRED",
       "neutralizes": [
-        "Front roundedness neutralized against Ukrainian і.",
-        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation."
+        "Coda glide rendered as Ukrainian й/у; exact syllable perception requires reader evaluation.",
+        "Front roundedness is approximated; the preceding nucleus is retained in Ukrainian spelling.",
+        "Final rounded front component is approximated by й; native-reader evaluation remains required."
       ]
     },
     {
@@ -600,5 +603,8 @@
         "Syllabicity and velar place are approximated by the digraph нг; reader interpretation requires evaluation."
       ]
     }
+  ],
+  "notes": [
+    "The uy, ɵy and ɔy rimes retain their initial vowel in Ukrainian output (уй, ий, ой); these are provisional approximations, not validated reader conventions."
   ]
 }
