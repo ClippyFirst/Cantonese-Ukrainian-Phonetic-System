@@ -43,7 +43,7 @@ test('redesign color tokens preserve WCAG AA contrast for core text and action p
   }
 
   const primaryButton = page.getByRole('button', { name: 'Перетворити' });
-  await expect(primaryButton).toHaveCSS('background-color', 'rgb(180, 35, 47)');
+  await expect(primaryButton).toHaveCSS('background-color', 'rgb(16, 61, 56)');
   await expect(primaryButton).toHaveCSS('color', 'rgb(255, 255, 255)');
 });
 
@@ -81,4 +81,22 @@ test('shared redesign tokens load on the methodology page without changing its c
   expect(styles.accent).toBe('#b4232f');
   expect(styles.paper).toBe('#f3f2ee');
   expect(styles.document).toBeLessThanOrEqual(styles.viewport);
+});
+
+
+test('Cantonese visual identity expresses the real Jyutping → IPA → Ukrainian pipeline', async ({ page }) => {
+  await page.goto('/');
+  const stages = await page.locator('.pipeline-rail li').allTextContents();
+  expect(stages.map((value) => value.replace(/\\s+/gu, ' ').trim())).toEqual([
+    '01 Jyutping читання',
+    '02 IPA звукова форма',
+    '03 Українська адаптація',
+  ]);
+  await expect(page.locator('.hong-kong-art')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('.hong-kong-art')).toContainText('粵');
+  await expect(page.locator('.hong-kong-art')).toContainText('語');
+  await expect(page.locator('.cantonese-notice')).not.toHaveAttribute('open', '');
+  const jade = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--hk-jade').trim());
+  expect(jade).toBe('#155f55');
+  expect(contrastRatio(jade, '#f3f2ee')).toBeGreaterThanOrEqual(4.5);
 });
