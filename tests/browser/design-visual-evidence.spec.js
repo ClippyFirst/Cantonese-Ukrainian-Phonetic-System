@@ -17,7 +17,7 @@ test('capture reviewable screenshots of the Cantonese-first interface at mobile 
   for (const viewport of viewports) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: /Почуй кантонську/u })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Кантонська вимова/u })).toBeVisible();
     await page.screenshot({ path: `${outputDirectory}/cantonese-empty-${viewport.label}.png`, fullPage: true, animations: 'disabled' });
 
     await page.getByRole('button', { name: 'Спробувати приклад' }).click();
