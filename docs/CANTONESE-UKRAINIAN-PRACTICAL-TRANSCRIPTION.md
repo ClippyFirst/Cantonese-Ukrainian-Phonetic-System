@@ -102,7 +102,7 @@ No row becomes VERIFIED solely because it appears in the Russian article, a roma
 
 ## Open decisions
 
-- Native-reader evaluation of п'/т'/к' and ц'/ч' as aspiration notation.
+- Native-reader evaluation of п'/т'/к' and ц' as aspiration notation.
 - Whether нг is acceptable, or a dedicated digraph/diacritic should represent /ŋ/.
 - Context rule for /w/ → в vs у.
 - Independent validation of the completed 60-rime Ukrainian proposal, especially /y œ ɵ/, offglides, /ŋ/ and syllabic nasal spellings.
@@ -143,7 +143,7 @@ The full 60-rime draft table is generated in `data/cantonese/ukrainian-rime-prop
 
 ## Consonant and vowel implementation decisions
 
-- Jyutping b/d/g are [p/t/k] and map to п/т/к. Jyutping p/t/k are [pʰ/tʰ/kʰ]; provisional outputs п'/т'/к' are used to retain aspiration but are REVIEW_REQUIRED because they may be read as stop + /x/.
+- Jyutping b/d/g are [p/t/k] and map to п/т/к. Jyutping p/t/k are [pʰ/tʰ/kʰ]; provisional outputs п'/т'/к' use the owner-selected apostrophe to retain aspiration; reader interpretation remains REVIEW_REQUIRED.
 - Jyutping z/c are [ts]/[tsʰ]; provisional outputs ц/ц'. Do not use ч for /ts/.
 - gw/kw are [kʷ]/[kʷʰ]; provisional outputs кв/кв' remain REVIEW_REQUIRED because Ukrainian в is /ʋ/, not a dedicated /w/ phoneme.
 - /h/ → г and /x/ → х; /ɡ/ → ґ only when the source IPA is genuinely voiced [ɡ].
@@ -153,7 +153,7 @@ The full 60-rime draft table is generated in `data/cantonese/ukrainian-rime-prop
 
 ## Evidence and review limits
 
-The IPA-first mapping data are proposals, not a validated standard. The direct vowel categories are grounded in the six-vowel Ukrainian phoneme inventory; mappings for Cantonese front-rounded vowels, aspiration digraphs, /ŋ/ as нг, glide spellings, and syllabic nasal orthography still require native-reader and specialist review. The default spelling omits Cantonese tone; lexical tone remains metadata and is never converted into Ukrainian word stress.
+The IPA-first mapping data are proposals, not a validated standard. The direct vowel categories are grounded in the six-vowel Ukrainian phoneme inventory; mappings for Cantonese front-rounded vowels, apostrophe-marked aspiration, /ŋ/ as нг, glide spellings, and syllabic nasal orthography still require native-reader and specialist review. The default spelling omits Cantonese tone; lexical tone remains metadata and is never converted into Ukrainian word stress.
 
 References:
 - Pompino-Marschall, Bernd, Elena Steriopolo & Marzena Żygis (2017), “Ukrainian”, Journal of the International Phonetic Association, DOI: https://doi.org/10.1017/S0025100316000372. https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/ukrainian/D20ECF62B57E4162670BD938A4B8EA33
