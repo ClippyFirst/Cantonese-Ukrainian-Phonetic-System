@@ -18,7 +18,7 @@ The orthographic rule implemented here is deliberately **syllable-local** becaus
 |---|---|---|
 | IPA /j/ was always concatenated as `й`, producing `йа/йе/йі/йу` even at isolated syllable onset | Apply Ukrainian iotated graphemes for supported onset-vowel pairs: `я, є, ї, ю`; retain `йи` where no iotated letter represents the target sequence | Implemented; regression-tested |
 | Rimes `uy`, `ɵy`, `ɔy` were written `ій`, dropping their initial vowel | Preserve the first nucleus: `уй`, `ий`, `ой`; retain REVIEW_REQUIRED and document neutralization of front rounding | Implemented; regression-tested |
-| Aspiration digraphs `п'/т'/к'/ц'/кв'` can be parsed as stop + /x/ | Keep current forms REVIEW_REQUIRED; do not promote them to an accepted Ukrainian convention | Open |
+| Aspiration marker | Owner-selected ASCII apostrophe (`п'/т'/к'/ц'/кв'`) implemented; marker decision fixed | DONE_VERIFIED as project decision; reader-usability testing remains PARTIAL |
 | Velar nasal `ŋ → нг` is not an unambiguous native Ukrainian grapheme | Keep REVIEW_REQUIRED; do not conflate with /n/ or /ɡ/ | Open |
 | Labialized /kʷ/ → `кв` and /w/ → `в` are approximations, not guaranteed articulatory identities | Downgrade both mappings to REVIEW_REQUIRED; require specialist and reader review | Open |
 | Tone and Cantonese vowel length are absent from default Ukrainian spelling | Keep tone and segmental details in structured IPA/metadata; document neutralization rather than adding Ukrainian stress marks | Preserved |
