@@ -177,3 +177,12 @@ The browser and Python text APIs now route contextual ToJyutping readings throug
 ## Reading-selection and segmentation disclosure — 2026-12-18
 
 The text API and UI now identify the ToJyutping result as the engine-primary reading, not an adjudicated contextual pronunciation, and preserve alternative candidates. A six-fixture NOT_GOLD smoke comparison showed parity between JS 3.1.1 and Python 3.2.0 on those fixtures only. The `分數` probe returns primary `fan1` with `fan6` among alternatives, while PyCantonese's own segmentation/mapping baseline returns `分數 fan6 sou3`; neither output is gold. The current output remains syllable-spaced and does not claim lexical word segmentation or phrase prosody.
+
+
+## Ukrainian orthographic layer review — 2026-12-19
+
+The implementation now applies a syllable-local orthographic rule after IPA-to-segmental approximation: supported onset /j/ + /a, ɛ, e, i, u/ (and the /y, œ/ approximations already marked REVIEW_REQUIRED) uses я, є, ї, ю rather than literal йа, йе, йі, йу. This follows the grapheme functions in Ukrainian Orthography (2019), §§ 3–4. Because the product currently emits syllable-spaced output and does not identify lexical word boundaries, this is explicitly a syllable-onset rule, not a general word-context orthography engine.
+
+The rime spellings for /uy/, /ɵy/ and /ɔy/ now preserve their first vowel as уй, ий and ой respectively. The rounded-vowel approximation remains REVIEW_REQUIRED; this correction prevents the prior loss of the initial nucleus but does not claim that й is a phonetically exact rendering of final [y].
+
+JavaScript and Python implement the same rule and expose orthographyRule. See [the 2026-12-19 philological review](./CANTONESE-UKRAINIAN-PHILOLOGICAL-REVIEW-2026-12-19.md) for evidence, scope, tests and unresolved decisions.
