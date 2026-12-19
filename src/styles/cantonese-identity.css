@@ -211,3 +211,29 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .cantonese-shell *, .cantonese-shell *::before, .cantonese-shell *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Supporting methodology route: same Cantonese identity, less decorative density. */
+.cantonese-methodology-page .hero { grid-template-columns: minmax(0, 780px); padding-top: 36px; }
+.cantonese-methodology-page .hero h1 { max-width: 760px; }
+.cantonese-methodology-page .workspace,
+.cantonese-methodology-page .feedback-panel { border-radius: 4px; }
+.cantonese-methodology-page .workspace { padding: clamp(18px, 2.8vw, 27px); }
+.cantonese-methodology-page .workspace .section-number { border-color: rgb(21 95 85 / 25%); color: var(--hk-jade); }
+.cantonese-methodology-page .workspace .result-card { border-radius: 3px; border-left: 3px solid var(--hk-jade); background: #f5f7f3; line-height: 1.7; }
+.cantonese-methodology-page .workspace li + li { margin-top: 9px; }
+.cantonese-methodology-page .feedback-panel { align-items: flex-start; }
+.cantonese-methodology-page .feedback-link {
+  display: grid; min-width: min(100%, 270px); gap: 0; padding: 7px 15px;
+  border: 1px solid rgb(21 95 85 / 28%); border-radius: 3px; background: var(--hk-jade-deep);
+}
+.cantonese-methodology-page .feedback-link a {
+  display: block; padding: 9px 0; border-bottom: 1px solid rgb(255 255 255 / 17%);
+  color: #fff; font-size: .68rem; line-height: 1.35; text-decoration: none;
+}
+.cantonese-methodology-page .feedback-link a:last-child { border-bottom: 0; }
+.cantonese-methodology-page .feedback-link a:hover { color: #f2c477; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 680px) {
+  .cantonese-methodology-page .feedback-panel { flex-direction: column; }
+  .cantonese-methodology-page .feedback-link { width: 100%; }
+}
