@@ -42,15 +42,15 @@ test('redesign color tokens preserve WCAG AA contrast for core text and action p
     expect(ratio, `${label} contrast ratio was ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
   }
 
-  const primaryButton = page.getByRole('button', { name: 'Перетворити' });
-  await expect(primaryButton).toHaveCSS('background-color', 'rgb(180, 35, 47)');
+  const primaryButton = page.getByRole('button', { name: 'Перетворити текст' });
+  await expect(primaryButton).toHaveCSS('background-color', 'rgb(23, 100, 84)');
   await expect(primaryButton).toHaveCSS('color', 'rgb(255, 255, 255)');
 });
 
 test('Cantonese result panels remain readable and fit supported mobile widths', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Приклад' }).click();
+  await page.getByRole('button', { name: 'Спробувати приклад' }).click();
   const cards = page.locator('.cantonese-results > .result-card');
   await expect(cards).toHaveCount(3);
   for (const width of [320, 360, 390, 430, 1280]) {
@@ -78,7 +78,7 @@ test('shared redesign tokens load on the methodology page without changing its c
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth,
   }));
-  expect(styles.accent).toBe('#b4232f');
-  expect(styles.paper).toBe('#f3f2ee');
+  expect(styles.accent).toBe('#176454');
+  expect(styles.paper).toBe('#f2f0e8');
   expect(styles.document).toBeLessThanOrEqual(styles.viewport);
 });
