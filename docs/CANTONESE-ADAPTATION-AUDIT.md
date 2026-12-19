@@ -705,3 +705,17 @@ This section supersedes the earlier blanket statement that the ToJyutping trie w
 - This closeout is documentation-only; the tested implementation/configuration head above is unchanged. No local tests are claimed, no merge/release was performed, and no Pages deployment is claimed.
 - The next genuine blockers remain independent IPA gold/adjudication, expert/native-reader acceptance of Ukrainian mappings, broader JS/Python corpus parity, lexical segmentation/prosody, and complete current-trie source rebuild/provenance. The project remains an engineering-verified partial research prototype, not release-ready.
 
+
+
+## Ukrainian adapter philological follow-up — 2026-12-19
+
+This follow-up supersedes no source-language IPA decisions; it corrects only the target adaptation layer.
+
+- The old Chinese–Ukrainian Pinyin table contains ya → я, ye → є, yi → ї, and variant yu spellings (юй/ю/юй). These are orthographic comparators, not Cantonese sound mappings: Pinyin y is not the same contract as Jyutping IPA /j/.
+- The Cantonese adapter now applies syllable-local Ukrainian iotation for supported /j/ + vowel sequences, using я/є/ї/ю where § 3–4 of Ukrainian Orthography (2019) specify those grapheme functions. It explicitly does not claim word-context orthography because output remains syllable-spaced.
+- The /uy/, /ɵy/, /ɔy/ rime spellings now retain their initial nucleus as уй/ий/ой; these rounded-vowel approximations remain REVIEW_REQUIRED.
+- /kʷ/ → кв and /w/ → в are now REVIEW_REQUIRED rather than PROPOSED because Ukrainian /ʋ/ is not a dedicated /w/ phoneme and the approximation needs reader review.
+- Aspirated stop notation and /ŋ/ → нг remain REVIEW_REQUIRED. The open draft shared target-policy PR #11 in Ukrainian-Phonetic-Inventory was inspected but not treated as merged or validated.
+- Implementation and tests are in PR #9. The first CI attempt failed because the generated Python rime data copy was stale; the copy has been synchronized. Exact-head CI remains the acceptance gate.
+
+See [the detailed Ukrainian philological review](./CANTONESE-UKRAINIAN-PHILOLOGICAL-REVIEW-2026-12-19.md).
