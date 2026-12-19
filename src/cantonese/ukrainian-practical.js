@@ -44,9 +44,20 @@ export function transcribeIpaSyllable({ onsetIpa = "", rimeIpa, lexicalTone = nu
     ...(rime.neutralizes ?? [])
   ];
 
+  let output = onset.ukrainian + rime.ukrainian;
+  let orthographyRule = "segmental-concatenation";
+  if (onsetIpa === "j") {
+    const iotated = IOTATED_ONSET_VOWELS.find(([ipa]) => rimeIpa.startsWith(ipa));
+    if (iotated) {
+      output = iotated[1] + rime.ukrainian.slice(1);
+      orthographyRule = "syllable-initial-j-plus-vowel";
+    }
+  }
+
   return {
     status,
-    output,\n    orthographyRule,
+    output,
+    orthographyRule,
     sourceIPA: onsetIpa + rimeIpa,
     onsetIpa,
     rimeIpa,
