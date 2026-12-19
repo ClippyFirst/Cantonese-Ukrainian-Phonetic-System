@@ -29,7 +29,7 @@
         <div class="hero-copy">
           <p class="eyebrow">Гонконгська кантонська · для українців</p>
           <h1>Кантонська вимова — <em>українською.</em></h1>
-          <p class="subtitle">Від кантонського тексту — до Jyutping, IPA та української практичної пропозиції. Три прозорі кроки, щоб бачити не лише результат, а й те, як його отримано.</p>
+          <p class="subtitle">Встав текст гонконгською кантонською. Конвертер покаже запис Jyutping, широку IPA-транскрипцію та експериментальний запис українськими літерами.</p>
         </div>
       </div>
     </header>
@@ -37,7 +37,7 @@
     <section class="workspace" aria-labelledby="cantonese-input-heading">
       <div class="workspace-bar">
         <div class="section-title">
-          <div><p class="section-kicker">Почни тут</p><h2 id="cantonese-input-heading">Введи текст кантонською</h2></div>
+          <div><p class="section-kicker">Вхідний текст</p><h2 id="cantonese-input-heading">Текст гонконгською кантонською</h2></div>
         </div>
         <span id="cantonese-count" class="character-count">0 символів</span>
       </div>
@@ -45,7 +45,7 @@
       <textarea id="cantonese-input" rows="5" placeholder="例如：香港人講廣東話。" spellcheck="false" lang="zh-Hant"></textarea>
       <div class="cantonese-actions">
         <button id="cantonese-convert" class="button button-primary" type="button">Перетворити текст</button>
-        <button id="cantonese-example" class="button button-secondary" type="button">Спробувати приклад</button>
+        <button id="cantonese-example" class="button button-secondary" type="button">Вставити приклад</button>
         <button id="cantonese-clear" class="button button-secondary" type="button">Очистити</button>
       </div>
     </section>
@@ -53,27 +53,27 @@
     <section id="cantonese-results" class="results cantonese-results" hidden aria-live="polite" aria-labelledby="cantonese-results-heading">
       <div class="results-bar">
         <div class="section-title">
-          <div><p class="section-kicker">Твій результат</p><h2 id="cantonese-results-heading">Три рівні вимови</h2></div>
+          <div><p class="section-kicker">Результат</p><h2 id="cantonese-results-heading">Три записи одного тексту</h2></div>
         </div>
-        <span id="cantonese-results-note" class="results-note">Проміжні форми збережено</span>
+        <span id="cantonese-results-note" class="results-note">Показано кожен етап перетворення</span>
       </div>
       <article class="result-card">
         <div class="result-meta">
-          <div><h3>LSHK Jyutping</h3><p>Латинський запис кантонських складів і тонів</p></div>
+          <div><h3>LSHK Jyutping</h3><p>Латинський запис складів і тонів за схемою LSHK</p></div>
           <button class="copy-button" data-cantonese-copy="#cantonese-jyutping" type="button">Копіювати</button>
         </div>
         <p id="cantonese-jyutping" class="result-value" lang="und"></p>
       </article>
       <article class="result-card">
         <div class="result-meta">
-          <div><h3>IPA</h3><p>Широка фонетична конвенція Matthews &amp; Yip (2011); тон збережено</p></div>
+          <div><h3>IPA</h3><p>Широка фонетична транскрипція; лексичний тон збережено</p></div>
           <button class="copy-button" data-cantonese-copy="#cantonese-ipa" type="button">Копіювати</button>
         </div>
         <p id="cantonese-ipa" class="result-value" lang="und-fonipa"></p>
       </article>
       <article class="result-card">
         <div class="result-meta">
-          <div><h3>Українська практична транскрипція</h3><p>Експериментальна українська адаптація кантонської вимови</p></div>
+          <div><h3>Українська практична транскрипція</h3><p>Експериментальний запис кантонської вимови українськими літерами</p></div>
           <button class="copy-button" data-cantonese-copy="#cantonese-ukrainian" type="button">Копіювати</button>
         </div>
         <p id="cantonese-ukrainian" class="result-value" lang="uk"></p>
@@ -97,7 +97,7 @@
 
     <details class="cantonese-limitations">
       <summary>Про точність, обмеження та джерела</summary>
-      <p>ToJyutping 3.1.1 у браузері обирає основне читання та повертає альтернативи; це не незалежна ад’юдикація й не повноцінний контекстний сегментатор слів. Використано ToJyutping 3.1.1 (BSD-2-Clause) та відомі джерела Rime (CC BY 4.0); точний відтворюваний build chain для поточного trie ще не підтверджено. Атрибуцію та умови ліцензій наведено в <a href="./THIRD_PARTY_NOTICES.md">повідомленнях про сторонні компоненти</a>. Вивід розділяє склади, але не визначає перевірені лексичні межі слів. IPA — широка конвенція, не вузька транскрипція конкретного мовця. Українські відповідники мають статус PROPOSED / REVIEW_REQUIRED. Не використовувати для академічної цитати без незалежної перевірки.</p>
+      <p>Для кожного ієрогліфа рушій добирає основне читання Jyutping і, де можливо, показує альтернативи. Цей вибір ще не перевірено незалежним еталонним корпусом. IPA подано в широкій транскрипції: це опис звукової форми, а не вузький запис вимови конкретного мовця. Результат поділено на склади; перевірених меж слів і тонових змін у фразі (тонового сандхі) конвертер поки не визначає. Український запис експериментальний: частина відповідників ще потребує фахової перевірки, а непідтримані форми не слід домислювати. Для академічного використання звіряйте результат із незалежними джерелами. Відомості про використані компоненти та їхні ліцензії наведено в <a href="./THIRD_PARTY_NOTICES.md">повідомленнях про сторонні компоненти</a>.</p>
     </details>
 
     <footer class="site-footer" aria-label="Відомості про проєкт">

@@ -20,12 +20,12 @@ test('capture reviewable screenshots of the Cantonese-first interface at mobile 
     await expect(page.getByRole('heading', { name: /Кантонська вимова/u })).toBeVisible();
     await page.screenshot({ path: `${outputDirectory}/cantonese-empty-${viewport.label}.png`, fullPage: true, animations: 'disabled' });
 
-    await page.getByRole('button', { name: 'Спробувати приклад' }).click();
+    await page.getByRole('button', { name: 'Вставити приклад' }).click();
     await expect(page.locator('#cantonese-results')).toBeVisible();
     await page.screenshot({ path: `${outputDirectory}/cantonese-results-${viewport.label}.png`, fullPage: true, animations: 'disabled' });
 
     await page.goto('/cantonese-methodology.html');
-    await expect(page.getByRole('heading', { name: /Від Jyutping/u })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Як кантонська вимова/u })).toBeVisible();
     await page.screenshot({ path: `${outputDirectory}/cantonese-methodology-${viewport.label}.png`, fullPage: true, animations: 'disabled' });
   }
 });
@@ -59,7 +59,7 @@ test('Cantonese copy actions write the corresponding visible result', async ({ p
     }
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Спробувати приклад' }).click();
+  await page.getByRole('button', { name: 'Вставити приклад' }).click();
   for (const selector of ['#cantonese-jyutping', '#cantonese-ipa', '#cantonese-ukrainian']) {
     const expected = await page.locator(selector).textContent();
     await page.locator(`[data-cantonese-copy="${selector}"]`).click();

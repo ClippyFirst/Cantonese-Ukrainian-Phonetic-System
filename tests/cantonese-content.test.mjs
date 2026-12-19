@@ -31,3 +31,9 @@ test('public copy distinguishes Cantonese from Mandarin without leading with a n
   assert.match(html, /кантонський текст не слід читати за правилами мандаринської/u);
   assert.doesNotMatch(html, /Це не Pinyin-конвертер/u);
 });
+
+test('compatibility route uses the same current copy as the homepage', async () => {
+  const homepage = await read('index.html');
+  const compatibility = await read('cantonese.html');
+  assert.equal(compatibility, homepage);
+});
