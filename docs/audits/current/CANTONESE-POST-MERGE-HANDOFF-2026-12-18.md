@@ -340,8 +340,8 @@ The related private [Ukrainian-Phonetic-Inventory PR #11](https://github.com/Cli
 
 ## Reader-first public content refinement — 2026-12-19
 
-- Dedicated branch: `content/reader-first-copy-clarity-2026-12-19`, based on main `5808256107a7e2ebb163dfe339550634e39029bb`.
-- PR #22: [content: clarify the Cantonese converter for first-time readers](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/pull/22).
+- Dedicated branch: `content/reader-first-copy-clarity-ci-retry-2026-12-19`, based on main `5808256107a7e2ebb163dfe339550634e39029bb`.
+- PR #23: [content: clarify the Cantonese converter for first-time readers](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/pull/23).
 - Reused the existing `cantonese-content` and `anti-ai-slop` skills; no duplicate skill was created.
 - Added a first-party `cantonese-guide.html` page and registered it as a Vite multi-page build entry. The converter now links directly to it.
 - Clarified that the service transcribes pronunciation rather than translating meaning, that processing is local, and that Jyutping romanization, the selected broad IPA convention and Ukrainian practical transcription are separate layers.
