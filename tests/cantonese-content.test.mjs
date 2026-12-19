@@ -100,7 +100,7 @@ test('homepage tells first-time readers this is transcription, not translation',
   assert.match(html, /Введіть або вставте текст гонконгською кантонською/u);
   assert.match(html, /не переклад/u);
   assert.match(html, /локально у вашому браузері/u);
-  assert.match(html, /href="\.\/docs\/USER-GUIDE\.md"/u);
+  assert.match(html, /href="\.\/cantonese-guide\.html"/u);
   assert.match(html, /Посібник/u);
   assert.match(html, /Як це працює/u);
 });
