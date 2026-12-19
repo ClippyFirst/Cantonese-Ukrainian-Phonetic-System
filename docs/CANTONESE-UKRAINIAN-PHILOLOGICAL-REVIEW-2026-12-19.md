@@ -52,3 +52,10 @@ The final exact-head Quality CI run [50467327844](https://github.com/ClippyFirst
 ## Owner decision: aspiration marker — 2026-12-19
 
 The project owner has selected the ASCII apostrophe `'` as the sole practical-orthography marker for Cantonese aspiration. Use `п'`, `т'`, `к'`, `ц'` and `кв'` for the corresponding aspirated onset proposals. The marker is not the Ukrainian letter `х`: do not use `х` in place of the apostrophe in aspirated outputs. Ukrainian `х` remains a genuine segmental mapping for IPA /x/ only. This is a project-level orthographic convention; its reader usability still requires empirical evaluation, but the choice of marker itself is no longer open.
+
+
+## Documentary source-convention cross-check — 2026-12-19
+
+A separate source/code audit is recorded in [Cantonese → Ukrainian linguistic evidence cross-check](./audits/current/CANTONESE-UKRAINIAN-LINGUISTIC-EVIDENCE-CROSSCHECK-2026-12-19.md). It confirms that the current JS/Python IPA adapter follows the pinned PyCantonese 5.0.0 mapping based on Matthews & Yip (2011: 461–463). It also records that Jyutping.org explicitly labels its own IPA as phonemic and uses [e]/[o] for conditioned finals, whereas the selected PyCantonese adapter uses [ɪ]/[ʊ]. These are different transcription conventions/levels; the current code is traceable to the declared PyCantonese convention, but the project still needs a qualified Cantonese phonetician to adjudicate the target level and all 60 rimes.
+
+The broad adapter's [ts]/[tsʰ] baseline does not generate contextual [tɕ]/[tʃ] variants. This remains a documented limitation, not a universal claim about every speaker. No source mapping was changed during the documentary pass. The Ukrainian rows remain proposals and require independent Ukrainian specialist review and reader evaluation.
