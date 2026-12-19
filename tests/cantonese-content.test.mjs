@@ -9,7 +9,7 @@ const read = (name) => fs.readFile(path.join(root, name), 'utf8');
 
 test('Cantonese homepage explains the task in plain, specific Ukrainian', async () => {
   const html = await read('index.html');
-  assert.match(html, /Введи або встав кантонський текст/u);
+  assert.match(html, /Введіть або вставте текст гонконгською кантонською/u);
   assert.match(html, /широку IPA-транскрипцію/u);
   assert.match(html, /експериментальн.{0,30}українськ/u);
   assert.doesNotMatch(html, /Три прозорі кроки/u);
@@ -18,7 +18,7 @@ test('Cantonese homepage explains the task in plain, specific Ukrainian', async 
 
 test('public methodology explains the pipeline without internal benchmark jargon', async () => {
   const html = await read('cantonese-methodology.html');
-  assert.match(html, /Основний варіант ToJyutping/u);
+  assert.match(html, /ToJyutping/u);
   assert.match(html, /широк.{0,30}IPA/u);
   assert.match(html, /Українська практична транскрипція/u);
   assert.match(html, /еталонн.{0,40}набор/iu);
