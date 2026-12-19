@@ -69,7 +69,7 @@ export function mountCantoneseConverter(root = document) {
         table.append(row);
       }
       result.hidden = false;
-      result.scrollIntoView({ behavior: "smooth", block: "start" });
+      result.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     } catch (error) {
       setText("cantonese-ukrainian", `Не вдалося обробити текст: ${String(error)}`);
       setText("cantonese-results-note", "Помилка обробки");
