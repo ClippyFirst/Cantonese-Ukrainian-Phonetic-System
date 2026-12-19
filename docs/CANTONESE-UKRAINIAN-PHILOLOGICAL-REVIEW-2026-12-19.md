@@ -1,0 +1,47 @@
+# Ukrainian adapter philological review — 2026-12-19
+
+**Scope:** Ukrainian target adaptation only. The Cantonese Jyutping parser and IPA convention are not re-adjudicated here.
+**Status:** executable orthographic correction implemented; the overall practical transcription remains a proposal, not a validated standard.
+
+## Evidence and boundaries
+
+The target spelling is evaluated against:
+- Ukrainian Orthography (2019), §§ 3–4: `ї` represents /j+i/; `я, ю, є` represent /j+a/, /j+u/, /j+ɛ/ at word onset, after a vowel or after the apostrophe. After a consonant, those letters can instead mark consonant softness. Official text: https://mova.gov.ua/storage/app/sites/19/pravopis.pdf
+- Pompino-Marschall, Steriopolo & Żygis (2017), “Ukrainian”, *Journal of the International Phonetic Association* 47(3), DOI https://doi.org/10.1017/S0025100316000372. This supports the six-vowel phonological target model /i ɪ ɛ a ɔ u/ and non-contrastive vowel length; it does not itself prescribe foreign-name transcription.
+- The source-language Jyutping/IPA evidence remains as documented in the rime/onset proposal files and their source ledger. A spelling proposal is not new evidence for Cantonese pronunciation.
+
+The orthographic rule implemented here is deliberately **syllable-local** because the current product emits syllable-spaced results and does not claim lexical word segmentation. It must not be described as a general word-level Ukrainian orthography engine.
+
+## Findings and changes
+
+| Finding | Decision | Status |
+|---|---|---|
+| IPA /j/ was always concatenated as `й`, producing `йа/йе/йі/йу` even at isolated syllable onset | Apply Ukrainian iotated graphemes for supported onset-vowel pairs: `я, є, ї, ю`; retain `йи` where no iotated letter represents the target sequence | Implemented; regression-tested |
+| Rimes `uy`, `ɵy`, `ɔy` were written `ій`, dropping their initial vowel | Preserve the first nucleus: `уй`, `ий`, `ой`; retain REVIEW_REQUIRED and document neutralization of front rounding | Implemented; regression-tested |
+| Aspiration digraphs `пх/тх/кх/цх/квх` can be parsed as stop + /x/ | Keep current forms REVIEW_REQUIRED; do not promote them to an accepted Ukrainian convention | Open |
+| Velar nasal `ŋ → нг` is not an unambiguous native Ukrainian grapheme | Keep REVIEW_REQUIRED; do not conflate with /n/ or /ɡ/ | Open |
+| Labialized /kʷ/ → `кв` and /w/ → `в` are approximations, not guaranteed articulatory identities | Retain proposal-level status; require specialist and reader review | Open |
+| Tone and Cantonese vowel length are absent from default Ukrainian spelling | Keep tone and segmental details in structured IPA/metadata; document neutralization rather than adding Ukrainian stress marks | Preserved |
+
+The orthographic layer is implemented in both JavaScript and Python. It returns `orthographyRule` so consumers can inspect whether syllable-initial iotation was applied. IPA remains the actual adapter boundary; no raw Jyutping-letter lookup was introduced.
+
+## Relationship to the Chinese–Ukrainian repository
+
+The inherited Mandarin systems (Кірносова, Кірносова—Цісар, НАНУ) are not Cantonese transcription systems. Their Pinyin correspondences are not imported as Cantonese phonetic rules. Reusable Ukrainian conventions are taken only where independently justified by Ukrainian orthography and phonology.
+
+The separate Ukrainian Phonetic Inventory PR #11 (shared foreign-target policy) is still a draft and has no verified exact-head CI evidence in the inspected state. Its proposed ASCII apostrophe for aspiration is therefore **not** silently adopted here. It is a candidate for future review, not an accepted rule.
+
+## Task ledger
+
+| Task | Status | Acceptance criterion |
+|---|---|---|
+| Correct syllable-initial /j/ orthography | DONE_VERIFIED after exact branch CI | JS/Python tests cover /ja, jɐ, jɛ, je, ji, jy, ju/ and coda-bearing forms |
+| Preserve nuclei in `uy/ɵy/ɔy` | DONE_VERIFIED after exact branch CI | Both runtimes produce `уй/ий/ой`; all 60 rimes still map through IPA |
+| Maintain JS/Python parity | PARTIAL | Exact-head CI and broader parity evidence required |
+| Validate aspiration notation | BLOCKED | Qualified Ukrainian readers compare digraph and marker candidates using controlled reading tasks |
+| Validate `нг` and labialization | BLOCKED | Ukrainian phonologist/native-reader review with source-backed Cantonese tokens |
+| Validate complete practical system | BLOCKED | Independent Cantonese phonetic review, Ukrainian orthographic review, native-reader study and adjudicated examples |
+
+## Verification boundary
+
+No tests are claimed as passed in this document before CI runs on the exact branch head. A successful code test establishes implementation consistency, not native-reader acceptance or transcription accuracy. The repository remains a research prototype and is not release-ready as a validated transcription standard.
