@@ -35,7 +35,16 @@ Write for a Ukrainian-speaking reader who wants to understand or use a Cantonese
 | еталонний корпус із незалежно перевіреними транскрипціями | unexplained “IPA gold” |
 | тонове сандхі (зміна тону в мовленні) | unexplained “tone sandhi” |
 
-## Project-specific editorial constraints\n\n- The owner-selected ASCII apostrophe (`'`) is the project's aspiration marker in Ukrainian output (`п'`, `т'`, `к'`, `ц'`, `кв'`). Do not replace it with `х`; `х` is reserved for the separate IPA /x/ mapping. Describe the apostrophe as a project convention, not a Ukrainian orthographic norm.\n- Do not call Jyutping a phonetic alphabet or equate it with IPA. Explain it as a Cantonese romanization scheme.\n- Use `PROPOSED` and `REVIEW_REQUIRED` as implementation statuses only when explaining what they mean to readers; do not present them as independent linguistic verdicts.\n- Distinguish engine-selected readings from adjudicated readings. Candidate lists are not confidence intervals or proof of correctness.\n- In Ukrainian-facing docs, translate table headings and technical labels where this does not break literal code/API identifiers.\n- Keep English developer documentation where it is the repository's established language, but make its opening status and user-facing summary understandable to Ukrainian project users.\n\n## Review checklist
+## Project-specific editorial constraints
+
+- The owner-selected ASCII apostrophe (`'`) is the project's aspiration marker in Ukrainian output (`п'`, `т'`, `к'`, `ц'`, `кв'`). Do not replace it with `х`; `х` is reserved for the separate IPA /x/ mapping. Describe the apostrophe as a project convention, not a Ukrainian orthographic norm.
+- Do not call Jyutping a phonetic alphabet or equate it with IPA. Explain it as a Cantonese romanization scheme.
+- Use `PROPOSED` and `REVIEW_REQUIRED` as implementation statuses only when explaining what they mean to readers; do not present them as independent linguistic verdicts.
+- Distinguish engine-selected readings from adjudicated readings. Candidate lists are not confidence intervals or proof of correctness.
+- In Ukrainian-facing docs, translate table headings and technical labels where this does not break literal code/API identifiers.
+- Keep English developer documentation where it is the repository's established language, but make its opening status and user-facing summary understandable to Ukrainian project users.
+
+## Review checklist
 
 - Can a first-time reader say what to enter and what each of the three outputs represents?
 - Is the target variety named as Hong Kong Cantonese?
