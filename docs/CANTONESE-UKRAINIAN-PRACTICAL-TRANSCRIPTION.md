@@ -20,7 +20,7 @@ The copied Mandarin repository contains three named output columns (Кірнос
 
 ## Comparative source and limits
 
-The Russian Wikipedia article [Кантонско-русская практическая транскрипция](https://ru.wikipedia.org/wiki/Кантонско-русская_практическая_транскрипция) compares Yale, Jyutping and Cantonese Pinyin forms with IPA and Russian spellings. It gives, among other examples, Russian ч for /ts/ and чх for /tsʰ/, х for /h/, нг for /ŋ/, and uses Russian orthographic conventions for finals. These are evidence about the source system, not Ukrainian rules to copy literally.
+The Russian Wikipedia article [Кантонско-русская практическая транскрипция](https://ru.wikipedia.org/wiki/Кантонско-русская_практическая_транскрипция) compares Yale, Jyutping and Cantonese Pinyin forms with IPA and Russian spellings. It gives, among other examples, Russian ч for /ts/ and ч' for /tsʰ/, х for /h/, нг for /ŋ/, and uses Russian orthographic conventions for finals. These are evidence about the source system, not Ukrainian rules to copy literally.
 
 The [Lingvarium Cantonese transcription page](https://www.lingvarium.org/scripts/canton.shtml) gives a fuller phonological discussion: it distinguishes /ts/ and /tsʰ/, describes [tɕ], [tɕʰ], [ɕ] as conditioned variants before high/front vowels (with [tʃ]-like realizations also reported), and lists the coda and vowel inventory. It also notes syllabic [m̩] and [ŋ̩]. This supports keeping phonemic category and context-conditioned phonetic realization separate.
 
@@ -31,13 +31,13 @@ These are implementation hypotheses, not final gold mappings. The IPA environmen
 | Cantonese value | Proposed Ukrainian form | Rationale / status |
 |---|---|---|
 | /p t k/ (voiceless unaspirated) | п, т, к | Ukrainian voiceless stops are closer than б, д, ґ. PROPOSED |
-| /pʰ tʰ kʰ/ | п', т', к' | Practical digraph approximation to aspiration; not literal IPA and may be read as stop + /x/. REVIEW_REQUIRED |
+| /pʰ tʰ kʰ/ | п', т', к' | Owner-selected apostrophe marks aspiration; readability remains under empirical review. REVIEW_REQUIRED |
 | /m n l f s/ | м, н, л, ф, с | Broad direct approximations. PROPOSED |
 | /ŋ/ (onset or coda) | нг | Candidate conventional digraph, distinct from н and from the separately written sequence нґ; not a native Ukrainian phoneme and requires reader evaluation. REVIEW_REQUIRED |
 | /ts/ | ц | Preserve the alveolar affricate; do not inherit Russian ч. PROPOSED |
 | [tɕ] / [tʃ] | ч | Ukrainian ч is the practical postalveolar affricate approximation; document conditioning. PROPOSED |
-| /tsʰ/ | ц' | Candidate aspiration-marked counterpart to ц; reader testing required. REVIEW_REQUIRED |
-| /tsʰ/ realized [tɕʰ] | чх | Only with evidence for the palatalized realization in that environment. REVIEW_REQUIRED |
+| /tsʰ/ | ц' | Owner-selected apostrophe-marked counterpart to ц; reader testing required. REVIEW_REQUIRED |
+| /tsʰ/ realized [tɕʰ] | ч' | Only with evidence for the palatalized realization in that environment. REVIEW_REQUIRED |
 | /j/ | й | Direct glide approximation. PROPOSED |
 | /w/ | в or у | Context-dependent onset vs vocalic/offglide spelling. REVIEW_REQUIRED |
 | /h/ | г | Ukrainian г [ɦ] is closer to glottal [h] than х [x], though not identical. PROPOSED |
@@ -49,7 +49,7 @@ These are implementation hypotheses, not final gold mappings. The IPA environmen
 ### Important distinctions
 
 - Jyutping z normally represents the Cantonese alveolar affricate /ts/, so the baseline Ukrainian form is **ц**, not ч or дз.
-- Jyutping c represents its aspirated counterpart /tsʰ/. Whether to write ц', a modified letter, or another convention is unresolved; plain ц would lose aspiration.
+- Jyutping c represents its aspirated counterpart /tsʰ/. Write aspirated /tsʰ/ as ц'. The owner-selected marker is fixed; plain ц would lose aspiration.
 - The [tɕ]-like realization before high/front vowels is a contextual phonetic realization described by phonological sources. It must not be globally substituted for /ts/ without conditioning.
 - The Cantonese onset inventory does not contain a general /d͡ʒ/ phoneme. Ukrainian дж remains available for a source-backed [d͡ʒ] in a loan/name or other attested case, not as a default mapping.
 - Ukrainian ґ is /g/, not /ŋ/ and not unaspirated Cantonese /k/.
@@ -102,7 +102,7 @@ No row becomes VERIFIED solely because it appears in the Russian article, a roma
 
 ## Open decisions
 
-- Native-reader evaluation of п'/т'/к' and ц'/чх as aspiration notation.
+- Native-reader evaluation of п'/т'/к' and ц'/ч' as aspiration notation.
 - Whether нг is acceptable, or a dedicated digraph/diacritic should represent /ŋ/.
 - Context rule for /w/ → в vs у.
 - Independent validation of the completed 60-rime Ukrainian proposal, especially /y œ ɵ/, offglides, /ŋ/ and syllabic nasal spellings.
@@ -190,4 +190,4 @@ JavaScript and Python implement the same rule and expose orthographyRule. See [t
 
 ## Owner decision: aspiration marker — 2026-12-19
 
-The project owner has selected the ASCII apostrophe `'` as the sole practical-orthography marker for Cantonese aspiration. Use `п'`, `т'`, `к'`, `ц'` and `кв'` for the corresponding aspirated onset proposals. The marker is not the Ukrainian letter `х`: do not write `пх/тх/кх/цх/квх` to represent aspiration. Ukrainian `х` remains a genuine segmental mapping for IPA /x/ only. This is a project-level orthographic convention; its reader usability still requires empirical evaluation, but the choice of marker itself is no longer open.
+The project owner has selected the ASCII apostrophe `'` as the sole practical-orthography marker for Cantonese aspiration. Use `п'`, `т'`, `к'`, `ц'` and `кв'` for the corresponding aspirated onset proposals. The marker is not the Ukrainian letter `х`: do not write `п'/т'/к'/ц'/кв'` to represent aspiration. Ukrainian `х` remains a genuine segmental mapping for IPA /x/ only. This is a project-level orthographic convention; its reader usability still requires empirical evaluation, but the choice of marker itself is no longer open.
