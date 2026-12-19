@@ -1,0 +1,71 @@
+# Cantonese UI/UX audit and redesign — 2026-12-19
+
+**Scope:** public Cantonese converter (`index.html`, compatibility route `cantonese.html`), shared Cantonese styles, conversion interaction, and the methodology page's shared visual language.
+
+**Baseline:** `main` at `7bda343dbacdb6673af4c0aa5ba6c521dd4c8465`.
+
+## Audit method and evidence boundary
+
+**Design references reviewed:** [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [Impeccable](https://github.com/pbakaus/impeccable), [Emilkowalski skills](https://github.com/emilkowalski/skills), [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills), and [Addy Osmani Agent Skills](https://github.com/addyosmani/agent-skills).
+
+- Inspected the production HTML, the three linked stylesheets, the converter UI module, the existing design-system specification, and the Playwright browser/accessibility/visual-evidence suites.
+- Retrieved the currently published site and confirmed its content and page structure. The current live screenshot was requested, but the captured image was not available for direct pixel inspection in this environment; therefore this audit does not claim screenshot-based visual findings.
+- Reviewed the supplied UI/UX skill references: UI UX Pro Max, Impeccable, Emilkowalski's skills, Vercel Agent Skills and Addy Osmani's Agent Skills. Applied their general emphasis on coherent design systems, hierarchy, restrained interaction, accessibility and verification rather than copying a preset theme.
+- The redesign is built from local HTML/CSS/SVG. No remote image or font dependency is introduced.
+
+## Findings
+
+| ID | Finding | Impact | Status |
+|---|---|---|---|
+| UI-01 | The active pages loaded three overlapping stylesheets with a long history of appended overrides. | Hard to reason about component ownership and visual consistency. | PARTIAL — scoped Cantonese identity layer replaces the old Cantonese page styling; legacy shared sheets remain for shared layout compatibility. |
+| UI-02 | The visual identity was generic editorial red/grey and did not communicate Hong Kong Cantonese beyond one isolated `粵` mark. | Weak cultural/product recognition. | DONE — restrained harbour illustration, Traditional Chinese glyph, jade/vermilion/paper palette and Hong Kong-specific copy. |
+| UI-03 | The hero, input, controls and result layers had insufficient hierarchy; A/B and 01/02/03 labels competed with content. | The main task was less immediately obvious. | DONE — one concise hero, input work surface, ordered three-stage output and compact support detail. |
+| UI-04 | Engine limitations and licensing caveats were a large always-visible block. | Research disclaimers competed with the converter task. | DONE — moved into a progressive-disclosure details element without removing the information. |
+| UI-05 | The issue panel was visible even when no issue rows existed. | Empty warning container added visual noise. | DONE — hidden when the engine returns no issues. |
+| UI-06 | Input changes immediately re-ran conversion while a separate Convert button was also present. | Duplicate interaction model and potentially repeated work on each keystroke. | DONE — editing invalidates stale output; explicit conversion generates a fresh result. |
+| UI-07 | Methodology and converter share a hero selector but only the converter has a hero illustration. | A shared two-column grid could leave an empty track on methodology. | DONE — grid is enabled only when the harbour art is present. |
+| UI-08 | Existing browser tests encoded old copy, colors and auto-conversion behavior. | Redesign would otherwise break the suite or leave stale visual assertions. | DONE — browser expectations updated for explicit conversion and new design tokens. |
+
+## Design decisions
+
+- **Cultural association:** original, lightweight harbour skyline/ferry vector; the glyph `粵` is retained as a meaningful language marker. This is a contemporary Hong Kong reference, not a claim to represent all Cantonese-speaking communities.
+- **Palette:** warm mineral paper, dark ink, jade as the primary identity/action color, restrained vermilion as a secondary accent, and muted gold for small highlights. Core text/action color pairs are covered by WCAG AA contrast checks in the browser suite.
+- **Typography:** editorial serif for the main title, system sans-serif for controls and body copy, system CJK fallbacks, no remote fonts.
+- **Information architecture:** input → Jyutping → IPA → Ukrainian proposal. Output cards retain individual copy actions. Token/source-span diagnostics remain available in a disclosure panel.
+- **Progressive disclosure:** detailed technical limitations and source/license notes are retained but collapsed by default.
+- **Motion:** result reveal respects `prefers-reduced-motion`.
+- **Responsive behavior:** layout is designed to wrap from desktop to 320px mobile; the token table is contained in its own horizontal scroller rather than creating page-wide overflow.
+
+## Implementation completed on the redesign branch
+
+- Replaced the Cantonese-specific stylesheet with a focused Hong Kong visual identity layer.
+- Reworked both the root page and compatibility route with the same semantic structure and local harbour SVG.
+- Updated conversion UI behavior so stale output is hidden while editing and the explicit action performs conversion.
+- Hid the empty issue panel and added a completion status.
+- Updated browser tests for labels, explicit conversion, new palette, new hero and responsive checks.
+- Updated the canonical design-system specification.
+
+## Verification ledger
+
+| Check | Status | Evidence |
+|---|---|---|
+| Static source inspection | DONE | HTML, CSS, JS, design-system and current browser specs inspected. |
+| WCAG AA color-pair calculations | DONE | In-browser test asserts contrast ratios for primary/secondary text, accent and action pairs; values were independently calculated during implementation. |
+| Browser conversion and keyboard tests | TODO | Must run on exact PR head in GitHub Actions. |
+| Mobile overflow and 200% text zoom | TODO | Existing Playwright tests updated; exact-head CI pending. |
+| Visual screenshot review (320/360/390/430/1280) | TODO | Existing screenshot-capture test will generate artifacts; screenshots must be inspected after CI. |
+| Live production deployment and manual visual QA | DEFERRED | Do not deploy until PR is reviewed/merged; current production remains unchanged. |
+
+## Known limits
+
+- This is a visual and interaction redesign, not a linguistic validation of Jyutping, IPA or Ukrainian output.
+- The live screenshot of the current site was not available for direct pixel inspection; current-state findings above are grounded in source inspection and live DOM/content retrieval.
+- Browser-generated screenshots from the candidate branch and manual inspection of the final rendered desktop/mobile pages remain required before calling visual QA complete.
+- The broader repository remains a research prototype with its existing linguistic/data acceptance blockers; this redesign does not change that status.
+
+## Next acceptance
+
+1. Run the full Quality CI on the PR head, including Playwright browser and screenshot evidence.
+2. Inspect generated screenshots at 320, 360, 390, 430 and 1280 px; fix any overflow, clipping or hierarchy issues.
+3. Verify the methodology page remains single-column and readable at 320px and 200% text zoom.
+4. Only after the exact-head checks pass, merge and run the production Pages workflow; then manually inspect the live page.

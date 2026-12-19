@@ -1,77 +1,82 @@
 # Cantonese for Ukrainians — design system
 
-**Active scope:** the public product is a Hong Kong Cantonese → Jyutping → IPA → Ukrainian transcription interface. Mandarin/Pinyin visual conventions and the inherited three-system comparison are not part of this design system.
+**Active scope:** the public product is a Hong Kong Cantonese → Jyutping → IPA → Ukrainian transcription workbench. Mandarin/Pinyin visual conventions and the inherited three-system comparison are outside this design system.
 
 ## Product character
 
-The interface is a compact linguistic workbench: editorial, precise, calm and legible. The Cantonese text input and three-stage output are the center of the page, not a marketing landing page.
+The interface is an editorial linguistic workbench: culturally grounded in contemporary Hong Kong, calm, precise and legible. It should feel like a thoughtful tool for language exploration, not a generic AI dashboard or a tourism landing page.
 
 ### Principles
 
-- **Cantonese first:** name Hong Kong Cantonese, Jyutping and IPA explicitly in the title, navigation, labels and help.
+- **Cantonese first:** name Hong Kong Cantonese, Jyutping and IPA explicitly in titles, navigation, labels and help.
+- **Cultural specificity without cliché:** use restrained references to Victoria Harbour, Hong Kong's dense waterfront skyline, ferry/transport wayfinding and Traditional Chinese typography. Avoid stock dragons, pandas, lanterns, generic red-gold gradients and decorative Chinese characters without semantic purpose.
 - **Phonetic traceability:** keep Jyutping, IPA and Ukrainian proposal visually distinct and in pipeline order.
 - **Uncertainty visible:** unresolved characters, candidate readings and REVIEW_REQUIRED mappings must never be silently hidden or guessed.
-- **No false linguistic controls:** do not show Pinyin, Simplified/Traditional Mandarin mode selectors, Mandarin speech voices or the inherited three-system output selector.
-- **Function first:** input, example, convert, copy and clear controls remain discoverable and keyboard-operable.
-- **Evidence over decoration:** tone, source-span and issue metadata are readable without being mistaken for validated lexical segmentation or accuracy.
+- **Function first:** one obvious input action, a compact example/clear pair, and copy controls attached to each output.
+- **Progressive disclosure:** keep detailed source-span tables, engine metadata and licensing/methodology caveats available without letting them dominate the primary workflow.
 - **Local by default:** the browser converts text locally and does not send source input to a server.
 
 ## Color tokens
 
 | Role | Value | Purpose |
 |---|---|---|
-| Paper | `#f3f2ee` | page background |
-| Surface | `#ffffff` | main work surfaces |
-| Soft surface | `#faf9f6` | input and neutral result surfaces |
-| Ink | `#151719` | primary text |
-| Muted | `#5f656b` | secondary text |
-| Line | `#d8d9d8` | separators |
-| Strong line | `#aeb3b7` | form borders |
-| Accent | `#b4232f` | primary actions and focus-adjacent accents |
-| Accent dark | `#8f1722` | action hover |
-| Accent soft | `#fff0f0` | selected/action surface |
+| Paper | `#f2f0e8` | warm mineral/paper page background |
+| Surface | `#fffefa` | main work surfaces |
+| Soft surface | `#f7f7f0` | input and neutral result surfaces |
+| Ink | `#172d2a` | primary text |
+| Muted | `#5d706b` | secondary text |
+| Line | `#d9ded4` | separators |
+| Strong line | `#a9b8ad` | form borders |
+| Jade | `#176454` | primary action and Cantonese identity |
+| Jade dark | `#10483f` | high-emphasis text/action hover |
+| Jade soft | `#e8f0e9` | selected and supporting surfaces |
+| Vermilion | `#b94735` | restrained Hong Kong sign/wayfinding accent |
+| Gold | `#c59b57` | small secondary highlights |
 | Warning | `#725d22` | unresolved or review-required status |
-| Warning surface | `#faf5e6` | non-destructive warning background |
+| Warning surface | `#fbf6e9` | non-destructive warning background |
 
-Color is never the only carrier of status: pair warning and issue states with labels and explanatory text. Maintain WCAG AA contrast for normal text and controls.
+The palette is a project identity decision, not a claim that these colors are a canonical or exclusive representation of Hong Kong. Color is never the only carrier of status. Maintain WCAG AA contrast for normal text and controls.
 
 ## Typography and script support
 
 - Interface copy: system sans-serif stack; no remote font dependency.
-- Cantonese Han text: robust CJK fallback.
+- Hero display: a restrained editorial serif paired with the system sans-serif UI.
+- Cantonese Han text: robust Traditional Chinese fallback.
 - Jyutping: Latin letters and numeric tone digits must remain distinguishable.
-- IPA: use a font fallback with full IPA Extensions and combining diacritics coverage.
+- IPA: use a font fallback with IPA Extensions and combining-diacritic coverage.
 - Ukrainian output: Cyrillic fallback with clear distinction of apostrophes and combining marks.
-- Use line wrapping and `overflow-wrap:anywhere` for long unbroken phonetic output; do not truncate source or result text.
+- Use line wrapping for long unbroken phonetic output; do not truncate source or result text.
 
 ## Output hierarchy
 
-1. **Jyutping** — Cantonese romanization and engine candidates.
+1. **LSHK Jyutping** — Cantonese romanization and engine candidates.
 2. **IPA** — inspectable broad phonetic intermediate with segmental form and lexical tone.
-3. **Українська пропозиція** — one experimental IPA-keyed practical rendering, with its uncertainty status.
+3. **Українська практична транскрипція** — experimental IPA-keyed practical rendering with its uncertainty status.
 
 Do not style these as competing transcription systems or designate an unvalidated winner. Keep source spans, token rows and limitations available as supporting detail.
 
 ## Layout and responsive behavior
 
-- Keep a clear page title and a single main landmark.
-- Use a flexible header/navigation that wraps at tablet widths and large text zoom.
-- At 320–430 px, controls wrap without horizontal page overflow.
+- Keep a clear page title and one main landmark.
+- The hero may use one original inline vector illustration referencing the Hong Kong harbour; it must remain lightweight, accessible and independent of external image hosts.
+- Keep input and action controls together in one work surface.
+- Present the three output layers as ordered cards with consistent copy affordances.
+- Keep token-level source-span tables inside an explicitly scrollable container; do not force page-wide overflow.
+- At 320–430 px, navigation and controls wrap without horizontal overflow.
 - Keep long IPA and Cyrillic outputs readable with natural wrapping.
-- Put token-level source-span tables inside an explicitly scrollable table container; do not force page-wide overflow.
-- Maintain visible keyboard focus and reduced-motion support.
+- Keep the methodology page editorial and single-column; the converter's harbour illustration belongs only to the product landing hero.
 
-## Accessibility
+## Interaction and accessibility
 
-- Semantic labels for input and buttons.
-- One descriptive navigation landmark and one main landmark.
-- Live announcements for conversion results and copy feedback.
+- Conversion is explicit: editing input invalidates/hides stale output; the user activates **Перетворити текст** to generate a fresh result.
+- Example loads and converts a representative Cantonese sample; clear resets input and output.
+- Conversion announces its result in a polite live region.
+- Copy controls remain adjacent to the text they copy.
+- Respect `prefers-reduced-motion` when revealing results.
+- Semantic labels for input and buttons; visible keyboard focus.
 - No dangling `aria-describedby` / `aria-labelledby` references.
-- Full keyboard access to input, example, convert, copy and clear.
-- 200% text zoom without loss of content or horizontal page scrolling.
+- 200% text zoom without loss of content or page-wide horizontal scrolling.
 
 ## Production boundary
 
 The production Vite build contains only `index.html`, `cantonese.html` and `cantonese-methodology.html`. The legacy Mandarin pages and Pinyin packages are excluded from the public bundle. The release checker verifies this boundary.
-
-Historical Mandarin design research remains archived in the dated redesign brief; it does not override this Cantonese product contract.

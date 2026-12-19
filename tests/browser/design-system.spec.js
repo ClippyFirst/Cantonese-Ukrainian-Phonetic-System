@@ -24,7 +24,7 @@ test('redesign color tokens preserve WCAG AA contrast for core text and action p
   const tokens = await page.evaluate(() => {
     const styles = getComputedStyle(document.documentElement);
     return Object.fromEntries(
-      ['--ink', '--muted', '--paper', '--accent', '--warning', '--warning-soft']
+      ['--ink', '--muted', '--paper', '--accent', '--jade', '--warning', '--warning-soft']
         .map((name) => [name, styles.getPropertyValue(name).trim()]),
     );
   });
@@ -33,7 +33,7 @@ test('redesign color tokens preserve WCAG AA contrast for core text and action p
     ['primary text on page', tokens['--ink'], tokens['--paper']],
     ['secondary text on page', tokens['--muted'], tokens['--paper']],
     ['accent label on page', tokens['--accent'], tokens['--paper']],
-    ['white text on accent action', '#ffffff', tokens['--accent']],
+    ['white text on primary action', '#ffffff', tokens['--jade']],
     ['warning text on warning surface', tokens['--warning'], tokens['--warning-soft']],
   ];
 
@@ -42,15 +42,15 @@ test('redesign color tokens preserve WCAG AA contrast for core text and action p
     expect(ratio, `${label} contrast ratio was ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
   }
 
-  const primaryButton = page.getByRole('button', { name: 'Перетворити' });
-  await expect(primaryButton).toHaveCSS('background-color', 'rgb(180, 35, 47)');
+  const primaryButton = page.getByRole('button', { name: 'Перетворити текст' });
+  await expect(primaryButton).toHaveCSS('background-color', 'rgb(23, 100, 84)');
   await expect(primaryButton).toHaveCSS('color', 'rgb(255, 255, 255)');
 });
 
 test('Cantonese result panels remain readable and fit supported mobile widths', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Приклад' }).click();
+  await page.getByRole('button', { name: 'Спробувати приклад' }).click();
   const cards = page.locator('.cantonese-results > .result-card');
   await expect(cards).toHaveCount(3);
   for (const width of [320, 360, 390, 430, 1280]) {
@@ -74,11 +74,13 @@ test('shared redesign tokens load on the methodology page without changing its c
 
   const styles = await page.evaluate(() => ({
     accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),
+    jade: getComputedStyle(document.documentElement).getPropertyValue('--jade').trim(),
     paper: getComputedStyle(document.documentElement).getPropertyValue('--paper').trim(),
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth,
   }));
-  expect(styles.accent).toBe('#b4232f');
-  expect(styles.paper).toBe('#f3f2ee');
+  expect(styles.accent).toBe('#b94735');
+  expect(styles.jade).toBe('#176454');
+  expect(styles.paper).toBe('#f2f0e8');
   expect(styles.document).toBeLessThanOrEqual(styles.viewport);
 });

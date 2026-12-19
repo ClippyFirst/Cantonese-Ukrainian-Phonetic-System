@@ -4,6 +4,10 @@
 
 **Статус: Cantonese is the default product and home page; not release-ready.** The root route [`index.html`](./index.html) and [`cantonese.html`](./cantonese.html) open the Hong Kong Cantonese converter. The inherited Mandarin implementation is isolated at [`mandarin.html`](./mandarin.html) as repository-only historical source; it is excluded from the production build and not linked from the Cantonese UI. The Cantonese route converts text through ToJyutping primary/candidate readings → project IPA adapter → Ukrainian proposal. It is a research prototype with unresolved data reproducibility, IPA gold, segmentation and expert-validation gates.
 
+## Interface and visual identity
+
+The Cantonese converter now uses a Hong Kong harbour-inspired visual system, a clearer input → Jyutping → IPA → Ukrainian hierarchy, explicit conversion, and progressive disclosure for technical limitations. The audit and verification ledger are in [Cantonese UI/UX audit and redesign](./docs/audits/current/CANTONESE-UI-UX-AUDIT-AND-REDESIGN-2026-12-19.md).
+
 ## Current execution handoff
 
 The canonical post-merge status, task ledger, deployment-verification boundary and remaining acceptance work are maintained in [Cantonese implementation handoff](./docs/audits/current/CANTONESE-POST-MERGE-HANDOFF-2026-12-18.md). Core corpus work (PR #1) and the Cantonese-first product/engine alignment (PR #5, squash merge `a1bf77d`) are on `main`; GitHub Pages deployment succeeded for that commit. This does not mean the experimental pipeline is linguistically validated or release-ready.

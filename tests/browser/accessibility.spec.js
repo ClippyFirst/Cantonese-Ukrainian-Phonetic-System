@@ -33,11 +33,14 @@ test('keyboard users can enter Cantonese and activate the example', async ({ pag
   const input = page.getByRole('textbox', { name: 'Введіть текст гонконгською кантонською' });
   await input.focus();
   await page.keyboard.type('香港人講廣東話');
+  await expect(page.locator('#cantonese-results')).toBeHidden();
+  await page.getByRole('button', { name: 'Перетворити текст' }).focus();
+  await page.keyboard.press('Enter');
   await expect(page.locator('#cantonese-results')).toBeVisible();
   await page.getByRole('button', { name: 'Очистити' }).focus();
   await page.keyboard.press('Enter');
   await expect(input).toHaveValue('');
-  await page.getByRole('button', { name: 'Приклад' }).focus();
+  await page.getByRole('button', { name: 'Спробувати приклад' }).focus();
   await page.keyboard.press('Enter');
   await expect(input).not.toHaveValue('');
   await expect(page.locator('#cantonese-results')).toBeVisible();
@@ -48,7 +51,7 @@ test('large text resize retains access to Cantonese controls and results without
   await page.goto('/');
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   await expect(page.getByRole('textbox', { name: 'Введіть текст гонконгською кантонською' })).toBeVisible();
-  await page.getByRole('button', { name: 'Приклад' }).click();
+  await page.getByRole('button', { name: 'Спробувати приклад' }).click();
   await expect(page.locator('#cantonese-ipa')).toBeVisible();
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth, body: document.body.scrollWidth,
