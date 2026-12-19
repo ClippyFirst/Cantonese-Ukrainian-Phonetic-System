@@ -75,11 +75,15 @@ test('shared redesign tokens load on the methodology page without changing its c
   const styles = await page.evaluate(() => ({
     accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),
     paper: getComputedStyle(document.documentElement).getPropertyValue('--paper').trim(),
+    jade: getComputedStyle(document.documentElement).getPropertyValue('--hk-jade').trim(),
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth,
   }));
   expect(styles.accent).toBe('#b4232f');
   expect(styles.paper).toBe('#f3f2ee');
+  expect(styles.jade).toBe('#155f55');
+  await expect(page.locator('.pipeline-rail li')).toHaveCount(3);
+  await expect(page.getByRole('link', { name: 'Методика' })).toHaveAttribute('aria-current', 'page');
   expect(styles.document).toBeLessThanOrEqual(styles.viewport);
 });
 

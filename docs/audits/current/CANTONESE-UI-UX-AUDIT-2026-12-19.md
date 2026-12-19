@@ -29,7 +29,7 @@ The new visual layer is additive: the existing CSS variables and component/DOM c
 
 ## Changes in this batch
 
-- Reworked the header, navigation, hero, pipeline explainer, input controls, results hierarchy, disclosures and footer on both public converter entry points.
+- Reworked the header, navigation, hero, pipeline explainer, input controls, results hierarchy, disclosures and footer on both public converter entry points; aligned the methodology route with the same brand and stage language.
 - Added `src/styles/cantonese-identity.css`, loaded after existing styles on both pages.
 - Kept all JavaScript-facing IDs and `data-cantonese-copy` hooks unchanged.
 - Kept Jyutping → IPA → Ukrainian order and the existing uncertainty, provenance, token and limitation content.
