@@ -108,9 +108,9 @@ test('homepage tells first-time readers this is transcription, not translation',
 test('homepage explains the distinct role of each output and diagnostic status', async () => {
   const html = await read('index.html');
   assert.match(html, /романізаці.{0,80}не IPA/iu);
-  assert.match(html, /широк.{0,50}фонетичн/u);
-  assert.match(html, /експериментальн.{0,80}українськ/u);
-  assert.match(html, /статус.{0,100}не оцінка ймовірності правильності/u);
+  assert.match(html, /широк.{0,50}фонетичн/iu);
+  assert.match(html, /експериментальн.{0,80}українськ/iu);
+  assert.match(html, /статус.{0,100}не оцінка ймовірності правильності/iu);
 });
 
 test('methodology distinguishes LSHK romanization from the selected IPA convention', async () => {
