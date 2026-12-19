@@ -6,6 +6,8 @@
 
 ## Audit method and evidence boundary
 
+**Design references reviewed:** [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [Impeccable](https://github.com/pbakaus/impeccable), [Emilkowalski skills](https://github.com/emilkowalski/skills), [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills), and [Addy Osmani Agent Skills](https://github.com/addyosmani/agent-skills).
+
 - Inspected the production HTML, the three linked stylesheets, the converter UI module, the existing design-system specification, and the Playwright browser/accessibility/visual-evidence suites.
 - Retrieved the currently published site and confirmed its content and page structure. The current live screenshot was requested, but the captured image was not available for direct pixel inspection in this environment; therefore this audit does not claim screenshot-based visual findings.
 - Reviewed the supplied UI/UX skill references: UI UX Pro Max, Impeccable, Emilkowalski's skills, Vercel Agent Skills and Addy Osmani's Agent Skills. Applied their general emphasis on coherent design systems, hierarchy, restrained interaction, accessibility and verification rather than copying a preset theme.
