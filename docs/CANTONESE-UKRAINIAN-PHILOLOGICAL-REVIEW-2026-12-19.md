@@ -20,7 +20,7 @@ The orthographic rule implemented here is deliberately **syllable-local** becaus
 | Rimes `uy`, `ɵy`, `ɔy` were written `ій`, dropping their initial vowel | Preserve the first nucleus: `уй`, `ий`, `ой`; retain REVIEW_REQUIRED and document neutralization of front rounding | Implemented; regression-tested |
 | Aspiration digraphs `пх/тх/кх/цх/квх` can be parsed as stop + /x/ | Keep current forms REVIEW_REQUIRED; do not promote them to an accepted Ukrainian convention | Open |
 | Velar nasal `ŋ → нг` is not an unambiguous native Ukrainian grapheme | Keep REVIEW_REQUIRED; do not conflate with /n/ or /ɡ/ | Open |
-| Labialized /kʷ/ → `кв` and /w/ → `в` are approximations, not guaranteed articulatory identities | Retain proposal-level status; require specialist and reader review | Open |
+| Labialized /kʷ/ → `кв` and /w/ → `в` are approximations, not guaranteed articulatory identities | Downgrade both mappings to REVIEW_REQUIRED; require specialist and reader review | Open |
 | Tone and Cantonese vowel length are absent from default Ukrainian spelling | Keep tone and segmental details in structured IPA/metadata; document neutralization rather than adding Ukrainian stress marks | Preserved |
 
 The orthographic layer is implemented in both JavaScript and Python. It returns `orthographyRule` so consumers can inspect whether syllable-initial iotation was applied. IPA remains the actual adapter boundary; no raw Jyutping-letter lookup was introduced.
