@@ -92,3 +92,46 @@ test('content skill uses valid Markdown and covers all public page classes', asy
   assert.match(skill, /legacy pages/u);
   assert.match(skill, /page metadata/u);
 });
+
+
+test('homepage tells first-time readers this is transcription, not translation', async () => {
+  const html = await read('index.html');
+  assert.match(html, /Гонконгська кантонська → Jyutping → IPA → українська/u);
+  assert.match(html, /Введіть або вставте кантонський текст/u);
+  assert.match(html, /не переклад/u);
+  assert.match(html, /локально у вашому браузері/u);
+  assert.match(html, /href="\.\/docs\/USER-GUIDE\.md"/u);
+  assert.match(html, /Посібник/u);
+  assert.match(html, /Як це працює/u);
+});
+
+test('homepage explains the distinct role of each output and diagnostic status', async () => {
+  const html = await read('index.html');
+  assert.match(html, /романізаці.{0,80}не IPA/u);
+  assert.match(html, /широк.{0,50}фонетичн/u);
+  assert.match(html, /експериментальн.{0,80}українськ/u);
+  assert.match(html, /статус.{0,100}не оцінка ймовірності правильності/u);
+});
+
+test('methodology distinguishes LSHK romanization from the selected IPA convention', async () => {
+  const html = await read('cantonese-methodology.html');
+  assert.match(html, /Jyutping — схема романізації/u);
+  assert.match(html, /PyCantonese 5\.0\.0/u);
+  assert.match(html, /не є офіційною IPA-таблицею LSHK/u);
+  assert.match(html, /LINGUISTIC-EVIDENCE-CROSSCHECK/u);
+});
+
+test('user guide gives a plain-language task description and explains IPA provenance', async () => {
+  const guide = await read('docs/USER-GUIDE.md');
+  assert.match(guide, /не перекладає значення/u);
+  assert.match(guide, /Jyutping.{0,100}романізаці/u);
+  assert.match(guide, /PyCantonese 5\.0\.0/u);
+  assert.match(guide, /не офіційна IPA-таблиця LSHK/u);
+  assert.match(guide, /локально в браузері/u);
+});
+
+test('README opening sets the right expectation for users', async () => {
+  const readme = await read('README.md');
+  assert.match(readme, /не перекладає значення/u);
+  assert.match(readme, /транскрибує вимову/u);
+});
