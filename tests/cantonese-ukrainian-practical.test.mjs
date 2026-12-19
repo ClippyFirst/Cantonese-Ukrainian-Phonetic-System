@@ -18,15 +18,15 @@ for (const row of rimeProposal.rows) {
 
 const consonants = [
   ["p", "aː", "па"],
-  ["pʰ", "aː", "пха"],
+  ["pʰ", "aː", "п'а"],
   ["t", "aː", "та"],
-  ["tʰ", "aː", "тха"],
+  ["tʰ", "aː", "т'а"],
   ["k", "aː", "ка"],
-  ["kʰ", "aː", "кха"],
+  ["kʰ", "aː", "к'а"],
   ["kʷ", "aː", "ква"],
-  ["kʷʰ", "aː", "квха"],
+  ["kʷʰ", "aː", "кв'а"],
   ["ts", "aː", "ца"],
-  ["tsʰ", "aː", "цха"],
+  ["tsʰ", "aː", "ц'а"],
   ["h", "aː", "га"],
   ["x", "aː", "ха"],
   ["ŋ", "aː", "нга"],
@@ -82,3 +82,9 @@ assert.equal(endToEnd.pipeline, "jyutping-to-ipa-to-ukrainian-practical-v1");
 assert.equal(transcribeJyutpingSyllable("soei2").ukrainian.status, "UNSUPPORTED");
 
 console.log("End-to-end Jyutping -> IPA -> Ukrainian syllable bridge tests passed.");
+
+// Owner-selected aspiration notation: ASCII apostrophe, never х.
+for (const [onsetIpa, expected] of [["pʰ", "п'а"], ["tʰ", "т'а"], ["kʰ", "к'а"], ["tsʰ", "ц'а"], ["kʷʰ", "кв'а"]]) {
+  assert.equal(transcribeIpaSyllable({ onsetIpa, rimeIpa: "aː" }).output, expected);
+  assert.equal(expected.includes("х"), false);
+}
