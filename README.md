@@ -33,7 +33,11 @@ The dedicated [Cantonese methodology](./cantonese-methodology.html) explains the
 - [Third-party licenses and attribution](./THIRD_PARTY_NOTICES.md)
 - [Ukrainian practical transcription proposal](./docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.md)
 
-The Ukrainian proposal explicitly distinguishes /ts/ → ц from [tɕ]/[tʃ] → ч; /h/ from /x/ (proposed г vs х); /ŋ/ from /n/; and reserves дз, дж and ґ for source-backed /d͡z/, /d͡ʒ/ and /g/. Aspiration notation and several vowel/rime choices remain under review. Proposed mappings are not validated gold.
+The Ukrainian proposal explicitly distinguishes /ts/ → ц from [tɕ]/[tʃ] → ч; /h/ from /x/ (proposed г vs х); /ŋ/ from /n/; and reserves дз, дж and ґ for source-backed /d͡z/, /d͡ʒ/ and /g/. The owner-selected ASCII apostrophe marks aspiration; its reader usability and several vowel/rime choices remain under review. Proposed mappings are not validated gold.
+
+## Ukrainian adapter philological review
+
+The 2026-12-19 review adds a syllable-local Ukrainian orthographic stage for /j/ + supported vowels (я/є/ї/ю) and corrects three rime outputs that previously dropped their initial vowel (уй/ий/ой). Findings, remaining REVIEW_REQUIRED mappings and evidence boundaries are in [the Ukrainian philological review](./docs/CANTONESE-UKRAINIAN-PHILOLOGICAL-REVIEW-2026-12-19.md). This does not constitute native-reader validation or a release-ready transcription standard.
 
 ## Current Cantonese converter
 

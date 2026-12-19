@@ -8,11 +8,15 @@ from .ipa import jyutping_syllable_to_ipa
 
 _DATA = files("cantonese_ukrainian").joinpath("data")
 with _DATA.joinpath("ukrainian-rime-proposal.json").open("r", encoding="utf-8") as stream:
-    _RIMES = {row["ipa"]: row for row in json.load(stream)["rows"]}
+    _RIME_DATA = json.load(stream)
+    _RIMES = {row["ipa"]: row for row in _RIME_DATA["rows"]}
+    _SYLLABIC_NASALS = {row["ipa"]: row for row in _RIME_DATA["syllabicNasals"]}
 with _DATA.joinpath("ukrainian-onset-proposal.json").open("r", encoding="utf-8") as stream:
     _ONSETS = {row["ipa"]: row for row in json.load(stream)["rows"]}
-with _DATA.joinpath("ukrainian-rime-proposal.json").open("r", encoding="utf-8") as stream:
-    _SYLLABIC_NASALS = {row["ipa"]: row for row in json.load(stream)["syllabicNasals"]}
+
+# Syllable-local orthography: Ukrainian я, ю, є, ї encode /j/ + vowel.
+# The text product currently separates syllables and does not claim word segmentation.
+_IOTATED_ONSET_VOWELS = (("aː", "я"), ("ɐ", "я"), ("ɛ", "є"), ("e", "є"), ("œ", "є"), ("i", "ї"), ("y", "ї"), ("u", "ю"))
 
 
 def transcribe_ipa_syllable(*, onset_ipa: str = "", rime_ipa: str, lexical_tone: int | None = None) -> dict[str, Any]:
@@ -31,14 +35,25 @@ def transcribe_ipa_syllable(*, onset_ipa: str = "", rime_ipa: str, lexical_tone:
             "tonePolicy": "omitted-from-orthographic-output",
             "issue": issue,
         }
+
     status = "REVIEW_REQUIRED" if onset["status"] == "REVIEW_REQUIRED" or rime["status"] == "REVIEW_REQUIRED" else "PROPOSED"
     neutralizations = []
     if onset["status"] == "REVIEW_REQUIRED":
         neutralizations.append(onset["rationale"])
     neutralizations.extend(rime.get("neutralizes", []))
+
+    output = onset["ukrainian"] + rime["ukrainian"]
+    orthography_rule = "segmental-concatenation"
+    if onset_ipa == "j":
+        iotated = next(((ipa, letter) for ipa, letter in _IOTATED_ONSET_VOWELS if rime_ipa.startswith(ipa)), None)
+        if iotated is not None:
+            output = iotated[1] + rime["ukrainian"][1:]
+            orthography_rule = "syllable-initial-j-plus-vowel"
+
     return {
         "status": status,
-        "output": onset["ukrainian"] + rime["ukrainian"],
+        "output": output,
+        "orthographyRule": orthography_rule,
         "sourceIPA": onset_ipa + rime_ipa,
         "onsetIpa": onset_ipa,
         "rimeIpa": rime_ipa,

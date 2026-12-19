@@ -266,7 +266,7 @@ A first complete Ukrainian practical rime proposal now exists for all 60 officia
 
 The vowel adaptation is based on the JIPA Ukrainian illustration (Pompino-Marschall, Steriopolo & Żygis 2017): six vowel phonemes /i ɪ ɛ a ɔ u/ and no contrastive vowel length. Proposed mappings: /aː,ɐ/→а; /i/→і; /ɪ/→и; /ɛ,e/→е; /ɔ,o/→о; /u,ʊ/→у; /y/→і, /œ/→е, /ɵ/→и (the last three REVIEW_REQUIRED because Ukrainian lacks corresponding front-rounded categories). Offglides /i̯/ and /u̯/ are proposed as й and у. Codas /p̚ t̚ k̚ m n ŋ/ become п т к м н нг, with /ŋ/ spelling still under review.
 
-The IPA-first adapter consumes onsetIpa and rimeIpa, not Jyutping graphemes. Tone remains metadata and is omitted from orthographic output. Aspirated consonant digraphs пх/тх/кх, цх and квх remain REVIEW_REQUIRED; they preserve an aspiration distinction provisionally but may be read as a stop followed by /x/. Syllabicity of m̩/ŋ̍ is retained internally but not represented in the proposed Ukrainian spelling.
+The IPA-first adapter consumes onsetIpa and rimeIpa, not Jyutping graphemes. Tone remains metadata and is omitted from orthographic output. Aspirated consonant digraphs п'/т'/к', ц' and кв' remain REVIEW_REQUIRED; they encode aspiration with the owner-selected apostrophe; empirical reader recognition remains to be checked. Syllabicity of m̩/ŋ̍ is retained internally but not represented in the proposed Ukrainian spelling.
 
 Status: complete 60-rime output table PARTIAL (all rows proposed, not validated); JS/Python proposal parity PARTIAL pending exact-head CI; independent Ukrainian phonetic/orthographic review BLOCKED.
 
@@ -705,3 +705,22 @@ This section supersedes the earlier blanket statement that the ToJyutping trie w
 - This closeout is documentation-only; the tested implementation/configuration head above is unchanged. No local tests are claimed, no merge/release was performed, and no Pages deployment is claimed.
 - The next genuine blockers remain independent IPA gold/adjudication, expert/native-reader acceptance of Ukrainian mappings, broader JS/Python corpus parity, lexical segmentation/prosody, and complete current-trie source rebuild/provenance. The project remains an engineering-verified partial research prototype, not release-ready.
 
+
+
+## Ukrainian adapter philological follow-up — 2026-12-19
+
+This follow-up supersedes no source-language IPA decisions; it corrects only the target adaptation layer.
+
+- The old Chinese–Ukrainian Pinyin table contains ya → я, ye → є, yi → ї, and variant yu spellings (юй/ю/юй). These are orthographic comparators, not Cantonese sound mappings: Pinyin y is not the same contract as Jyutping IPA /j/.
+- The Cantonese adapter now applies syllable-local Ukrainian iotation for supported /j/ + vowel sequences, using я/є/ї/ю where § 3–4 of Ukrainian Orthography (2019) specify those grapheme functions. It explicitly does not claim word-context orthography because output remains syllable-spaced.
+- The /uy/, /ɵy/, /ɔy/ rime spellings now retain their initial nucleus as уй/ий/ой; these rounded-vowel approximations remain REVIEW_REQUIRED.
+- /kʷ/ → кв and /w/ → в are now REVIEW_REQUIRED rather than PROPOSED because Ukrainian /ʋ/ is not a dedicated /w/ phoneme and the approximation needs reader review.
+- Aspirated stop notation and /ŋ/ → нг remain REVIEW_REQUIRED. The open draft shared target-policy PR #11 in Ukrainian-Phonetic-Inventory was inspected but not treated as merged or validated.
+- Implementation and tests are in PR #9. The first CI attempt exposed a stale generated Python rime data copy; this was synchronized. Exact-head Quality CI [50467327844](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50467327844) then passed 5/5 jobs on commit 716ee172adf2b8cd3a6ef061e6e2d7795f87e1e9, including all 31 browser tests. Software acceptance is verified; linguistic/native-reader acceptance remains open.
+
+See [the detailed Ukrainian philological review](./CANTONESE-UKRAINIAN-PHILOLOGICAL-REVIEW-2026-12-19.md).
+
+
+## Owner decision: aspiration marker — 2026-12-19
+
+The project owner has selected the ASCII apostrophe `'` as the sole practical-orthography marker for Cantonese aspiration. Use `п'`, `т'`, `к'`, `ц'` and `кв'` for the corresponding aspirated onset proposals. The marker is not the Ukrainian letter `х`: do not use `х` in place of the apostrophe in aspirated outputs. Ukrainian `х` remains a genuine segmental mapping for IPA /x/ only. This is a project-level orthographic convention; its reader usability still requires empirical evaluation, but the choice of marker itself is no longer open.

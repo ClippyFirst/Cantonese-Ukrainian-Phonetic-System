@@ -6,11 +6,11 @@ from cantonese_ukrainian import jyutping_syllable_to_ipa, transcribe_ipa_syllabl
 
 def test_ipa_first_consonant_mappings():
     cases = [
-        ("p", "aː", "па"), ("pʰ", "aː", "пха"),
-        ("t", "aː", "та"), ("tʰ", "aː", "тха"),
-        ("k", "aː", "ка"), ("kʰ", "aː", "кха"),
-        ("kʷ", "aː", "ква"), ("kʷʰ", "aː", "квха"),
-        ("ts", "aː", "ца"), ("tsʰ", "aː", "цха"),
+        ("p", "aː", "па"), ("pʰ", "aː", "п'а"),
+        ("t", "aː", "та"), ("tʰ", "aː", "т'а"),
+        ("k", "aː", "ка"), ("kʰ", "aː", "к'а"),
+        ("kʷ", "aː", "ква"), ("kʷʰ", "aː", "кв'а"),
+        ("ts", "aː", "ца"), ("tsʰ", "aː", "ц'а"),
         ("h", "aː", "га"), ("x", "aː", "ха"),
         ("ŋ", "aː", "нга"), ("ɡ", "aː", "ґа"),
         ("tɕ", "aː", "ча"), ("tʃ", "aː", "ча"),
@@ -21,8 +21,11 @@ def test_ipa_first_consonant_mappings():
 
     onset_data_path = Path(__file__).parents[1] / "src/cantonese_ukrainian/data/ukrainian-onset-proposal.json"
     onset_data = json.loads(onset_data_path.read_text(encoding="utf-8"))
+    assert next(row for row in onset_data["rows"] if row["ipa"] == "kʷ")["status"] == "REVIEW_REQUIRED"
+    assert next(row for row in onset_data["rows"] if row["ipa"] == "w")["status"] == "REVIEW_REQUIRED"
+
     for row in onset_data["rows"]:
-        assert transcribe_ipa_syllable(onset_ipa=row["ipa"], rime_ipa="aː")["output"] == row["ukrainian"] + "а"
+        assert transcribe_ipa_syllable(onset_ipa=row["ipa"], rime_ipa="aː")["output"] == ("я" if row["ipa"] == "j" else row["ukrainian"] + "а")
 
 
 def test_tone_is_metadata_not_orthographic_stress():
@@ -57,6 +60,17 @@ def test_syllabic_nasal_and_aspiration_review_status():
     assert transcribe_ipa_syllable(rime_ipa="ŋ̍")["output"] == "нг"
     assert transcribe_ipa_syllable(onset_ipa="tsʰ", rime_ipa="aː")["status"] == "REVIEW_REQUIRED"
 
+    # Ukrainian orthographic layer: /j/ + vowel at a syllable onset uses я/є/ї/ю.
+    for rime_ipa, expected in [("aː", "я"), ("ɐ", "я"), ("ɛ", "є"), ("ei", "єй"), ("œ", "є"), ("i", "ї"), ("y", "ї"), ("u", "ю")]:
+        result = transcribe_ipa_syllable(onset_ipa="j", rime_ipa=rime_ipa)
+        assert result["output"] == expected
+        assert result["orthographyRule"] == "syllable-initial-j-plus-vowel"
+    assert transcribe_ipa_syllable(onset_ipa="j", rime_ipa="aːp̚")["output"] == "яп"
+    assert transcribe_ipa_syllable(onset_ipa="j", rime_ipa="ɪŋ")["output"] == "йинг"
+    assert transcribe_ipa_syllable(rime_ipa="uy")["output"] == "уй"
+    assert transcribe_ipa_syllable(rime_ipa="ɵy")["output"] == "ий"
+    assert transcribe_ipa_syllable(rime_ipa="ɔy")["output"] == "ой"
+
 
 def test_explicit_jyutping_to_ipa_to_ukrainian_bridge():
     from cantonese_ukrainian import transcribe_jyutping_syllable
@@ -68,3 +82,9 @@ def test_explicit_jyutping_to_ipa_to_ukrainian_bridge():
     assert result["ukrainian"]["lexicalTone"] == 1
     assert result["pipeline"] == "jyutping-to-ipa-to-ukrainian-practical-v1"
     assert transcribe_jyutping_syllable("soei2")["ukrainian"]["status"] == "UNSUPPORTED"
+
+
+def test_aspiration_uses_ascii_apostrophe_not_ukrainian_ha():
+    cases = [("pʰ", "п'а"), ("tʰ", "т'а"), ("kʰ", "к'а"), ("tsʰ", "ц'а"), ("kʷʰ", "кв'а")]
+    for onset_ipa, expected in cases:
+        assert transcribe_ipa_syllable(onset_ipa=onset_ipa, rime_ipa="aː")["output"] == expected

@@ -591,7 +591,7 @@ Canonical new specification: `docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.m
 |---|---|---|
 | Correct Cantonese target output count and identity | DONE_VERIFIED (documentation) | One new Ukrainian practical system; inherited Mandarin methods explicitly excluded. |
 | Initial Ukrainian consonant correspondence proposal | PARTIAL | IPA-based proposal for /ts/, /tsʰ/, [tɕ]/[tʃ], /h/, /x/, /ŋ/, /n/, /p t k/, /d͡z/, /d͡ʒ/ and /g/ documented. |
-| Aspiration orthography (пх/тх/кх; цх/чх) | BLOCKED on native-reader review | Decide whether the digraphs are read as intended and whether a better practical notation exists. |
+| Aspiration marker | DONE_VERIFIED as project decision; usability PARTIAL | ASCII apostrophe is fixed; controlled native-reader evaluation must establish whether readers interpret it as intended. |
 | Velar nasal /ŋ/ spelling (нґ vs нг or another convention) | BLOCKED on Ukrainian orthographic/usability review | Distinguish /ŋ/ from /n/ and from /n+g/ without unacceptable reading ambiguity. |
 | Full vowel/rime adaptation | TODO | Complete LSHK rime inventory, IPA-backed spellings, neutralization policy and regression fixtures. |
 | Independent Ukrainian phonological/orthographic review | BLOCKED | Requires qualified reviewer and native-reader evaluation. |
@@ -600,7 +600,7 @@ Canonical new specification: `docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.m
 
 ### Evidence and limits
 
-The Russian Wikipedia practical transcription article and the Lingvarium Cantonese transcription page were inspected as comparative/phonological sources. The former documents Russian spellings such as ч for /ts/ and чх for /tsʰ/; these are not adopted as Ukrainian mappings. The latter describes the /ts/–/tsʰ/ contrast, conditioned palatalized realizations, vowel/coda inventory and syllabic nasals. The Ukrainian mappings remain PROPOSED or REVIEW_REQUIRED; no row is VERIFIED gold.
+The Russian Wikipedia practical transcription article and the Lingvarium Cantonese transcription page were inspected as comparative/phonological sources. The former documents Russian spellings such as ч for /ts/ and ч' for /tsʰ/; these are not adopted as Ukrainian mappings. The latter describes the /ts/–/tsʰ/ contrast, conditioned palatalized realizations, vowel/coda inventory and syllabic nasals. The Ukrainian mappings remain PROPOSED or REVIEW_REQUIRED; no row is VERIFIED gold.
 
 README now explicitly states that the repository is a research baseline and the inherited runtime is Mandarin-specific. Earlier inherited CI success is not evidence of Cantonese correctness. Do not merge or deploy until a functioning Cantonese implementation passes exact-head validation and linguistic review.
 
@@ -1206,3 +1206,24 @@ This section supersedes the earlier blanket statement that the ToJyutping trie w
 - This closeout is documentation-only; the tested implementation/configuration head above is unchanged. No local tests are claimed, no merge/release was performed, and no Pages deployment is claimed.
 - The next genuine blockers remain independent IPA gold/adjudication, expert/native-reader acceptance of Ukrainian mappings, broader JS/Python corpus parity, lexical segmentation/prosody, and complete current-trie source rebuild/provenance. The project remains an engineering-verified partial research prototype, not release-ready.
 
+
+
+## 2026-12-19 Ukrainian target adapter continuation
+
+Branch: fix/ukrainian-orthographic-adapter-2026-12-19, based on main 57464f5da3ed3abac82d6a6dbb6d52ed1d523509.
+
+The follow-up review found that the adapter concatenated /j/ + vowel as literal йа/йе/йі/йу and that the uy/ɵy/ɔy rime rows omitted their initial vowel. The branch implements a syllable-local orthographic layer using я/є/ї/ю where Ukrainian Orthography (2019), §§ 3–4, represents /j/ + vowel, and corrects the rimes to уй/ий/ой. JavaScript and Python are kept in parity; tests were expanded. The full decision record is docs/CANTONESE-UKRAINIAN-PHILOLOGICAL-REVIEW-2026-12-19.md.
+
+Current software status: DONE_VERIFIED on 716ee172adf2b8cd3a6ef061e6e2d7795f87e1e9. Exact-head Quality CI [50467327844](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50467327844) passed 5/5 jobs, including Python 3.10–3.13, JS/integration, all Cantonese adapter tests, 60-rime matrix, build/release gates and 31 browser tests. Aspiration, /ŋ/, labialization, full word-context orthography and native-reader acceptance remain open. YUE-014 remains PARTIAL; overall release readiness is unchanged.
+
+
+CI evidence update — 2026-12-19:
+- First PR run 50467118017 failed because Python runtime data lagged canonical JSON (21 passed, 1 failed in Python 3.10); root cause was the package-data copy not being synchronized.
+- Commit 66541dc9d746725d075829a11f43591c9b0c6c77 synchronized python/src/cantonese_ukrainian/data/ukrainian-rime-proposal.json with data/cantonese/ukrainian-rime-proposal.json, matching scripts/generate-mappings.mjs.
+- The intermediate run 50467161034 began testing that data-sync commit; Python 3.11 and 3.13 completed successfully, Python 3.12 was still running when later branch updates canceled the remaining jobs. It is not an exact-final-head pass.
+- The code/data/test branch head 716ee172adf2b8cd3a6ef061e6e2d7795f87e1e9 was verified by exact-head Quality run 50467327844: 5/5 jobs passed. Later documentation-only closeout commits record the result; no linguistic acceptance is inferred.
+
+
+## Owner decision: aspiration marker — 2026-12-19
+
+The project owner has selected the ASCII apostrophe `'` as the sole practical-orthography marker for Cantonese aspiration. Use `п'`, `т'`, `к'`, `ц'` and `кв'` for the corresponding aspirated onset proposals. The marker is not the Ukrainian letter `х`: do not use `х` in place of the apostrophe in aspirated outputs. Ukrainian `х` remains a genuine segmental mapping for IPA /x/ only. This is a project-level orthographic convention; its reader usability still requires empirical evaluation, but the choice of marker itself is no longer open.

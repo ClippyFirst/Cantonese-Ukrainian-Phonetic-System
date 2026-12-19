@@ -18,15 +18,15 @@ for (const row of rimeProposal.rows) {
 
 const consonants = [
   ["p", "aː", "па"],
-  ["pʰ", "aː", "пха"],
+  ["pʰ", "aː", "п'а"],
   ["t", "aː", "та"],
-  ["tʰ", "aː", "тха"],
+  ["tʰ", "aː", "т'а"],
   ["k", "aː", "ка"],
-  ["kʰ", "aː", "кха"],
+  ["kʰ", "aː", "к'а"],
   ["kʷ", "aː", "ква"],
-  ["kʷʰ", "aː", "квха"],
+  ["kʷʰ", "aː", "кв'а"],
   ["ts", "aː", "ца"],
-  ["tsʰ", "aː", "цха"],
+  ["tsʰ", "aː", "ц'а"],
   ["h", "aː", "га"],
   ["x", "aː", "ха"],
   ["ŋ", "aː", "нга"],
@@ -40,8 +40,11 @@ for (const [onsetIpa, rimeIpa, expected] of consonants) {
   assert.equal(transcribeIpaSyllable({ onsetIpa, rimeIpa }).output, expected);
 }
 
+assert.equal(onsetProposal.rows.find((row) => row.ipa === "kʷ").status, "REVIEW_REQUIRED");
+assert.equal(onsetProposal.rows.find((row) => row.ipa === "w").status, "REVIEW_REQUIRED");
+
 for (const row of onsetProposal.rows) {
-  assert.equal(transcribeIpaSyllable({ onsetIpa: row.ipa, rimeIpa: "aː" }).output, row.ukrainian + "а", `Onset mapping mismatch for ${row.ipa}`);
+  assert.equal(transcribeIpaSyllable({ onsetIpa: row.ipa, rimeIpa: "aː" }).output, row.ipa === "j" ? "я" : row.ukrainian + "а", `Onset mapping mismatch for ${row.ipa}`);
 }
 
 const tone = transcribeIpaSyllable({ onsetIpa: "ts", rimeIpa: "aː", lexicalTone: 2 });
@@ -53,7 +56,19 @@ assert.equal(transcribeIpaSyllable({ onsetIpa: "q", rimeIpa: "aː" }).status, "U
 assert.equal(transcribeIpaSyllable({ onsetIpa: "", rimeIpa: "unknown" }).status, "UNSUPPORTED");
 assert.equal(transcribeIpaSyllable({ rimeIpa: "m̩" }).output, "м");
 assert.equal(transcribeIpaSyllable({ rimeIpa: "ŋ̍" }).output, "нг");
+assert.equal(transcribeIpaSyllable({ rimeIpa: "uy" }).output, "уй");
+assert.equal(transcribeIpaSyllable({ rimeIpa: "ɵy" }).output, "ий");
+assert.equal(transcribeIpaSyllable({ rimeIpa: "ɔy" }).output, "ой");
 assert.equal(transcribeIpaSyllable({ onsetIpa: "tsʰ", rimeIpa: "aː" }).status, "REVIEW_REQUIRED");
+
+// Ukrainian orthographic layer: /j/ + vowel at a syllable onset uses я/є/ї/ю.
+for (const [rimeIpa, expected] of [["aː", "я"], ["ɐ", "я"], ["ɛ", "є"], ["ei", "єй"], ["œ", "є"], ["i", "ї"], ["y", "ї"], ["u", "ю"]]) {
+  const result = transcribeIpaSyllable({ onsetIpa: "j", rimeIpa });
+  assert.equal(result.output, expected);
+  assert.equal(result.orthographyRule, "syllable-initial-j-plus-vowel");
+}
+assert.equal(transcribeIpaSyllable({ onsetIpa: "j", rimeIpa: "aːp̚" }).output, "яп");
+assert.equal(transcribeIpaSyllable({ onsetIpa: "j", rimeIpa: "ɪŋ" }).output, "йинг");
 
 console.log("Ukrainian Cantonese IPA-to-practical proposal tests passed.");
 
@@ -67,3 +82,9 @@ assert.equal(endToEnd.pipeline, "jyutping-to-ipa-to-ukrainian-practical-v1");
 assert.equal(transcribeJyutpingSyllable("soei2").ukrainian.status, "UNSUPPORTED");
 
 console.log("End-to-end Jyutping -> IPA -> Ukrainian syllable bridge tests passed.");
+
+// Owner-selected aspiration notation: ASCII apostrophe, never х.
+for (const [onsetIpa, expected] of [["pʰ", "п'а"], ["tʰ", "т'а"], ["kʰ", "к'а"], ["tsʰ", "ц'а"], ["kʷʰ", "кв'а"]]) {
+  assert.equal(transcribeIpaSyllable({ onsetIpa, rimeIpa: "aː" }).output, expected);
+  assert.equal(expected.includes("х"), false);
+}

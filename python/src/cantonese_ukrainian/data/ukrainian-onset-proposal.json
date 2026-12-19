@@ -23,33 +23,33 @@
     },
     {
       "ipa": "pʰ",
-      "ukrainian": "пх",
+      "ukrainian": "п'",
       "status": "REVIEW_REQUIRED",
-      "rationale": "Candidate digraph for aspiration; may be read as /p+x/."
+      "rationale": "ASCII apostrophe marks aspiration; it is not the Ukrainian letter х or a segmental /x/."
     },
     {
       "ipa": "tʰ",
-      "ukrainian": "тх",
+      "ukrainian": "т'",
       "status": "REVIEW_REQUIRED",
-      "rationale": "Candidate digraph for aspiration; may be read as /t+x/."
+      "rationale": "ASCII apostrophe marks aspiration; it is not the Ukrainian letter х or a segmental /x/."
     },
     {
       "ipa": "kʰ",
-      "ukrainian": "кх",
+      "ukrainian": "к'",
       "status": "REVIEW_REQUIRED",
-      "rationale": "Candidate digraph for aspiration; may be read as /k+x/."
+      "rationale": "ASCII apostrophe marks aspiration; it is not the Ukrainian letter х or a segmental /x/."
     },
     {
       "ipa": "kʷ",
       "ukrainian": "кв",
-      "status": "PROPOSED",
-      "rationale": "Labialized velar approximated by velar plus в."
+      "status": "REVIEW_REQUIRED",
+      "rationale": "Labialized velar approximated by velar plus в; Ukrainian /ʋ/ is not a dedicated /w/ phoneme and reader perception requires evaluation."
     },
     {
       "ipa": "kʷʰ",
-      "ukrainian": "квх",
+      "ukrainian": "кв'",
       "status": "REVIEW_REQUIRED",
-      "rationale": "Candidate labialized aspirated stop spelling."
+      "rationale": "Labialized aspirated velar; кв' retains the labialization approximation and marks aspiration with ASCII apostrophe."
     },
     {
       "ipa": "ts",
@@ -59,9 +59,9 @@
     },
     {
       "ipa": "tsʰ",
-      "ukrainian": "цх",
+      "ukrainian": "ц'",
       "status": "REVIEW_REQUIRED",
-      "rationale": "Candidate aspiration digraph; requires native-reader evaluation."
+      "rationale": "ASCII apostrophe marks aspiration; it is not the Ukrainian letter х or a segmental /x/."
     },
     {
       "ipa": "tɕ",
@@ -126,8 +126,8 @@
     {
       "ipa": "w",
       "ukrainian": "в",
-      "status": "PROPOSED",
-      "rationale": "Onset approximated by Ukrainian в; offglide /u̯/ is handled in the rime table."
+      "status": "REVIEW_REQUIRED",
+      "rationale": "Cantonese /w/ onset is approximated by Ukrainian в; /ʋ/ is contextually [w], not a guaranteed identity in every vowel environment. REVIEW_REQUIRED pending reader evaluation."
     },
     {
       "ipa": "j",
@@ -156,8 +156,9 @@
   ],
   "notes": [
     "Jyutping b/d/g map to IPA [p/t/k], not [b/d/ɡ].",
-    "Jyutping z/c map to [ts]/[tsʰ]; ц/цх preserve the base distinction provisionally.",
+    "Jyutping z/c map to [ts]/[tsʰ]; ц/ц' preserve the base distinction provisionally.",
     "The broad IPA adapter does not generate [tɕ] or [tʃ] as context-conditioned allophones; ч is not a global substitute for ц.",
-    "Ukrainian г is /ɦ/ and ґ is /ɡ/; neither letter should be assigned by Russian spelling convention."
+    "Ukrainian г is /ɦ/ and ґ is /ɡ/; neither letter should be assigned by Russian spelling convention.",
+    "Project owner decision (2026-12-19): ASCII apostrophe ' is the aspiration marker. Never use Ukrainian х as an aspiration marker; х remains reserved for source IPA /x/."
   ]
 }
