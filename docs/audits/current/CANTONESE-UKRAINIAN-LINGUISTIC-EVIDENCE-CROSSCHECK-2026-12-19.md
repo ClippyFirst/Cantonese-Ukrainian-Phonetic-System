@@ -124,3 +124,17 @@ No external reviewer, reader cohort, annotation corpus or signed adjudication wa
 - The base commit's Quality CI and Pages deployment were already green on `main` at `83856f8a72c79083cdc7fe0d453bff8069305726`; those runs verify the pre-existing software state, not this new documentation branch.
 - This branch changes documentation only. Exact-head CI must run before merging it.
 - No IPA accuracy score, expert sign-off, native-reader result or release-readiness claim is made.
+
+
+## Cross-repository Ukrainian target-policy comparison
+
+The related private repository [Ukrainian-Phonetic-Inventory](https://github.com/ClippyFirst/Ukrainian-Phonetic-Inventory) was inspected as a comparative target-policy source. Its PR [#11 — shared foreign IPA → Ukrainian adaptation policy](https://github.com/ClippyFirst/Ukrainian-Phonetic-Inventory/pull/11) is still **open and Draft**, based on `2e13c971850eeef0ac1b4916c6be811f58695870`, with head `1ab8e26cc7735ddd124b6d47be8b92d4f4b80b2b`. The PR description records that its latest exact-head CI attempt failed before job steps were created; no pytest or integrity result is available. It has therefore not been treated as merged, CI-verified or as a normative Ukrainian standard.
+
+Its proposed shared target conventions align with several existing Cantonese-project decisions:
+
+- foreign /h/ → г is explicitly a practical approximation to Ukrainian /ɦ/, not identity;
+- genuine /x/ → х and /ɡ/ → ґ remain distinct;
+- /t͡s/ → ц and /t͡ʃ/ → ч are distinct target correspondences;
+- aspiration is retained as source metadata and marked downstream with an ASCII apostrophe, distinct from /ʔ/ and from ordinary Ukrainian orthographic apostrophe usage.
+
+This cross-repository alignment is evidence of consistency between the owner's project-level proposals, not independent linguistic validation. The target-policy PR does not establish Cantonese-specific IPA, /ŋ/ → нг, front-rounded-vowel approximations, /kʷ/ → кв, or the reading of any particular Cantonese token. Those remain under the Cantonese project's existing review statuses. No changes were made to the private Ukrainian-Phonetic-Inventory repository or its PR.
