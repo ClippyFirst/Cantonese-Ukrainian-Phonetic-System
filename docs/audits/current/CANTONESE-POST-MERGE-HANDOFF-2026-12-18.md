@@ -246,3 +246,14 @@ A dedicated content pass follows the anti-AI-slop visual refinement. The project
 - Screenshot artifact `17318273264` reviewed at mobile widths 320/360/390/430 and desktop 1280.
 - Scope was editorial, documentation and tests only. No engine or linguistic mapping changes.
 - The Ukrainian practical transcription remains experimental and not release-ready as a standard.
+
+
+## Final main-branch and deployment verification — 2026-12-19
+
+- PR #15 was squash-merged. Resulting implementation merge commit on `main`: `32d81c98476419b86c30a97e43632faaf6b9e4c7`.
+- Final-main Quality CI run `50510415839`: success, all 5 jobs. JavaScript tests 70/70; targeted test suites 7/7 and 8/8; browser regression 35/35; Python 3.10–3.13 matrix passed.
+- GitHub Pages deployment run `50510415832`: success on the final-main commit.
+- Research benchmark runner `50510415847`: success.
+- Live verification after deployment: converter and methodology URLs both returned HTTP 200 and exposed the updated Ukrainian copy, headings and terminology.
+- Final-main screenshot artifact: `17319020887`; the corresponding PR-head visual artifact was manually inspected at 320/360/390/430/1280 px.
+- No open pull requests remained after PR #15 merge at this verification point.
