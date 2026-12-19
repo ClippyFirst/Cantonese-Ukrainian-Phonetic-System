@@ -23,21 +23,21 @@
     },
     {
       "ipa": "pʰ",
-      "ukrainian": "пх",
+      "ukrainian": "п'",
       "status": "REVIEW_REQUIRED",
-      "rationale": "Candidate digraph for aspiration; may be read as /p+x/."
+      "rationale": "ASCII apostrophe marks aspiration; it is not the Ukrainian letter х or a segmental /x/."
     },
     {
       "ipa": "tʰ",
-      "ukrainian": "тх",
+      "ukrainian": "т'",
       "status": "REVIEW_REQUIRED",
-      "rationale": "Candidate digraph for aspiration; may be read as /t+x/."
+      "rationale": "ASCII apostrophe marks aspiration; it is not the Ukrainian letter х or a segmental /x/."
     },
     {
       "ipa": "kʰ",
-      "ukrainian": "кх",
+      "ukrainian": "к'",
       "status": "REVIEW_REQUIRED",
-      "rationale": "Candidate digraph for aspiration; may be read as /k+x/."
+      "rationale": "ASCII apostrophe marks aspiration; it is not the Ukrainian letter х or a segmental /x/."
     },
     {
       "ipa": "kʷ",
@@ -47,9 +47,9 @@
     },
     {
       "ipa": "kʷʰ",
-      "ukrainian": "квх",
+      "ukrainian": "кв'",
       "status": "REVIEW_REQUIRED",
-      "rationale": "Candidate labialized aspirated stop spelling."
+      "rationale": "Labialized aspirated velar; кв' retains the labialization approximation and marks aspiration with ASCII apostrophe."
     },
     {
       "ipa": "ts",
@@ -59,9 +59,9 @@
     },
     {
       "ipa": "tsʰ",
-      "ukrainian": "цх",
+      "ukrainian": "ц'",
       "status": "REVIEW_REQUIRED",
-      "rationale": "Candidate aspiration digraph; requires native-reader evaluation."
+      "rationale": "ASCII apostrophe marks aspiration; it is not the Ukrainian letter х or a segmental /x/."
     },
     {
       "ipa": "tɕ",
@@ -158,6 +158,7 @@
     "Jyutping b/d/g map to IPA [p/t/k], not [b/d/ɡ].",
     "Jyutping z/c map to [ts]/[tsʰ]; ц/цх preserve the base distinction provisionally.",
     "The broad IPA adapter does not generate [tɕ] or [tʃ] as context-conditioned allophones; ч is not a global substitute for ц.",
-    "Ukrainian г is /ɦ/ and ґ is /ɡ/; neither letter should be assigned by Russian spelling convention."
+    "Ukrainian г is /ɦ/ and ґ is /ɡ/; neither letter should be assigned by Russian spelling convention.",
+    "Project owner decision (2026-12-19): ASCII apostrophe ' is the aspiration marker. Never use Ukrainian х as an aspiration marker; х remains reserved for source IPA /x/."
   ]
 }
