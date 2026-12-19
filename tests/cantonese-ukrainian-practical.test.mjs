@@ -40,6 +40,9 @@ for (const [onsetIpa, rimeIpa, expected] of consonants) {
   assert.equal(transcribeIpaSyllable({ onsetIpa, rimeIpa }).output, expected);
 }
 
+assert.equal(onsetProposal.rows.find((row) => row.ipa === "kʷ").status, "REVIEW_REQUIRED");
+assert.equal(onsetProposal.rows.find((row) => row.ipa === "w").status, "REVIEW_REQUIRED");
+
 for (const row of onsetProposal.rows) {
   assert.equal(transcribeIpaSyllable({ onsetIpa: row.ipa, rimeIpa: "aː" }).output, row.ipa === "j" ? "я" : row.ukrainian + "а", `Onset mapping mismatch for ${row.ipa}`);
 }
