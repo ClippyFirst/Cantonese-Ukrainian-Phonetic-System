@@ -591,7 +591,7 @@ Canonical new specification: `docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.m
 |---|---|---|
 | Correct Cantonese target output count and identity | DONE_VERIFIED (documentation) | One new Ukrainian practical system; inherited Mandarin methods explicitly excluded. |
 | Initial Ukrainian consonant correspondence proposal | PARTIAL | IPA-based proposal for /ts/, /tsʰ/, [tɕ]/[tʃ], /h/, /x/, /ŋ/, /n/, /p t k/, /d͡z/, /d͡ʒ/ and /g/ documented. |
-| Aspiration orthography (пх/тх/кх; цх/чх) | BLOCKED on native-reader review | Decide whether the digraphs are read as intended and whether a better practical notation exists. |
+| Aspiration orthography (п'/т'/к'; ц'/чх) | BLOCKED on native-reader review | Decide whether the digraphs are read as intended and whether a better practical notation exists. |
 | Velar nasal /ŋ/ spelling (нґ vs нг or another convention) | BLOCKED on Ukrainian orthographic/usability review | Distinguish /ŋ/ from /n/ and from /n+g/ without unacceptable reading ambiguity. |
 | Full vowel/rime adaptation | TODO | Complete LSHK rime inventory, IPA-backed spellings, neutralization policy and regression fixtures. |
 | Independent Ukrainian phonological/orthographic review | BLOCKED | Requires qualified reviewer and native-reader evaluation. |
@@ -1222,3 +1222,8 @@ CI evidence update — 2026-12-19:
 - Commit 66541dc9d746725d075829a11f43591c9b0c6c77 synchronized python/src/cantonese_ukrainian/data/ukrainian-rime-proposal.json with data/cantonese/ukrainian-rime-proposal.json, matching scripts/generate-mappings.mjs.
 - The intermediate run 50467161034 began testing that data-sync commit; Python 3.11 and 3.13 completed successfully, Python 3.12 was still running when later branch updates canceled the remaining jobs. It is not an exact-final-head pass.
 - The code/data/test branch head 716ee172adf2b8cd3a6ef061e6e2d7795f87e1e9 was verified by exact-head Quality run 50467327844: 5/5 jobs passed. Later documentation-only closeout commits record the result; no linguistic acceptance is inferred.
+
+
+## Owner decision: aspiration marker — 2026-12-19
+
+The project owner has selected the ASCII apostrophe `'` as the sole practical-orthography marker for Cantonese aspiration. Use `п'`, `т'`, `к'`, `ц'` and `кв'` for the corresponding aspirated onset proposals. The marker is not the Ukrainian letter `х`: do not write `пх/тх/кх/цх/квх` to represent aspiration. Ukrainian `х` remains a genuine segmental mapping for IPA /x/ only. This is a project-level orthographic convention; its reader usability still requires empirical evaluation, but the choice of marker itself is no longer open.
