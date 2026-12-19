@@ -194,3 +194,6 @@ The project remains an engineering-verified research prototype, not a linguistic
 - The canonical JSON was copied to python/src/cantonese_ukrainian/data/ukrainian-rime-proposal.json in commit 66541dc9d746725d075829a11f43591c9b0c6c77. This is the same copy operation performed by scripts/generate-mappings.mjs.
 - Quality run 50467161034 was created for that synchronized code/data head. At the time of this update it was still in progress; its result is not claimed as passing.
 - A subsequent documentation-only commit 99f707e8e70b1f12f0279d05168cb1e568448945 records the comparison with the Mandarin Pinyin table and the CI incident. Exact-head CI for this latest documentation commit is still required.
+
+
+The follow-up also downgraded the /kʷ/ → кв and /w/ → в onset rows to REVIEW_REQUIRED. Their IPA keys and output candidates remain intact, but Ukrainian в is /ʋ/ and cannot be assumed to reproduce Cantonese [w] identically in every environment. Canonical and Python package onset JSON files are synchronized; regression tests guard both statuses.
