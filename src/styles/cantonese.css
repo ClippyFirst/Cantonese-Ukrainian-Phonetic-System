@@ -372,6 +372,7 @@ body {
   padding: 12px 14px;
   border: 1px solid rgb(220 237 224 / 25%);
   border-radius: 9px;
+  background: rgb(255 255 255 / 5%);
   color: #fffefa;
   font-size: .8rem;
   text-decoration: none;
