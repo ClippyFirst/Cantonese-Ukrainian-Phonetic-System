@@ -53,7 +53,19 @@ assert.equal(transcribeIpaSyllable({ onsetIpa: "q", rimeIpa: "aː" }).status, "U
 assert.equal(transcribeIpaSyllable({ onsetIpa: "", rimeIpa: "unknown" }).status, "UNSUPPORTED");
 assert.equal(transcribeIpaSyllable({ rimeIpa: "m̩" }).output, "м");
 assert.equal(transcribeIpaSyllable({ rimeIpa: "ŋ̍" }).output, "нг");
+assert.equal(transcribeIpaSyllable({ rimeIpa: "uy" }).output, "уй");
+assert.equal(transcribeIpaSyllable({ rimeIpa: "ɵy" }).output, "ий");
+assert.equal(transcribeIpaSyllable({ rimeIpa: "ɔy" }).output, "ой");
 assert.equal(transcribeIpaSyllable({ onsetIpa: "tsʰ", rimeIpa: "aː" }).status, "REVIEW_REQUIRED");
+
+// Ukrainian orthographic layer: /j/ + vowel at a syllable onset uses я/є/ї/ю.
+for (const [rimeIpa, expected] of [["aː", "я"], ["ɐ", "я"], ["ɛ", "є"], ["i", "ї"], ["u", "ю"]]) {
+  const result = transcribeIpaSyllable({ onsetIpa: "j", rimeIpa });
+  assert.equal(result.output, expected);
+  assert.equal(result.orthographyRule, "syllable-initial-j-plus-vowel");
+}
+assert.equal(transcribeIpaSyllable({ onsetIpa: "j", rimeIpa: "aːp̚" }).output, "яп");
+assert.equal(transcribeIpaSyllable({ onsetIpa: "j", rimeIpa: "ɪŋ" }).output, "йинг");
 
 console.log("Ukrainian Cantonese IPA-to-practical proposal tests passed.");
 
