@@ -68,3 +68,19 @@
 
 1. PR #11 is merged; Pages build/deploy succeeded and live page content is verified.
 2. Candidate screenshots at 320/390/430/1280 px and methodology at 320/1280 px were manually inspected. A pixel-level screenshot of the live URL remains unverified because the live capture image could not be downloaded from the capture provider; the deployed HTML/content and CI screenshots are consistent.
+
+
+## Anti-AI-slop refinement follow-up — 2026-12-19
+
+**Status: DONE_VERIFIED for the visual refinement scope.**
+
+- Added the project-specific `.agents/skills/anti-ai-slop/SKILL.md`; upstream skill projects are linked as references in `docs/THIRD_PARTY_SKILLS.md`. No unlicensed upstream skill text was copied. Vercel Agent Skills was not vendored because the inspected repository exposed no explicit license/SPDX identifier.
+- Removed the large harbour hero illustration and redundant numbered ornaments from converter routes and methodology headings. Kept the semantically meaningful 粵 brand mark, Traditional Chinese sample, jade/vermilion identity and all linguistic labels.
+- Replaced the stacked pastel result-card treatment with one neutral work surface and typographic hierarchy; removed pill navigation, ambient shadows and decorative backgrounds. Controls remain touch-friendly and keyboard-focusable.
+- Added Playwright assertions for the restrained workbench treatment and narrow-screen footer/character-count behavior.
+- Exact-head Quality CI run `50492517412` passed all 5 jobs on `7bc41e0c796fe9f49bf9963a162d131f6c8973ca`; browser regression and screenshot generation passed. Visual artifact `17311911249` contains converter empty/results and methodology captures at 320, 360, 390, 430 and 1280 px. Captures at 320 px and desktop were inspected; the orphan footer separator and wrapped character count were corrected and verified in the final artifact.
+- Phonetic engine, IPA adapter, datasets and conversion logic were not changed.
+
+### Remaining visual QA limits
+
+Physical-device testing and manual NVDA/VoiceOver/TalkBack sessions were not performed. Automated browser checks do not establish full assistive-technology conformance. The redesign is visually and CI verified, with those manual checks remaining optional follow-up.

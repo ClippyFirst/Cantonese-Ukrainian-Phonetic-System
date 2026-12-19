@@ -214,3 +214,12 @@ PR #11 was merged into `main` as `722b3a40cb2ff5c1cdb56449ce46679063924df0`. The
 **Verification:** exact PR-head Quality CI run `50489222320` passed 5/5 jobs; the Playwright browser regression passed 31/31. Screenshot artifact `17310351712` was inspected at 320, 360, 390, 430 and 1280px for the converter and methodology route. GitHub Pages build/deploy run `50489456320` succeeded for the merge commit. The live converter and methodology routes returned HTTP 200; live metadata, headings, harbour SVG and content structure were checked. A pixel-level screenshot of the live URL could not be downloaded from the capture provider, so visual pixel review is based on the exact-head CI screenshots, with live content separately verified.
 
 **Remaining optional QA:** no blocking UI implementation or automated checks remain. Physical-device and NVDA/VoiceOver/TalkBack review were not performed; methodology-page 200% text zoom was not separately automated. This UI change does not alter the repository's linguistic research status: the project remains an engineering-verified research prototype, not a linguistically validated or release-ready transcription standard.
+
+
+## Follow-up — anti-AI-slop refinement (2026-12-19)
+
+- PR #13: `design: remove generic AI-slop patterns from Cantonese UI` (final head `7bc41e0c796fe9f49bf9963a162d131f6c8973ca`).
+- Changes: added project-local anti-AI-slop skill and source attribution; simplified the converter and methodology page into a restrained editorial workbench; preserved all conversion and linguistic behavior.
+- Quality CI run `50492517412`: success, 5/5 jobs. Browser visual evidence artifact `17311911249`: screenshots at 320/360/390/430/1280 px for converter empty/results and methodology; inspected mobile and desktop captures.
+- Live deployment is pending PR merge and the subsequent GitHub Pages deployment check.
+- Remaining manual QA: physical devices and screen-reader sessions; these are not claimed as completed.
