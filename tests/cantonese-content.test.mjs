@@ -9,7 +9,7 @@ const read = (name) => fs.readFile(path.join(root, name), 'utf8');
 
 test('Cantonese homepage explains the task in plain, specific Ukrainian', async () => {
   const html = await read('index.html');
-  assert.match(html, /Встав текст гонконгською кантонською/u);
+  assert.match(html, /Введи або встав кантонський текст/u);
   assert.match(html, /широку IPA-транскрипцію/u);
   assert.match(html, /експериментальн.{0,30}українськ/u);
   assert.doesNotMatch(html, /Три прозорі кроки/u);
@@ -21,7 +21,7 @@ test('public methodology explains the pipeline without internal benchmark jargon
   assert.match(html, /Основний варіант ToJyutping/u);
   assert.match(html, /широк.{0,30}IPA/u);
   assert.match(html, /Українська практична транскрипція/u);
-  assert.match(html, /еталонн.{0,40}корпус/iu);
+  assert.match(html, /еталонн.{0,40}набор/iu);
   assert.doesNotMatch(html, /IPA gold/u);
   assert.doesNotMatch(html, /українськ.{0,30}пропозиці/u);
 });
@@ -36,4 +36,11 @@ test('compatibility route uses the same current copy as the homepage', async () 
   const homepage = await read('index.html');
   const compatibility = await read('cantonese.html');
   assert.equal(compatibility, homepage);
+});
+
+test('methodology avoids unexplained syllable jargon and makes tone-sandhi limits explicit', async () => {
+  const html = await read('cantonese-methodology.html');
+  assert.match(html, /кінцеву частину складу/u);
+  assert.match(html, /зміни тону під час мовлення/u);
+  assert.doesNotMatch(html, /фіналь/u);
 });

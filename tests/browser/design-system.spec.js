@@ -70,7 +70,7 @@ test('shared redesign tokens load on the methodology page without changing its c
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto('/cantonese-methodology.html');
   await expect(page.getByRole('link', { name: /мандаринська/iu })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: /Як кантонська вимова/u })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Від кантонського тексту/u })).toBeVisible();
 
   const styles = await page.evaluate(() => ({
     accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),

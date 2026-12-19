@@ -25,7 +25,7 @@ test('capture reviewable screenshots of the Cantonese-first interface at mobile 
     await page.screenshot({ path: `${outputDirectory}/cantonese-results-${viewport.label}.png`, fullPage: true, animations: 'disabled' });
 
     await page.goto('/cantonese-methodology.html');
-    await expect(page.getByRole('heading', { name: /Як кантонська вимова/u })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Від кантонського тексту/u })).toBeVisible();
     await page.screenshot({ path: `${outputDirectory}/cantonese-methodology-${viewport.label}.png`, fullPage: true, animations: 'disabled' });
   }
 });
