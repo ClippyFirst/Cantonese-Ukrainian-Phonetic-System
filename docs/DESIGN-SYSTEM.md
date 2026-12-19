@@ -75,3 +75,35 @@ Do not style these as competing transcription systems or designate an unvalidate
 The production Vite build contains only `index.html`, `cantonese.html` and `cantonese-methodology.html`. The legacy Mandarin pages and Pinyin packages are excluded from the public bundle. The release checker verifies this boundary.
 
 Historical Mandarin design research remains archived in the dated redesign brief; it does not override this Cantonese product contract.
+
+
+## Cantonese identity layer — 2026-12-19
+
+The product now uses a distinct **Hong Kong urban editorial / linguistic field notebook** direction layered on top of the semantic tokens above. The original red/grey base palette remains available for shared methodology-page compatibility; the converter adds:
+
+| Role | Value | Use |
+|---|---|---|
+| Jade | `#155f55` | Cantonese identity, secondary actions and navigation state |
+| Deep jade | `#103d38` | Primary conversion action and dark graphic surface |
+| Jade soft | `#e8f0eb` | Quiet selected/navigation surfaces |
+| Cinnabar | `#b4232f` | Existing project accent and restrained signal color |
+| Aged gold | `#bd8d3e` | Small editorial highlights and decorative route line |
+| Night green | `#182d2c` | High-contrast dark surface |
+
+### Cultural visual language
+
+- Use Cantonese Han typography and the language markers 粵語 / 廣東話 as meaningful content, not decorative pseudo-Chinese.
+- Use restrained jade, cinnabar, warm paper, signage-like rules and urban grid geometry.
+- Avoid generic “Chinese” stock motifs, tourist clichés, unlicensed transit marks, external image assets and remote fonts.
+- The converter hero may use an original CSS-only typographic panel; it must remain decorative (`aria-hidden`) while the pipeline itself remains real semantic text.
+
+### Hierarchy and disclosure
+
+- The main task is the input. The primary action must be visually obvious; clear/reset is quiet.
+- Jyutping → IPA → Ukrainian is a numbered, inspectable sequence. Color accents distinguish stages but do not assert linguistic authority.
+- Token-level diagnostics and long methodological caveats remain available in native disclosure widgets so they do not compete with the everyday conversion flow.
+- Keep the uncertainty panel visible when the engine reports issues. Never hide or soften uncertainty to improve aesthetics.
+
+### Implementation boundary
+
+The converter-specific identity layer is `src/styles/cantonese-identity.css`, loaded only on `index.html` and `cantonese.html`. It adds no external dependencies, fonts, network calls or imagery. Existing engine IDs and copy hooks are stable.

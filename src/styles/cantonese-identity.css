@@ -1,0 +1,213 @@
+/* Cantonese identity layer — Hong Kong urban/editorial direction.
+   Additive to the existing token system; no remote fonts, images or scripts. */
+:root {
+  --hk-jade: #155f55;
+  --hk-jade-deep: #103d38;
+  --hk-jade-soft: #e8f0eb;
+  --hk-cinnabar: #b4232f;
+  --hk-gold: #bd8d3e;
+  --hk-night: #182d2c;
+  --hk-stone: #e7e0d3;
+}
+html { scroll-padding-top: 24px; }
+body {
+  background:
+    radial-gradient(ellipse at 92% 4%, rgb(21 95 85 / 8%), transparent 34rem),
+    radial-gradient(ellipse at 4% 30%, rgb(189 141 62 / 7%), transparent 28rem),
+    var(--paper);
+}
+.cantonese-shell { width: min(1180px, calc(100% - 56px)); padding-top: 25px; }
+.cantonese-masthead { padding-bottom: 24px; }
+.cantonese-masthead .topline {
+  min-height: 58px; padding-bottom: 13px; border-color: rgb(21 95 85 / 24%);
+}
+.cantonese-masthead .brand { gap: 12px; letter-spacing: 0; text-decoration: none; }
+.cantonese-masthead .brand-mark {
+  width: 39px; height: 39px; border-radius: 3px;
+  background: var(--hk-jade-deep); color: #f7f0e4;
+  font: 1.55rem/1 "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", serif;
+  box-shadow: 3px 3px 0 var(--hk-gold);
+}
+.brand-copy { display: flex; flex-direction: column; gap: 3px; }
+.brand-copy strong { color: var(--ink); font-size: .82rem; font-weight: 850; }
+.brand-copy small { color: var(--muted); font: 650 .55rem/1 ui-monospace, monospace; letter-spacing: .13em; }
+.cantonese-masthead .site-nav { gap: 5px; }
+.cantonese-masthead .site-nav a {
+  padding: 9px 12px; border-radius: 3px; font-size: .7rem;
+}
+.cantonese-masthead .site-nav a[aria-current="page"] {
+  border-color: rgb(21 95 85 / 22%); background: var(--hk-jade-soft); color: var(--hk-jade-deep);
+}
+.cantonese-hero {
+  grid-template-columns: minmax(0, 1.12fr) minmax(280px, .88fr);
+  align-items: center; gap: clamp(28px, 5vw, 68px); padding-top: 42px;
+}
+.cantonese-hero .eyebrow {
+  display: flex; align-items: center; gap: 9px; color: var(--hk-jade);
+  font-size: .66rem; letter-spacing: .12em;
+}
+.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--hk-cinnabar); box-shadow: 0 0 0 4px rgb(180 35 47 / 10%); }
+.cantonese-hero h1 { max-width: 720px; font-size: clamp(3rem, 6vw, 5.55rem); line-height: .98; letter-spacing: -.055em; }
+.cantonese-hero h1 em { color: var(--hk-jade); font-style: normal; }
+.cantonese-hero .subtitle { max-width: 610px; margin-top: 20px; font-size: .98rem; }
+.pipeline-rail {
+  display: flex; align-items: stretch; gap: 0; max-width: 620px;
+  margin: 28px 0 0; padding: 0; list-style: none;
+  border-top: 1px solid rgb(21 95 85 / 24%); border-bottom: 1px solid rgb(21 95 85 / 24%);
+}
+.pipeline-rail li { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-content: center; flex: 1; min-width: 0; padding: 11px 12px 10px 0; }
+.pipeline-rail li + li { padding-left: 12px; border-left: 1px solid rgb(21 95 85 / 18%); }
+.pipeline-rail li > span { grid-row: span 2; align-self: center; color: var(--hk-cinnabar); font: 750 .62rem/1 ui-monospace, monospace; }
+.pipeline-rail strong { color: var(--ink); font-size: .7rem; line-height: 1.25; }
+.pipeline-rail small { margin-top: 3px; color: var(--muted); font-size: .59rem; line-height: 1.25; }
+.hong-kong-art {
+  position: relative; isolation: isolate; display: flex; min-height: 300px; flex-direction: column;
+  justify-content: space-between; overflow: hidden; padding: 18px 20px 16px;
+  border: 1px solid rgb(16 61 56 / 35%); border-radius: 4px;
+  background:
+    linear-gradient(135deg, rgb(16 61 56 / 96%), rgb(21 95 85 / 96%)),
+    var(--hk-jade-deep);
+  color: #f7f0e4; box-shadow: 10px 10px 0 rgb(189 141 62 / 18%);
+}
+.hong-kong-art::before {
+  position: absolute; z-index: -1; inset: 0; content: "";
+  background-image: linear-gradient(rgb(255 255 255 / 8%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 8%) 1px, transparent 1px);
+  background-size: 31px 31px; mask-image: linear-gradient(135deg, #000 5%, transparent 90%);
+}
+.hong-kong-art::after {
+  position: absolute; z-index: -1; right: -54px; bottom: -125px; width: 280px; height: 280px;
+  border: 1px solid rgb(244 226 190 / 22%); border-radius: 50%; box-shadow: 0 0 0 24px rgb(244 226 190 / 5%), 0 0 0 55px rgb(244 226 190 / 5%);
+  content: "";
+}
+.art-topline,.art-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: rgb(255 250 238 / 72%); font: 650 .56rem/1.2 ui-monospace, monospace; letter-spacing: .12em; }
+.art-main { position: relative; display: flex; align-items: center; justify-content: center; min-height: 190px; }
+.art-vertical { position: absolute; left: 0; bottom: 13px; color: rgb(255 250 238 / 58%); font: 650 .54rem/1.3 ui-monospace, monospace; letter-spacing: .13em; writing-mode: vertical-rl; }
+.art-characters { display: flex; align-items: center; gap: 10px; color: #f5ead5; font: 500 clamp(5rem, 10vw, 8rem)/.95 "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", serif; text-shadow: 4px 5px 0 rgb(0 0 0 / 15%); }
+.art-characters span + span { color: #e9b85d; transform: translateY(18px); }
+.art-stamp { position: absolute; right: 8px; bottom: 16px; padding: 7px 8px; border: 1px solid rgb(242 190 104 / 70%); color: #f2c477; font: 700 .67rem/1 "Noto Serif TC", "Noto Serif CJK TC", serif; letter-spacing: .1em; transform: rotate(-7deg); }
+.art-bottom { justify-content: flex-start; gap: 10px; }
+.art-bottom i { width: 36px; height: 3px; background: #e6b45a; }
+.art-gridline { position: absolute; z-index: -1; width: 1px; background: rgb(255 255 255 / 13%); }
+.art-gridline-one { top: 0; right: 24%; height: 100%; }
+.art-gridline-two { top: 0; right: 48%; height: 100%; }
+.cantonese-workspace,.cantonese-results {
+  border: 1px solid rgb(24 45 44 / 14%); border-radius: 5px;
+  box-shadow: 0 14px 35px rgb(24 45 44 / 6%);
+}
+.cantonese-workspace { padding: clamp(20px, 3vw, 30px); }
+.cantonese-workspace .workspace-bar { margin-bottom: 17px; }
+.cantonese-workspace .section-number {
+  width: 34px; height: 34px; border-color: rgb(21 95 85 / 25%); border-radius: 3px;
+  color: var(--hk-jade); font-size: .65rem;
+}
+.cantonese-workspace h2,.cantonese-results h2 { font-size: 1.08rem; }
+.cantonese-workspace .section-kicker,.cantonese-results .section-kicker { letter-spacing: .14em; }
+.cantonese-workspace textarea {
+  min-height: 164px; padding: 21px 22px; border: 1px solid #b9c5bc; border-radius: 3px;
+  background: #fcfbf7; font-size: clamp(1.35rem, 2.5vw, 1.75rem); line-height: 1.8;
+}
+.cantonese-workspace textarea:focus { border-color: var(--hk-jade); box-shadow: 0 0 0 3px rgb(21 95 85 / 12%); }
+.cantonese-workspace textarea::placeholder { color: #858b84; }
+.input-footnote { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; color: var(--muted); font-size: .62rem; line-height: 1.4; }
+.cantonese-actions { align-items: center; gap: 9px; margin-top: 18px; }
+.cantonese-actions .button { min-height: 42px; padding-inline: 16px; border-radius: 3px; font-size: .72rem; }
+.cantonese-actions .button-primary { justify-content: center; gap: 22px; background: var(--hk-jade-deep); border-color: var(--hk-jade-deep); }
+.cantonese-actions .button-primary:hover { background: var(--hk-jade); border-color: var(--hk-jade); }
+.cantonese-actions .button-primary b { color: #e9bd6e; font-size: 1.05rem; }
+.cantonese-actions .button-secondary { border-color: #aebbb2; color: var(--hk-jade-deep); }
+.cantonese-actions .button-secondary:hover { background: var(--hk-jade-soft); }
+.cantonese-actions .button-quiet { border-color: transparent; background: transparent; color: var(--muted); }
+.cantonese-actions .button-quiet:hover { color: var(--hk-cinnabar); background: #fbefed; }
+.cantonese-results { gap: 11px; margin-top: 22px; padding: clamp(18px, 3vw, 30px); }
+.cantonese-results .results-bar { margin-bottom: 5px; }
+.cantonese-results .section-number { width: 34px; height: 34px; border-color: rgb(21 95 85 / 25%); border-radius: 3px; color: var(--hk-jade); }
+.cantonese-results .result-card {
+  padding: clamp(16px, 2.4vw, 23px); border-radius: 3px; border-left: 3px solid var(--hk-jade);
+  background: #f5f7f3;
+}
+.cantonese-results .result-card-ipa { border-left-color: var(--hk-gold); background: #faf8f1; }
+.cantonese-results .result-card-ukrainian { border-left-color: var(--hk-cinnabar); background: #fbf4f1; }
+.cantonese-results .result-index { color: var(--hk-jade); }
+.cantonese-results .result-card-ipa .result-index { color: #8a6429; }
+.cantonese-results .result-card-ukrainian .result-index { color: var(--hk-cinnabar); }
+.cantonese-results .result-value {
+  margin-top: 15px; color: var(--ink); font-size: clamp(1.08rem, 2.2vw, 1.42rem); line-height: 1.75;
+}
+.result-provenance { display: grid; gap: 5px; padding: 7px 2px 3px; }
+.cantonese-meta { overflow-wrap: anywhere; line-height: 1.55; }
+.cantonese-issues {
+  display: grid; gap: 12px; padding: 16px 18px; border: 1px solid #e2d2ac; border-radius: 3px; background: #fbf7ec;
+}
+.cantonese-issues > div { display: flex; align-items: center; gap: 10px; }
+.cantonese-issues h3 { margin: 0; color: #685522; font-size: .78rem; }
+.cantonese-issues > div p { margin: 3px 0 0; color: #6d644f; font-size: .66rem; }
+.issue-mark { display: grid; place-items: center; flex: 0 0 25px; height: 25px; border: 1px solid #b99b57; border-radius: 50%; color: #745c25; font: 800 .75rem/1 ui-monospace, monospace; }
+.cantonese-issues ul { margin: 0; padding-left: 35px; color: #5e5748; font-size: .72rem; line-height: 1.6; }
+.cantonese-details,.cantonese-notice {
+  overflow: hidden; border: 1px solid var(--line); border-radius: 3px; background: var(--surface);
+}
+.cantonese-details summary,.cantonese-notice summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 52px; padding: 13px 17px; color: var(--ink); cursor: pointer; list-style: none;
+}
+.cantonese-details summary::-webkit-details-marker,.cantonese-notice summary::-webkit-details-marker { display: none; }
+.cantonese-details summary::after,.cantonese-notice summary::after { content: "+"; color: var(--hk-jade); font: 500 1.25rem/1 ui-monospace, monospace; }
+.cantonese-details[open] summary::after,.cantonese-notice[open] summary::after { content: "−"; }
+.cantonese-details summary span,.cantonese-notice summary span { font-size: .75rem; font-weight: 800; }
+.cantonese-details summary small,.cantonese-notice summary small { color: var(--muted); font-size: .64rem; text-align: right; }
+.cantonese-table-wrap { max-width: 100%; overflow-x: auto; border-top: 1px solid var(--line); }
+.cantonese-table-wrap table { min-width: 900px; }
+.cantonese-notice { margin-top: 18px; }
+.notice-copy { padding: 0 18px 18px; color: var(--muted); font-size: .72rem; line-height: 1.7; }
+.notice-copy strong { color: var(--ink); }
+.notice-copy a { color: var(--hk-jade); text-underline-offset: 3px; }
+.cantonese-footer { margin-top: 27px; border-color: rgb(21 95 85 / 24%); }
+.cantonese-footer strong { color: var(--hk-jade-deep); font-size: .72rem; }
+.cantonese-footer > div:last-child { display: flex; flex-direction: row; justify-content: flex-end; gap: 18px; flex-wrap: wrap; }
+.cantonese-footer a { color: var(--hk-jade); }
+.cantonese-footer a:hover { color: var(--hk-cinnabar); }
+@media (max-width: 820px) {
+  .cantonese-hero { grid-template-columns: minmax(0, 1fr) minmax(230px, .8fr); gap: 24px; }
+  .hong-kong-art { min-height: 260px; }
+  .art-characters { font-size: clamp(4.6rem, 10vw, 6.4rem); }
+}
+@media (max-width: 680px) {
+  .cantonese-shell { width: min(100% - 28px, 1180px); padding-top: 17px; }
+  .cantonese-masthead { padding-bottom: 18px; }
+  .cantonese-masthead .topline { align-items: flex-start; gap: 13px; }
+  .cantonese-masthead .site-nav { justify-content: flex-end; flex-wrap: wrap; gap: 2px; }
+  .cantonese-masthead .site-nav a { padding: 7px 8px; font-size: .62rem; }
+  .cantonese-hero { grid-template-columns: 1fr; gap: 23px; padding-top: 29px; }
+  .cantonese-hero h1 { font-size: clamp(2.75rem, 12vw, 4.2rem); }
+  .cantonese-hero .subtitle { margin-top: 15px; font-size: .88rem; }
+  .pipeline-rail { margin-top: 21px; }
+  .pipeline-rail li { padding-right: 7px; column-gap: 6px; }
+  .pipeline-rail li + li { padding-left: 7px; }
+  .pipeline-rail strong { font-size: .65rem; }
+  .pipeline-rail small { font-size: .55rem; }
+  .hong-kong-art { min-height: 220px; padding: 14px 16px; }
+  .art-main { min-height: 130px; }
+  .art-characters { font-size: 5.2rem; }
+  .art-stamp { right: 4px; bottom: 5px; }
+  .cantonese-workspace { padding: 17px; }
+  .input-footnote { flex-direction: column; gap: 3px; }
+  .cantonese-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .cantonese-actions .button-primary { grid-column: 1 / -1; }
+  .cantonese-actions .button { min-width: 0; padding-inline: 10px; }
+  .cantonese-footer > div:last-child { justify-content: flex-start; gap: 10px 16px; }
+}
+@media (max-width: 390px) {
+  .cantonese-shell { width: calc(100% - 22px); }
+  .cantonese-masthead .topline { flex-direction: column; }
+  .cantonese-masthead .site-nav { justify-content: flex-start; width: 100%; }
+  .cantonese-masthead .site-nav a { padding-inline: 9px; }
+  .pipeline-rail li { grid-template-columns: 1fr; row-gap: 4px; }
+  .pipeline-rail li > span { grid-row: auto; }
+  .pipeline-rail li + li { padding-left: 8px; }
+  .cantonese-details summary,.cantonese-notice summary { align-items: flex-start; }
+  .cantonese-details summary small,.cantonese-notice summary small { max-width: 52%; }
+  .cantonese-footer { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cantonese-shell *, .cantonese-shell *::before, .cantonese-shell *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
