@@ -19,7 +19,7 @@ test('Cantonese page preserves punctuation and can clear input', async ({ page }
   await page.goto('/cantonese.html');
   const input = page.getByRole('textbox', { name: 'Введіть текст гонконгською кантонською' });
   await input.fill('香港人講廣東話。');
-  await page.getByRole('button', { name: 'Перетворити' }).click();
+  await page.getByRole('button', { name: 'Перетворити текст' }).click();
   await expect(page.locator('#cantonese-jyutping')).toContainText('。');
   await page.getByRole('button', { name: 'Очистити' }).click();
   await expect(input).toHaveValue('');
