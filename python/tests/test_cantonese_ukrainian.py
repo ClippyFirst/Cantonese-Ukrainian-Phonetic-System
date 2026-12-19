@@ -57,6 +57,17 @@ def test_syllabic_nasal_and_aspiration_review_status():
     assert transcribe_ipa_syllable(rime_ipa="ŋ̍")["output"] == "нг"
     assert transcribe_ipa_syllable(onset_ipa="tsʰ", rime_ipa="aː")["status"] == "REVIEW_REQUIRED"
 
+    # Ukrainian orthographic layer: /j/ + vowel at a syllable onset uses я/є/ї/ю.
+    for rime_ipa, expected in [("aː", "я"), ("ɐ", "я"), ("ɛ", "є"), ("i", "ї"), ("u", "ю")]:
+        result = transcribe_ipa_syllable(onset_ipa="j", rime_ipa=rime_ipa)
+        assert result["output"] == expected
+        assert result["orthographyRule"] == "syllable-initial-j-plus-vowel"
+    assert transcribe_ipa_syllable(onset_ipa="j", rime_ipa="aːp̚")["output"] == "яп"
+    assert transcribe_ipa_syllable(onset_ipa="j", rime_ipa="ɪŋ")["output"] == "йинг"
+    assert transcribe_ipa_syllable(rime_ipa="uy")["output"] == "уй"
+    assert transcribe_ipa_syllable(rime_ipa="ɵy")["output"] == "ий"
+    assert transcribe_ipa_syllable(rime_ipa="ɔy")["output"] == "ой"
+
 
 def test_explicit_jyutping_to_ipa_to_ukrainian_bridge():
     from cantonese_ukrainian import transcribe_jyutping_syllable
