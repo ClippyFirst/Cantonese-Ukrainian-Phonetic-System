@@ -1214,11 +1214,11 @@ Branch: fix/ukrainian-orthographic-adapter-2026-12-19, based on main 57464f5da3e
 
 The follow-up review found that the adapter concatenated /j/ + vowel as literal йа/йе/йі/йу and that the uy/ɵy/ɔy rime rows omitted their initial vowel. The branch implements a syllable-local orthographic layer using я/є/ї/ю where Ukrainian Orthography (2019), §§ 3–4, represents /j/ + vowel, and corrects the rimes to уй/ий/ой. JavaScript and Python are kept in parity; tests were expanded. The full decision record is docs/CANTONESE-UKRAINIAN-PHILOLOGICAL-REVIEW-2026-12-19.md.
 
-Current status: PARTIAL pending exact-head CI and cross-runtime evidence. Aspiration, /ŋ/, labialization, and native-reader acceptance remain open. Do not upgrade YUE-014 or release readiness from this code change alone.
+Current software status: DONE_VERIFIED on 716ee172adf2b8cd3a6ef061e6e2d7795f87e1e9. Exact-head Quality CI [50467327844](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50467327844) passed 5/5 jobs, including Python 3.10–3.13, JS/integration, all Cantonese adapter tests, 60-rime matrix, build/release gates and 31 browser tests. Aspiration, /ŋ/, labialization, full word-context orthography and native-reader acceptance remain open. YUE-014 remains PARTIAL; overall release readiness is unchanged.
 
 
 CI evidence update — 2026-12-19:
 - First PR run 50467118017 failed because Python runtime data lagged canonical JSON (21 passed, 1 failed in Python 3.10); root cause was the package-data copy not being synchronized.
 - Commit 66541dc9d746725d075829a11f43591c9b0c6c77 synchronized python/src/cantonese_ukrainian/data/ukrainian-rime-proposal.json with data/cantonese/ukrainian-rime-proposal.json, matching scripts/generate-mappings.mjs.
 - The intermediate run 50467161034 began testing that data-sync commit; Python 3.11 and 3.13 completed successfully, Python 3.12 was still running when later branch updates canceled the remaining jobs. It is not an exact-final-head pass.
-- The latest branch head at this note is fe2fc1adb8bb796bbd5098b35be68c7f29ee8790. Exact-head Quality run 50467218125 was queued; no final pass is claimed.
+- The code/data/test branch head 716ee172adf2b8cd3a6ef061e6e2d7795f87e1e9 was verified by exact-head Quality run 50467327844: 5/5 jobs passed. Later documentation-only closeout commits record the result; no linguistic acceptance is inferred.
