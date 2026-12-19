@@ -46,14 +46,14 @@ test('keyboard navigation reaches Cantonese input and conversion controls', asyn
 });
 
 test('Cantonese copy actions write the corresponding visible result', async ({ page }) => {
-  await page.addInitScript(() => {
+  await page.goto('/');
+  await page.evaluate(() => {
     window.__clipboardWrites = [];
-    Object.defineProperty(navigator, 'clipboard', {
+    Object.defineProperty(Object.getPrototypeOf(navigator), 'clipboard', {
       configurable: true,
-      value: { writeText: async (value) => { window.__clipboardWrites.push(value); } },
+      get: () => ({ writeText: async (value) => { window.__clipboardWrites.push(value); } }),
     });
   });
-  await page.goto('/');
   await page.getByRole('button', { name: 'Спробувати приклад' }).click();
   for (const selector of ['#cantonese-jyutping', '#cantonese-ipa', '#cantonese-ukrainian']) {
     const expected = await page.locator(selector).textContent();

@@ -74,11 +74,13 @@ test('shared redesign tokens load on the methodology page without changing its c
 
   const styles = await page.evaluate(() => ({
     accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),
+    jade: getComputedStyle(document.documentElement).getPropertyValue('--jade').trim(),
     paper: getComputedStyle(document.documentElement).getPropertyValue('--paper').trim(),
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth,
   }));
-  expect(styles.accent).toBe('#176454');
+  expect(styles.accent).toBe('#b94735');
+  expect(styles.jade).toBe('#176454');
   expect(styles.paper).toBe('#f2f0e8');
   expect(styles.document).toBeLessThanOrEqual(styles.viewport);
 });
