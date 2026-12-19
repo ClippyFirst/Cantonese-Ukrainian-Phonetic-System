@@ -175,14 +175,14 @@ A follow-up implementation branch fix/ukrainian-orthographic-adapter-2026-12-19 
 - /j/ + supported vowel sequences now use Ukrainian я/є/ї/ю at syllable onset, grounded in Ukrainian Orthography (2019), §§ 3–4. The rule is explicitly syllable-local; it is not a full word-context orthography engine.
 - /uy/, /ɵy/, /ɔy/ now preserve their initial vowel as уй/ий/ой; rounded-vowel outputs remain REVIEW_REQUIRED.
 - JavaScript and Python implementations and tests were updated in parallel.
-- Aspiration digraphs, /ŋ/, labialization, and reader acceptance remain REVIEW_REQUIRED/BLOCKED. The draft shared foreign-target policy in Ukrainian-Phonetic-Inventory PR #11 was inspected but not treated as merged/verified policy.
+- Aspiration uses the owner-selected ASCII apostrophe (п'/т'/к'/ц'/кв'); the marker decision is fixed, while reader-usability testing remains open. /ŋ/ and labialization still require specialist/native-reader evaluation. The draft shared foreign-target policy in Ukrainian-Phonetic-Inventory PR #11 is not treated as merged policy.
 - Exact-head Quality CI [50467327844](https://github.com/ClippyFirst/Cantonese-Ukrainian-Phonetic-System/actions/runs/50467327844) passed 5/5 jobs on 716ee172adf2b8cd3a6ef061e6e2d7795f87e1e9, including Python 3.10–3.13, JS/integration, the 60-rime matrix, wheel/sdist, production build/release checks and 31 browser tests. Software implementation is DONE_VERIFIED; linguistic/native-reader acceptance remains PARTIAL/BLOCKED.
 
 | Subtask | Status | Acceptance |
 |---|---|---|
 | Syllable-initial /j/ orthography | PARTIAL | Exact-head JS/Python CI and runtime parity |
 | Preserve nuclei in uy/ɵy/ɔy | PARTIAL | Exact-head rime matrix and parity tests |
-| Aspiration, /ŋ/, /kʷ/, /w/ notation | BLOCKED | Qualified Ukrainian specialist and native-reader evaluation |
+| Aspiration marker | DONE_VERIFIED as project decision; usability PARTIAL | ASCII apostrophe implemented in JS/Python data and regression tests; controlled native-reader evaluation remains. /ŋ/, /kʷ/, /w/ stay REVIEW_REQUIRED |
 | Overall YUE-014 Ukrainian adaptation | PARTIAL | Independent Cantonese phonetic + Ukrainian orthographic review and reader validation |
 
 The project remains an engineering-verified research prototype, not a linguistically validated or release-ready transcription standard.
@@ -200,4 +200,4 @@ The follow-up also downgraded the /kʷ/ → кв and /w/ → в onset rows to RE
 
 ## Owner decision: aspiration marker — 2026-12-19
 
-The project owner has selected the ASCII apostrophe `'` as the sole practical-orthography marker for Cantonese aspiration. Use `п'`, `т'`, `к'`, `ц'` and `кв'` for the corresponding aspirated onset proposals. The marker is not the Ukrainian letter `х`: do not write `пх/тх/кх/цх/квх` to represent aspiration. Ukrainian `х` remains a genuine segmental mapping for IPA /x/ only. This is a project-level orthographic convention; its reader usability still requires empirical evaluation, but the choice of marker itself is no longer open.
+The project owner has selected the ASCII apostrophe `'` as the sole practical-orthography marker for Cantonese aspiration. Use `п'`, `т'`, `к'`, `ц'` and `кв'` for the corresponding aspirated onset proposals. The marker is not the Ukrainian letter `х`: do not write `п'/т'/к'/ц'/кв'` to represent aspiration. Ukrainian `х` remains a genuine segmental mapping for IPA /x/ only. This is a project-level orthographic convention; its reader usability still requires empirical evaluation, but the choice of marker itself is no longer open.
