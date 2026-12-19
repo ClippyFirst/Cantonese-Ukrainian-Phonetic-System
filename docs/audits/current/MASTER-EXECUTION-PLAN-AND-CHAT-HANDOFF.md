@@ -591,7 +591,7 @@ Canonical new specification: `docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.m
 |---|---|---|
 | Correct Cantonese target output count and identity | DONE_VERIFIED (documentation) | One new Ukrainian practical system; inherited Mandarin methods explicitly excluded. |
 | Initial Ukrainian consonant correspondence proposal | PARTIAL | IPA-based proposal for /ts/, /tsʰ/, [tɕ]/[tʃ], /h/, /x/, /ŋ/, /n/, /p t k/, /d͡z/, /d͡ʒ/ and /g/ documented. |
-| Aspiration orthography (п'/т'/к'; ц'/чх) | BLOCKED on native-reader review | Decide whether the digraphs are read as intended and whether a better practical notation exists. |
+| Aspiration marker | DONE_VERIFIED as project decision; usability PARTIAL | ASCII apostrophe is fixed; controlled native-reader evaluation must establish whether readers interpret it as intended. |
 | Velar nasal /ŋ/ spelling (нґ vs нг or another convention) | BLOCKED on Ukrainian orthographic/usability review | Distinguish /ŋ/ from /n/ and from /n+g/ without unacceptable reading ambiguity. |
 | Full vowel/rime adaptation | TODO | Complete LSHK rime inventory, IPA-backed spellings, neutralization policy and regression fixtures. |
 | Independent Ukrainian phonological/orthographic review | BLOCKED | Requires qualified reviewer and native-reader evaluation. |
@@ -600,7 +600,7 @@ Canonical new specification: `docs/CANTONESE-UKRAINIAN-PRACTICAL-TRANSCRIPTION.m
 
 ### Evidence and limits
 
-The Russian Wikipedia practical transcription article and the Lingvarium Cantonese transcription page were inspected as comparative/phonological sources. The former documents Russian spellings such as ч for /ts/ and чх for /tsʰ/; these are not adopted as Ukrainian mappings. The latter describes the /ts/–/tsʰ/ contrast, conditioned palatalized realizations, vowel/coda inventory and syllabic nasals. The Ukrainian mappings remain PROPOSED or REVIEW_REQUIRED; no row is VERIFIED gold.
+The Russian Wikipedia practical transcription article and the Lingvarium Cantonese transcription page were inspected as comparative/phonological sources. The former documents Russian spellings such as ч for /ts/ and ч' for /tsʰ/; these are not adopted as Ukrainian mappings. The latter describes the /ts/–/tsʰ/ contrast, conditioned palatalized realizations, vowel/coda inventory and syllabic nasals. The Ukrainian mappings remain PROPOSED or REVIEW_REQUIRED; no row is VERIFIED gold.
 
 README now explicitly states that the repository is a research baseline and the inherited runtime is Mandarin-specific. Earlier inherited CI success is not evidence of Cantonese correctness. Do not merge or deploy until a functioning Cantonese implementation passes exact-head validation and linguistic review.
 
@@ -1226,4 +1226,4 @@ CI evidence update — 2026-12-19:
 
 ## Owner decision: aspiration marker — 2026-12-19
 
-The project owner has selected the ASCII apostrophe `'` as the sole practical-orthography marker for Cantonese aspiration. Use `п'`, `т'`, `к'`, `ц'` and `кв'` for the corresponding aspirated onset proposals. The marker is not the Ukrainian letter `х`: do not write `пх/тх/кх/цх/квх` to represent aspiration. Ukrainian `х` remains a genuine segmental mapping for IPA /x/ only. This is a project-level orthographic convention; its reader usability still requires empirical evaluation, but the choice of marker itself is no longer open.
+The project owner has selected the ASCII apostrophe `'` as the sole practical-orthography marker for Cantonese aspiration. Use `п'`, `т'`, `к'`, `ц'` and `кв'` for the corresponding aspirated onset proposals. The marker is not the Ukrainian letter `х`: do not write `п'/т'/к'/ц'/кв'` to represent aspiration. Ukrainian `х` remains a genuine segmental mapping for IPA /x/ only. This is a project-level orthographic convention; its reader usability still requires empirical evaluation, but the choice of marker itself is no longer open.
