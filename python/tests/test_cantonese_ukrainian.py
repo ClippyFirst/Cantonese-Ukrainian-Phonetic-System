@@ -6,11 +6,11 @@ from cantonese_ukrainian import jyutping_syllable_to_ipa, transcribe_ipa_syllabl
 
 def test_ipa_first_consonant_mappings():
     cases = [
-        ("p", "aː", "па"), ("pʰ", "aː", "пха"),
-        ("t", "aː", "та"), ("tʰ", "aː", "тха"),
-        ("k", "aː", "ка"), ("kʰ", "aː", "кха"),
-        ("kʷ", "aː", "ква"), ("kʷʰ", "aː", "квха"),
-        ("ts", "aː", "ца"), ("tsʰ", "aː", "цха"),
+        ("p", "aː", "па"), ("pʰ", "aː", "п'а"),
+        ("t", "aː", "та"), ("tʰ", "aː", "т'а"),
+        ("k", "aː", "ка"), ("kʰ", "aː", "к'а"),
+        ("kʷ", "aː", "ква"), ("kʷʰ", "aː", "кв'а"),
+        ("ts", "aː", "ца"), ("tsʰ", "aː", "ц'а"),
         ("h", "aː", "га"), ("x", "aː", "ха"),
         ("ŋ", "aː", "нга"), ("ɡ", "aː", "ґа"),
         ("tɕ", "aː", "ча"), ("tʃ", "aː", "ча"),
@@ -82,3 +82,9 @@ def test_explicit_jyutping_to_ipa_to_ukrainian_bridge():
     assert result["ukrainian"]["lexicalTone"] == 1
     assert result["pipeline"] == "jyutping-to-ipa-to-ukrainian-practical-v1"
     assert transcribe_jyutping_syllable("soei2")["ukrainian"]["status"] == "UNSUPPORTED"
+
+
+def test_aspiration_uses_ascii_apostrophe_not_ukrainian_ha():
+    cases = [("pʰ", "п'а"), ("tʰ", "т'а"), ("kʰ", "к'а"), ("tsʰ", "ц'а"), ("kʷʰ", "кв'а")]
+    for onset_ipa, expected in cases:
+        assert transcribe_ipa_syllable(onset_ipa=onset_ipa, rime_ipa="aː")["output"] == expected
