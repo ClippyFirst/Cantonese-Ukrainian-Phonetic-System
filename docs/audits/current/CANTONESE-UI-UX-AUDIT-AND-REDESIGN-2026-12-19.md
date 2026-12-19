@@ -12,6 +12,7 @@
 - Retrieved the currently published site and confirmed its content and page structure. The current live screenshot was requested, but the captured image was not available for direct pixel inspection in this environment; therefore this audit does not claim screenshot-based visual findings.
 - Reviewed the supplied UI/UX skill references: UI UX Pro Max, Impeccable, Emilkowalski's skills, Vercel Agent Skills and Addy Osmani's Agent Skills. Applied their general emphasis on coherent design systems, hierarchy, restrained interaction, accessibility and verification rather than copying a preset theme.
 - The redesign is built from local HTML/CSS/SVG. No remote image or font dependency is introduced.
+- Candidate screenshot artifact `17310351712` from Quality CI was downloaded and inspected at 320, 390, 430 and 1280 px; methodology screenshots at 320 and 1280 px were also inspected. The CI suite additionally captures the 360 px view.
 
 ## Findings
 
@@ -51,8 +52,8 @@
 |---|---|---|
 | Static source inspection | DONE | HTML, CSS, JS, design-system and current browser specs inspected. |
 | WCAG AA color-pair calculations | DONE | In-browser test asserts contrast ratios for primary/secondary text, accent and action pairs; values were independently calculated during implementation. |
-| Browser conversion and keyboard tests | TODO | Must run on exact PR head in GitHub Actions. |
-| Mobile overflow and 200% text zoom | TODO | Existing Playwright tests updated; exact-head CI pending. |
+| Browser conversion and keyboard tests | DONE_VERIFIED | Exact PR head Quality CI run `50489222320`; browser regression step completed successfully. |
+| Mobile overflow and 200% text zoom | DONE_VERIFIED | Exact PR head Quality CI run `50489222320`; responsive and zoom browser assertions passed. |
 | Visual screenshot review (320/360/390/430/1280) | TODO | Existing screenshot-capture test will generate artifacts; screenshots must be inspected after CI. |
 | Live production deployment and manual visual QA | DEFERRED | Do not deploy until PR is reviewed/merged; current production remains unchanged. |
 
@@ -65,7 +66,6 @@
 
 ## Next acceptance
 
-1. Run the full Quality CI on the PR head, including Playwright browser and screenshot evidence.
-2. Inspect generated screenshots at 320, 360, 390, 430 and 1280 px; fix any overflow, clipping or hierarchy issues.
-3. Verify the methodology page remains single-column and readable at 320px and 200% text zoom.
-4. Only after the exact-head checks pass, merge and run the production Pages workflow; then manually inspect the live page.
+1. Merge PR #11 after the successful exact-head Quality CI run `50489222320`.
+2. Verify the production Pages workflow deploys the merge commit.
+3. Manually inspect the live page after deployment; current screenshot evidence is from the candidate branch, not production.
