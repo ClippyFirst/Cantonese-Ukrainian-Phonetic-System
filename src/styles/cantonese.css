@@ -116,3 +116,142 @@ html,body{background:var(--paper);color:var(--ink)}body{background:var(--paper)}
   .cantonese-shell .cantonese-table-wrap th,
   .cantonese-shell .cantonese-table-wrap td { padding: 8px 9px; }
 }
+
+
+/* Long-form methodology typography and table interaction. */
+.cantonese-shell > .workspace + .workspace { margin-top: 18px; }
+.cantonese-shell .workspace .result-card {
+  min-width: 0;
+  color: var(--ink);
+}
+.cantonese-shell .workspace .result-card > p {
+  max-width: 78ch;
+  margin: 0 0 13px;
+  color: var(--ink);
+  font-size: .91rem;
+  line-height: 1.78;
+}
+.cantonese-shell .workspace .result-card > p:last-child { margin-bottom: 0; }
+.cantonese-shell .workspace .result-card > h3 {
+  margin: 18px 0 10px;
+  color: var(--jade-dark);
+  font-size: .98rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.cantonese-shell .workspace .result-card > h3:first-child { margin-top: 0; }
+.cantonese-shell .workspace .result-card > ol,
+.cantonese-shell .workspace .result-card > ul {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 16px;
+  padding-left: 1.45rem;
+}
+.cantonese-shell .workspace .result-card > ol li,
+.cantonese-shell .workspace .result-card > ul li {
+  padding-left: 3px;
+  color: var(--ink);
+  font-size: .89rem;
+  line-height: 1.72;
+}
+.cantonese-shell .workspace .result-card strong { color: var(--jade-dark); }
+.cantonese-shell .workspace .result-card code {
+  padding: 1px 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--soft);
+  color: var(--jade-dark);
+  font-size: .88em;
+  overflow-wrap: anywhere;
+}
+.cantonese-shell .cantonese-details {
+  overflow: hidden;
+}
+.cantonese-shell .cantonese-details summary {
+  position: relative;
+  padding: 14px 42px 14px 16px;
+  line-height: 1.5;
+  list-style: none;
+}
+.cantonese-shell .cantonese-details summary::-webkit-details-marker { display: none; }
+.cantonese-shell .cantonese-details summary::after {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  content: "+";
+  color: var(--jade);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+.cantonese-shell .cantonese-details[open] summary::after { content: "−"; }
+.cantonese-shell .cantonese-details summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.cantonese-shell .cantonese-table-wrap {
+  max-width: 100%;
+  padding: 0 14px 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--strong) var(--soft);
+}
+.cantonese-shell .cantonese-table-wrap table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .78rem;
+  line-height: 1.55;
+}
+.cantonese-shell .cantonese-table-wrap th,
+.cantonese-shell .cantonese-table-wrap td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.cantonese-shell .cantonese-table-wrap th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--jade-soft);
+  color: var(--jade-dark);
+  font-size: .72rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.cantonese-shell .cantonese-table-wrap td:first-child,
+.cantonese-shell .cantonese-table-wrap td:nth-child(2) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cantonese-shell .cantonese-table-wrap tbody tr:nth-child(even) td { background: #f8faf6; }
+.cantonese-shell .cantonese-table-wrap tbody tr:hover td { background: var(--jade-soft); }
+.cantonese-shell .cantonese-table-wrap tbody tr:last-child td { border-bottom: 0; }
+.cantonese-shell .cantonese-details[open] > .cantonese-table-wrap { border-top: 1px solid var(--line); }
+@media (max-width: 680px) {
+  .cantonese-shell > .workspace + .workspace { margin-top: 12px; }
+  .cantonese-shell .workspace .result-card > p { font-size: .86rem; line-height: 1.72; }
+  .cantonese-shell .workspace .result-card > ol li,
+  .cantonese-shell .workspace .result-card > ul li { font-size: .85rem; }
+  .cantonese-shell .cantonese-table-wrap table { min-width: 760px; }
+  .cantonese-shell .cantonese-table-wrap th,
+  .cantonese-shell .cantonese-table-wrap td { padding: 9px 10px; }
+}
+@media print {
+  .cantonese-shell { width: 100%; padding: 0; }
+  .cantonese-shell .site-nav { display: none; }
+  .cantonese-shell > .workspace { break-inside: auto; box-shadow: none; }
+  .cantonese-shell .cantonese-table-wrap { overflow: visible; }
+  .cantonese-shell .cantonese-table-wrap table { min-width: 0; font-size: 8pt; }
+  .cantonese-shell .cantonese-table-wrap th { position: static; }
+  .cantonese-shell .cantonese-details { break-inside: auto; }
+}
