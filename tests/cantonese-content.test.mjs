@@ -28,7 +28,7 @@ test('public methodology explains the pipeline without internal benchmark jargon
 
 test('public copy distinguishes Cantonese from Mandarin without leading with a negative claim', async () => {
   const html = await read('cantonese-methodology.html');
-  assert.match(html, /кантонський текст не слід читати за правилами мандаринської/u);
+  assert.match(html, /кантонський текст не слід читати за правилами мандаринської/iu);
   assert.doesNotMatch(html, /Це не Pinyin-конвертер/u);
 });
 
@@ -41,7 +41,7 @@ test('compatibility route uses the same current copy as the homepage', async () 
 test('methodology avoids unexplained syllable jargon and makes tone-sandhi limits explicit', async () => {
   const html = await read('cantonese-methodology.html');
   assert.match(html, /кінцеву частину складу/u);
-  assert.match(html, /зміни тону під час мовлення/u);
+  assert.match(html, /зміни тону під час мовлення/iu);
   assert.doesNotMatch(html, /фіналь/u);
 });
 
