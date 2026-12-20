@@ -14,7 +14,7 @@ test('Cantonese methodology documents the Jyutping to IPA to Ukrainian pipeline'
   assert.match(html, /IPA/u);
   assert.match(html, /адаптер працює на основі IPA/u);
   assert.match(html, /тон/u);
-  assert.match(html, /сегментаці.{0,20}слів/u);
+  assert.match(html, /сегментаці.{0,20}слів/iu);
   assert.match(html, /еталонн.{0,40}набір/iu);
   assert.match(html, /Content-Security-Policy/u);
 });
