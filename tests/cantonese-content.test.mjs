@@ -21,7 +21,7 @@ test('public methodology explains the pipeline without internal benchmark jargon
   assert.match(html, /ToJyutping/u);
   assert.match(html, /широк.{0,30}IPA/u);
   assert.match(html, /Українська практична транскрипція/u);
-  assert.match(html, /еталонн.{0,40}набор/iu);
+  assert.match(html, /еталонн.{0,40}набір/iu);
   assert.doesNotMatch(html, /IPA gold/u);
   assert.doesNotMatch(html, /українськ.{0,30}пропозиці/u);
 });
