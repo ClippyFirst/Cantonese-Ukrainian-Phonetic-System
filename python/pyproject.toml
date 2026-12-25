@@ -15,6 +15,7 @@ dependencies = ["ToJyutping==3.2.0"]
 cantonese-ukrainian = "cantonese_ukrainian.cli:main"
 
 [project.optional-dependencies]
+batch = ["pyshp>=2.3.1", "openpyxl>=3.1"]
 test = ["pytest>=8", "build>=1.2", "twine>=5", "pyshp>=2.3.1", "openpyxl>=3.1"]
 
 [tool.setuptools]
