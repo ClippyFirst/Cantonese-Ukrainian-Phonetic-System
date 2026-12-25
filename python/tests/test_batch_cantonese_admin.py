@@ -79,3 +79,60 @@ def test_shapefile_and_xlsx_attributes(tmp_path: Path) -> None:
     rows = list(RUNNER.source_rows(tmp_path, errors, skipped))
     assert {(row[2], row[3]) for row in rows} >= {("name", "深圳"), ("name", "南京")}
     assert not errors
+
+
+
+def test_exact_duplicate_texts_reuse_transcription_without_sharing_mutable_results(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[str] = []
+
+    def fake_transcribe(source: str) -> dict:
+        calls.append(source)
+        return {
+            "source": source,
+            "jyutping": "nei5 hou2",
+            "ipa": "nei hou",
+            "ukrainian": "ней хоу",
+            "tokens": [{"source": source}],
+            "issues": [],
+        }
+
+    import cantonese_ukrainian.text as text_engine
+
+    monkeypatch.setattr(text_engine, "transcribe_cantonese_text", fake_transcribe)
+    RUNNER._transcribe_cached.cache_clear()
+    first = RUNNER.transcribe("你好")
+    second = RUNNER.transcribe("你好")
+    assert calls == ["你好"]
+    first["tokens"][0]["source"] = "mutated"
+    assert second["tokens"][0]["source"] == "你好"
+    info = RUNNER._transcribe_cached.cache_info()
+    assert info.hits == 1
+    assert info.misses == 1
+    RUNNER._transcribe_cached.cache_clear()
+
+
+def test_process_archive_streams_csv_and_jsonl(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    archive = tmp_path / "full_admin_final_2022-compressed.zip"
+    output = tmp_path / "out"
+    make_archive(archive)
+    monkeypatch.setattr(
+        RUNNER,
+        "transcribe",
+        lambda value: {
+            "romanization_system": "LSHK Jyutping",
+            "jyutping": value,
+            "ipa": "test",
+            "ukrainian_practical": "test",
+            "issues": [],
+            "tokens": [],
+        },
+    )
+    manifest = RUNNER.process_archive(archive, output)
+    assert manifest["records"] == 5
+    assert (output / "cantonese_transcribed.csv").is_file()
+    assert (output / "cantonese_transcribed.jsonl").is_file()
+    assert manifest["unique_texts_transcribed"] == 0  # transcribe was deliberately stubbed
+    assert manifest["duplicate_transcriptions_reused"] == 0
+    with (output / "cantonese_transcribed.csv").open(encoding="utf-8-sig", newline="") as stream:
+        csv_rows = list(__import__("csv").DictReader(stream))
+    assert len(csv_rows) == 5
