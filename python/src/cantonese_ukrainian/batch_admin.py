@@ -256,7 +256,7 @@ def process_archive(archive: Path, output: Path, keep_extracted: bool = False):
     cache = _transcribe_cached.cache_info()
     manifest = {
         "archive": archive.name, "sha256": digest, "records": records,
-        "unique_texts_transcribed": cache.misses,
+        "transcription_cache_misses": cache.misses,
         "duplicate_transcriptions_reused": cache.hits,
         "transcription_cache_max_entries": cache.maxsize,
         "errors": errors, "skipped_files": skipped,
