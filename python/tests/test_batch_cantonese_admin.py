@@ -131,7 +131,7 @@ def test_process_archive_streams_csv_and_jsonl(tmp_path: Path, monkeypatch: pyte
     assert manifest["records"] == 5
     assert (output / "cantonese_transcribed.csv").is_file()
     assert (output / "cantonese_transcribed.jsonl").is_file()
-    assert manifest["unique_texts_transcribed"] == 0  # transcribe was deliberately stubbed
+    assert manifest["transcription_cache_misses"] == 0  # transcribe was deliberately stubbed
     assert manifest["duplicate_transcriptions_reused"] == 0
     with (output / "cantonese_transcribed.csv").open(encoding="utf-8-sig", newline="") as stream:
         csv_rows = list(__import__("csv").DictReader(stream))
