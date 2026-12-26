@@ -60,3 +60,12 @@ python scripts/batch_cantonese_admin.py
 ```
 
 The runner scans every supported text attribute and writes UTF-8 CSV, JSONL and a manifest to `output/admin-batch/`. It uses a bounded exact-text transcription cache (up to 8,192 distinct strings), streams completed rows directly to both output files instead of retaining the full result set in RAM, and parses XML-family files incrementally. The manifest reports `transcription_cache_misses` and `duplicate_transcriptions_reused` so cache effectiveness can be measured on the real archive. It preserves the source file, record, field and archive SHA-256. Supported inputs include CSV/TSV/TXT, JSON/GeoJSON/JSONL/NDJSON, XML/KML/GML/OSM, SHP/DBF, XLSX and SQLite/GeoPackage. SHP/DBF and XLSX readers are optional dependencies installed by the `batch` extra. Unsupported file formats and per-file/per-field failures are listed in the manifest; review it before treating the export as complete. The output is a transcription dataset, not a translation or an adjudicated gazetteer.
+
+
+### Batch CSV columns
+
+The batch CSV is intentionally compact and contains only these columns, in this exact order:
+
+`record_index,field,source_text,jyutping,ipa,ukrainian_practical`.
+
+Source-file provenance, archive SHA-256, record identifiers, romanization metadata, tokens, issue diagnostics and pipeline metadata remain available in the JSONL output and manifest; they are not duplicated into the CSV.
