@@ -1,0 +1,149 @@
+from __future__ import annotations
+
+import csv
+import json
+import zipfile
+from pathlib import Path
+
+import pytest
+
+from cantonese_ukrainian import batch_admin as RUNNER
+
+
+def make_archive(path: Path) -> None:
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("admin/places.csv", "id,name,alt_name\n1,北京,北京市\n2,上海,上海市\n")
+        archive.writestr("metadata/places.json", json.dumps({"features": [{"properties": {"name": "廣州市"}}]}, ensure_ascii=False))
+        archive.writestr("misc/opaque.bin", b"not a supported text format")
+
+
+def test_extract_and_scan_han_fields(tmp_path: Path) -> None:
+    archive = tmp_path / "admin.zip"
+    make_archive(archive)
+    extracted = tmp_path / "extracted"
+    extracted.mkdir()
+    RUNNER.extract_safely(archive, extracted)
+    errors: list[dict] = []
+    skipped: list[dict] = []
+    rows = list(RUNNER.source_rows(extracted, errors, skipped))
+    assert len(rows) == 5
+    assert {row[3] for row in rows} >= {"北京", "北京市", "上海", "上海市", "廣州市"}
+    assert not errors
+    assert any(item["file"] == "misc/opaque.bin" for item in skipped)
+
+
+def test_process_archive_writes_provenance_and_manifest(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    archive = tmp_path / "full_admin_final_2022-compressed.zip"
+    output = tmp_path / "out"
+    make_archive(archive)
+    monkeypatch.setattr(RUNNER, "transcribe", lambda value: {"jyutping": value, "ipa": "test", "ukrainian_practical": "test", "issues": [], "tokens": []})
+    manifest = RUNNER.process_archive(archive, output)
+    assert manifest["records"] == 5
+    assert len(manifest["sha256"]) == 64
+    assert manifest["errors"] == []
+    assert manifest["skipped_files"]
+    assert manifest["complete"] is False
+    stem = "cantonese"
+    rows = [json.loads(line) for line in (output / f"{stem}_transcribed.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == 5
+    assert all(row["archive_sha256"] == manifest["sha256"] for row in rows)
+    assert all(row["source_file"] for row in rows)
+
+    with (output / "cantonese_transcribed.csv").open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        assert reader.fieldnames == ["record_index","field","source_text","jyutping","ipa","ukrainian_practical"]
+        csv_rows = list(reader)
+    assert len(csv_rows) == 5
+    assert set(csv_rows[0]) == set(["record_index","field","source_text","jyutping","ipa","ukrainian_practical"])
+    assert "archive_sha256" not in csv_rows[0]
+    assert "issues" not in csv_rows[0]
+    assert rows[0]["archive_sha256"] == manifest["sha256"]
+
+
+def test_rejects_zip_path_traversal(tmp_path: Path) -> None:
+    archive = tmp_path / "unsafe.zip"
+    with zipfile.ZipFile(archive, "w") as handle:
+        handle.writestr("../outside.txt", "unsafe")
+    destination = tmp_path / "extract"
+    destination.mkdir()
+    with pytest.raises(ValueError, match="Unsafe ZIP path"):
+        RUNNER.extract_safely(archive, destination)
+
+def test_shapefile_and_xlsx_attributes(tmp_path: Path) -> None:
+    shapefile = pytest.importorskip("shapefile")
+    openpyxl = pytest.importorskip("openpyxl")
+    shape_base = tmp_path / "admin_places"
+    writer = shapefile.Writer(str(shape_base), encoding="utf-8")
+    writer.field("name", "C", size=80)
+    writer.point(0, 0)
+    writer.record("深圳")
+    writer.close()
+
+    workbook = openpyxl.Workbook()
+    sheet = workbook.active
+    sheet.append(["id", "name"])
+    sheet.append([1, "南京"])
+    workbook.save(tmp_path / "places.xlsx")
+
+    errors: list[dict] = []
+    skipped: list[dict] = []
+    rows = list(RUNNER.source_rows(tmp_path, errors, skipped))
+    assert {(row[2], row[3]) for row in rows} >= {("name", "深圳"), ("name", "南京")}
+    assert not errors
+
+
+
+def test_exact_duplicate_texts_reuse_transcription_without_sharing_mutable_results(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[str] = []
+
+    def fake_transcribe(source: str) -> dict:
+        calls.append(source)
+        return {
+            "source": source,
+            "jyutping": "nei5 hou2",
+            "ipa": "nei hou",
+            "ukrainian": "ней хоу",
+            "tokens": [{"source": source}],
+            "issues": [],
+        }
+
+    import cantonese_ukrainian.text as text_engine
+
+    monkeypatch.setattr(text_engine, "transcribe_cantonese_text", fake_transcribe)
+    RUNNER._transcribe_cached.cache_clear()
+    first = RUNNER.transcribe("你好")
+    second = RUNNER.transcribe("你好")
+    assert calls == ["你好"]
+    first["tokens"][0]["source"] = "mutated"
+    assert second["tokens"][0]["source"] == "你好"
+    info = RUNNER._transcribe_cached.cache_info()
+    assert info.hits == 1
+    assert info.misses == 1
+    RUNNER._transcribe_cached.cache_clear()
+
+
+def test_process_archive_streams_csv_and_jsonl(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    archive = tmp_path / "full_admin_final_2022-compressed.zip"
+    output = tmp_path / "out"
+    make_archive(archive)
+    monkeypatch.setattr(
+        RUNNER,
+        "transcribe",
+        lambda value: {
+            "romanization_system": "LSHK Jyutping",
+            "jyutping": value,
+            "ipa": "test",
+            "ukrainian_practical": "test",
+            "issues": [],
+            "tokens": [],
+        },
+    )
+    manifest = RUNNER.process_archive(archive, output)
+    assert manifest["records"] == 5
+    assert (output / "cantonese_transcribed.csv").is_file()
+    assert (output / "cantonese_transcribed.jsonl").is_file()
+    assert manifest["transcription_cache_misses"] == 0  # transcribe was deliberately stubbed
+    assert manifest["duplicate_transcriptions_reused"] == 0
+    with (output / "cantonese_transcribed.csv").open(encoding="utf-8-sig", newline="") as stream:
+        csv_rows = list(__import__("csv").DictReader(stream))
+    assert len(csv_rows) == 5
