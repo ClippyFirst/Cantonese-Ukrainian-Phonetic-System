@@ -282,7 +282,7 @@ def main():
     except Exception as error:
         ap.exit(1, f"ERROR: {type(error).__name__}: {error}\n")
     print(f"Transcribed {manifest['records']:,} source fields.")
-    print(f"Unique texts transcribed: {manifest['unique_texts_transcribed']:,}")
+    print(f"Transcription cache misses: {manifest['transcription_cache_misses']:,}")
     print(f"Repeated transcriptions reused: {manifest['duplicate_transcriptions_reused']:,}")
     print(f"CSV: {args.output / manifest['outputs'][1]}")
     print(f"JSONL: {args.output / manifest['outputs'][0]}")
